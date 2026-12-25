@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "manyworlds"
+version = "0.1.0"
+description = "Verified generative re-rendering of robot demonstrations with recorded actions kept unchanged"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.4",
+  "numpy>=1.26",
+  "Pillow>=10.0",
+]
+
+[project.optional-dependencies]
+verify = [
+  "opencv-python>=4.8",
+  "scikit-learn>=1.3",
+  "imageio>=2.34",
+  "imageio-ffmpeg>=0.4",
+  "av>=12.0",
+]
+services = [
+  "fastapi>=0.110",
+  "pydantic>=2.6",
+  "uvicorn>=0.29",
+]
+test = [
+  "pytest>=8.0",
+]
+
+[project.urls]
+Homepage = "https://suchenl.github.io/ManyWorlds/"
+Repository = "https://github.com/Suchenl/ManyWorlds"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

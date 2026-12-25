@@ -1,0 +1,70 @@
+{
+  "_doc": "VLM-refined object phrases, adopted only where the rebuild improved quality/pending (see docs/bench_pseudo_gt.md)",
+  "by_source_id": {
+    "coin-agibotg1picksupbatteryb-ep000126-camhighcenterfisheye": {
+      "phrase": "cylindrical battery cell",
+      "old_phrase": "battery",
+      "source": "Qwen3.8-27B (task text + first frame), 2026-09-29"
+    },
+    "coin-ai2alphabot2organizelabequipment-ep000004-camfrontheadrgb": {
+      "phrase": "glass round-bottom flask",
+      "old_phrase": "lab apparatus",
+      "source": "Qwen3.8-27B (task text + first frame), 2026-09-29"
+    },
+    "coin-airbotmmk2itemstorage-ep000013-camhighrgb": {
+      "phrase": "white rolled umbrella",
+      "old_phrase": "umbrella",
+      "source": "Qwen3.8-27B (task text + first frame), 2026-09-29"
+    },
+    "coin-tianqina2boxstoragepart-ep000102-camhighrgb": {
+      "phrase": "black coiled cable",
+      "old_phrase": "part",
+      "source": "Qwen3.8-27B (task text + first frame), 2026-09-29"
+    },
+    "dexora-airbotarticulation-ep000631-top": {
+      "phrase": "starry night box",
+      "old_phrase": "iron box",
+      "source": "Qwen3.8-27B (task text + first frame), 2026-09-29"
+    },
+    "dexora-airbotassemble-ep000933-top": {
+      "phrase": "orange arched block",
+      "old_phrase": "arched building block",
+      "source": "Qwen3.8-27B (task text + first frame), 2026-09-29"
+    },
+    "droid-ep000060-exterior2": {
+      "phrase": "glass pot lid",
+      "old_phrase": "glass lid",
+      "source": "Qwen3.8-27B (task text + first frame), 2026-09-29"
+    },
+    "droid-ep000166-exterior1": {
+      "phrase": "small brown chocolate bar",
+      "old_phrase": "chocolate bar",
+      "source": "Qwen3.8-27B (task text + first frame), 2026-09-29"
+    },
+    "droid-ep000376-exterior2": {
+      "phrase": "blue crinkled packet",
+      "old_phrase": "blue packet of doritos",
+      "source": "Qwen3.8-27B (task text + first frame), 2026-09-29"
+    },
+    "rh20t-t0130u0020s0008c0006-037522061512": {
+      "phrase": "white bulb holder",
+      "old_phrase": "bulb holder",
+      "source": "Qwen3.8-27B (task text + first frame), 2026-09-29"
+    },
+    "rm2-moveyellowfoamblocktorightshelfmiddle-1010161655-top": {
+      "phrase": "cyan foam block",
+      "old_phrase": "yellow foam block",
+      "source": "Qwen3.8-27B (task text + first frame), 2026-09-29"
+    },
+    "rm2-placecircuitbreakeronshelf-1013133959-top": {
+      "phrase": "small silver circuit breaker",
+      "old_phrase": "circuit breaker",
+      "source": "Qwen3.8-27B (task text + first frame), 2026-09-29"
+    },
+    "t30-placeshoesonrack-ep000086-armrealsensergb": {
+      "phrase": "black shoe",
+      "old_phrase": "shoe",
+      "source": "Qwen3.8-27B (task text + first frame), 2026-09-29"
+    }
+  }
+}

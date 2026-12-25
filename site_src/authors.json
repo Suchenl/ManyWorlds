@@ -1,0 +1,33 @@
+{
+ "pending": false,
+ "authors": [
+  {"name": "Yuzhuo Chen", "url": "", "affiliations": [1], "equal": true, "corresponding": false, "leader": false},
+  {"name": "Xinyu Wang", "url": "", "affiliations": [2], "equal": true, "corresponding": false, "leader": false},
+  {"name": "Huafeng Shi", "url": "", "affiliations": [3], "equal": true, "corresponding": true, "leader": true},
+  {"name": "Haoqin Hong", "url": "", "affiliations": [1, 4], "equal": true, "corresponding": false, "leader": false},
+  {"name": "Jiahang Tu", "url": "", "affiliations": [5], "equal": false, "corresponding": false, "leader": false},
+  {"name": "Yucheng Wang", "url": "", "affiliations": [6], "equal": false, "corresponding": false, "leader": false},
+  {"name": "Shujuan Li", "url": "", "affiliations": [2], "equal": false, "corresponding": false, "leader": false},
+  {"name": "Zhiyuan Song", "url": "", "affiliations": [2, 7], "equal": false, "corresponding": false, "leader": false},
+  {"name": "Teng Xi", "url": "", "affiliations": [3], "equal": false, "corresponding": false, "leader": false},
+  {"name": "Guoxin Zhang", "url": "", "affiliations": [3], "equal": false, "corresponding": false, "leader": false},
+  {"name": "Zehua Ma", "url": "", "affiliations": [1], "equal": false, "corresponding": true, "leader": false},
+  {"name": "Weiming Zhang", "url": "", "affiliations": [1], "equal": false, "corresponding": false, "leader": false}
+ ],
+ "affiliations": [
+  "University of Science and Technology of China",
+  "Tsinghua University",
+  "Independent Researcher",
+  "City University of Hong Kong",
+  "Zhejiang University",
+  "The Hong Kong University of Science and Technology",
+  "Harbin Institute of Technology"
+ ],
+ "notes": [
+  "† Co-first authors",
+  "* Co-corresponding authors",
+  "‡ Project leader"
+ ],
+ "arxiv_id": "",
+ "year": 2026
+}

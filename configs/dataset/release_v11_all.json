@@ -1,0 +1,39 @@
+{
+ "name": "ManyWorlds v11_all (one dataset: every request of every source, release rule v11)",
+ "out": "${MANYWORLDS_OUTPUT}/release/v11_all",
+ "note": "Part v11 = frozen data-v11 manifest_incl_v3 (92,893 requests: six families at up to three strengths per source). Rows with subset 'main' (the first strength drawn per family, 30,914) are the sampling frame of the held-out audits.",
+ "snapshot_picks": {
+  "v7": ["${MANYWORLDS_OUTPUT}/prod/tmp/gate_v7_all.jsonl"],
+  "v8": ["${MANYWORLDS_OUTPUT}/prod/tmp/gate_v8pure_all_v3.jsonl"]
+ },
+ "snapshot_note": "v8r/v9/v10/v11 come from the manifest rows (decisions_by_gate); v7 was only run on the first-strength requests (before the other strengths were rendered).",
+ "parts": [
+  {
+   "name": "v11",
+   "dir": "${MANYWORLDS_OUTPUT}/release/v11",
+   "manifest": "manifest_incl_v3.jsonl",
+   "attempts": "attempts_incl_v3.jsonl",
+   "audit_frame": {"field": "subset", "value": "main"},
+   "costs": {
+    "workspace": "${MANYWORLDS_OUTPUT}/prod",
+    "run_order": ["h3_sv_turbo", "h3_sv_turbo_pf", "h3_sv_turbo_s1", "h3_sv_turbo_s2", "h3_sv_turbo_gf"],
+    "superseded_by": {"h3_sv_turbo": "h3_sv_turbo_pf"},
+    "ghost_jsonl": [
+     "${MANYWORLDS_OUTPUT}/ghost_fix/ghost_vlm_released.jsonl",
+     "${MANYWORLDS_OUTPUT}/ghost_fix/ghost_vlm_v9.jsonl",
+     "${MANYWORLDS_OUTPUT}/ghost_fix/ghost_vlm_gf.jsonl"
+    ],
+    "metrics_dirs": [
+     "${MANYWORLDS_OUTPUT}/metrics_v9/prod/prod",
+     "${MANYWORLDS_OUTPUT}/metrics_v9/prod_gf/prod"
+    ],
+    "leak_jsonl_globs": [
+     "${MANYWORLDS_HOME}/MODELS/Robotics/projects/ManyWorlds/outputs/tmp/v11/leak/leak_main.s*.jsonl",
+     "${MANYWORLDS_HOME}/MODELS/Robotics/projects/ManyWorlds/outputs/tmp/v11/leak/leak_v3.s*.jsonl"
+    ],
+    "leak_gpu_s_per_item": 0.054,
+    "leak_gpu_s_note": "outputs/tmp/v11/production.json leak_gpu_model: 4 B200 x wall clock of the main+v3 leak run / items"
+   }
+  }
+ ]
+}

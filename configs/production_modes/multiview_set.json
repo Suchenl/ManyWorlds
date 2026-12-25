@@ -1,0 +1,19 @@
+{
+  "mode": "multiview_set",
+  "description": "Generate synchronized views from one canonical anchor generation.",
+  "references": [
+    "one canonical anchor generated video",
+    "one Visual Action per target camera"
+  ],
+  "default_gripper_directive": "preserve",
+  "must_preserve": [
+    "action",
+    "scene/object identity",
+    "robot embodiment",
+    "episode timing"
+  ],
+  "may_change": [
+    "camera projection and occlusion"
+  ],
+  "notes": "Do not cascade target views. Every target view references the same canonical anchor to avoid drift."
+}

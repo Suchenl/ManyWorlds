@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "dataset": "oxe_language_table",
+  "source_set": "w4b_extra",
+  "tier": "broad",
+  "module": "manyworlds.bench.sources_extra.oxe",
+  "description": "Open X-Embodiment subsets (gt_kind = tracker_pseudo; no calibration in any of them).",
+  "strata": {
+    "camera": {
+      "rgb": 12
+    }
+  },
+  "episodes": [
+    {
+      "source_id": "oxe-language-table-1e99ffca5a",
+      "episode_key": "language_table-train.tfrecord-01023-of-01024#187",
+      "T": 31,
+      "instruction": "move the yellow hexagon left to the yellow heart",
+      "has_gripper": false,
+      "height": 360,
+      "width": 640,
+      "domain": "oxe_language_table",
+      "rank": 0,
+      "camera": "rgb"
+    },
+    {
+      "source_id": "oxe-language-table-65312d4a23",
+      "episode_key": "language_table-train.tfrecord-01023-of-01024#406",
+      "T": 44,
+      "instruction": "keep the blue triangle to the left of the yellow hexagon",
+      "has_gripper": false,
+      "height": 360,
+      "width": 640,
+      "domain": "oxe_language_table",
+      "rank": 1,
+      "camera": "rgb"
+    },
+    {
+      "source_id": "oxe-language-table-cf85827ba7",
+      "episode_key": "language_table-train.tfrecord-01023-of-01024#388",
+      "T": 32,
+      "instruction": "drag the red circle below the red star",
+      "has_gripper": false,
+      "height": 360,
+      "width": 640,
+      "domain": "oxe_language_table",
+      "rank": 2,
+      "camera": "rgb"
+    },
+    {
+      "source_id": "oxe-language-table-43ee65c026",
+      "episode_key": "language_table-train.tfrecord-01023-of-01024#222",
+      "T": 47,
+      "instruction": "separate blue cube from blue triangle",
+      "has_gripper": false,
+      "height": 360,
+      "width": 640,
+      "domain": "oxe_language_table",
+      "rank": 3,
+      "camera": "rgb"
+    },
+    {
+      "source_id": "oxe-language-table-4d18afda8b",
+      "episode_key": "language_table-train.tfrecord-01023-of-01024#377",
+      "T": 43,
+      "instruction": "take the yellow heart to the center of the board",
+      "has_gripper": false,
+      "height": 360,
+      "width": 640,
+      "domain": "oxe_language_table",
+      "rank": 4,
+      "camera": "rgb"
+    },
+    {
+      "source_id": "oxe-language-table-ea7d0ad8ef",
+      "episode_key": "language_table-train.tfrecord-01023-of-01024#13",
+      "T": 37,
+      "instruction": "place the green star in a group of blocks",
+      "has_gripper": false,
+      "height": 360,
+      "width": 640,
+      "domain": "oxe_language_table",
+      "rank": 5,
+      "camera": "rgb"
+    },
+    {
+      "source_id": "oxe-language-table-40b04a8713",
+      "episode_key": "language_table-train.tfrecord-01023-of-01024#53",
+      "T": 37,
+      "instruction": "push the green star and yellow hexagon to the bottom center of the board",
+      "has_gripper": false,
+      "height": 360,
+      "width": 640,
+      "domain": "oxe_language_table",
+      "rank": 6,
+      "camera": "rgb"
+    },
+    {
+      "source_id": "oxe-language-table-8ae81e2ca9",
+      "episode_key": "language_table-train.tfrecord-01023-of-01024#48",
+      "T": 32,
+      "instruction": "slide the blue triangle to the bottom right",
+      "has_gripper": false,
+      "height": 360,
+      "width": 640,
+      "domain": "oxe_language_table",
+      "rank": 7,
+      "camera": "rgb"
+    },
+    {
+      "source_id": "oxe-language-table-e3de136f92",
+      "episode_key": "language_table-train.tfrecord-01023-of-01024#258",
+      "T": 32,
+      "instruction": "move the yellow hexagon towards the center left",
+      "has_gripper": false,
+      "height": 360,
+      "width": 640,
+      "domain": "oxe_language_table",
+      "rank": 8,
+      "camera": "rgb"
+    },
+    {
+      "source_id": "oxe-language-table-dc2f2d9de6",
+      "episode_key": "language_table-train.tfrecord-01023-of-01024#211",
+      "T": 42,
+      "instruction": "keep the blue cube to the right of the red star",
+      "has_gripper": false,
+      "height": 360,
+      "width": 640,
+      "domain": "oxe_language_table",
+      "rank": 9,
+      "camera": "rgb"
+    },
+    {
+      "source_id": "oxe-language-table-bf4ed1572c",
+      "episode_key": "language_table-train.tfrecord-01023-of-01024#387",
+      "T": 32,
+      "instruction": "place the yellow hexagon to the top of red star",
+      "has_gripper": false,
+      "height": 360,
+      "width": 640,
+      "domain": "oxe_language_table",
+      "rank": 10,
+      "camera": "rgb"
+    },
+    {
+      "source_id": "oxe-language-table-dcf20dab0f",
+      "episode_key": "language_table-train.tfrecord-01023-of-01024#82",
+      "T": 47,
+      "instruction": "push the blue triangle right to the blue cube",
+      "has_gripper": false,
+      "height": 360,
+      "width": 640,
+      "domain": "oxe_language_table",
+      "rank": 11,
+      "camera": "rgb"
+    }
+  ],
+  "final": {
+    "sources": [
+      "oxe-language-table-1e99ffca5a",
+      "oxe-language-table-65312d4a23",
+      "oxe-language-table-cf85827ba7",
+      "oxe-language-table-43ee65c026",
+      "oxe-language-table-4d18afda8b",
+      "oxe-language-table-ea7d0ad8ef",
+      "oxe-language-table-40b04a8713",
+      "oxe-language-table-8ae81e2ca9",
+      "oxe-language-table-e3de136f92",
+      "oxe-language-table-dc2f2d9de6",
+      "oxe-language-table-bf4ed1572c",
+      "oxe-language-table-dcf20dab0f"
+    ],
+    "missing": []
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "mode": "camera_transfer",
+  "embodiment_id": "aloha-agilex",
+  "source_action": "<source_action_id>",
+  "visual_action": "<target_camera_robot_rgb_dir>",
+  "camera": {
+    "id": "source_camera"
+  },
+  "target_camera": {
+    "id": "target_camera",
+    "K": "<K>",
+    "T_world_to_camera": "<T>"
+  },
+  "references": [
+    {
+      "path": "<canonical_anchor.mp4>",
+      "role": "anchor_video",
+      "media_type": "video",
+      "description": "canonical generated scene/object identity"
+    }
+  ],
+  "task_text": "preserve the same manipulation from the target camera",
+  "metadata": {
+    "source_trajectory": "<trajectory_id>",
+    "anchor_camera": "<camera_id>"
+  }
+}

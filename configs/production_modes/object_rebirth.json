@@ -1,0 +1,20 @@
+{
+  "mode": "object_rebirth",
+  "description": "Preserve the source executable trajectory while varying a geometrically/semantically compatible target object.",
+  "references": [
+    "optional object image"
+  ],
+  "default_gripper_directive": "auto_compatible_object",
+  "must_preserve": [
+    "robot embodiment",
+    "arm/wrist trajectory",
+    "action timing",
+    "target camera"
+  ],
+  "may_change": [
+    "target object identity",
+    "target object appearance",
+    "compatible object size"
+  ],
+  "notes": "Object exists from frame 0. Use calibrated aperture and swept geometry before generation."
+}

@@ -1,0 +1,73 @@
+{
+ "version": "models_v1+ab_h3_realism",
+ "frozen": "2026-09-28",
+ "notes": [
+  "每个 run = (模型, 赛道)；GenerationRecord.model 与磁盘目录 generations/<run>/ 都用 run 名。",
+  "所有推理参数取官方默认/推荐值，不在我们的数据上调参；prompt 模板冻结于此文件，改动必须升版本号。",
+  "frame_policy: single = 一次生成，帧数超过 max_frames 时按 linspace 下采样并记录 frame_indices；chunk = 用模型官方的分段/自回归长视频机制覆盖全长。",
+  "2026-09-29 修订：Cosmos-Transfer 主设置去掉 vis（原设置改名 cosmos_transfer_sv_vis 作附录消融）；所有输出按 bench/models/canonical.py 的同一规则映射回源几何（output_canonical.mp4 + canonical.json 的 valid_box）；run 可带 subset 只跑确定性子集。",
+  "2026-09-30 追加：cosmos_predict25_{action,base}_act 为附录跨本体负例，只跑 gen_subsets.json 的冻结列表 p25_negative（dense_core 左右视角 300 条，15 个 编辑族×强度 格各 20，且已有编辑后首帧）；不改动已有 run。",
+  "control_priority: 控制信号先找仿真真值 sources/<id>/controls/<kind>.mp4（或 SourceRecord.extra.controls），找不到时按官方方式在线估计，并在 GenerationRecord.inputs.control_provenance 记录来源。",
+  "2026-09-30 A/B only (not in the formal queue): h3_sv_realism = h3_sv with the \"change only\" wording replaced by a whole-video photorealistic conversion instruction; everything else identical to h3_sv."
+ ],
+ "prompts": {
+  "h3_v1": "subject_definitions:\n- {MOTION_AUTHORITY}\n- {REFERENCE_AUTHORITY}\n- The robot ({ROBOT_DESCRIPTION}) is performing this task: {TASK_TEXT}.\n- The requested visual variation is: {EDIT_TEXT}\n- The executable source behavior is fixed. Do not invent, retarget, speed up, slow down, or replace the robot action.\n\nsummary:\nThe robot performs the task \"{TASK_TEXT}\" with the complete source behavior and task-relevant geometry preserved, while only the requested visual factor changes. The result is photorealistic real-world footage.\n\nretention_analysis:\nKeep the same robot embodiment and link geometry, source camera, arm and wrist trajectory, gripper timing, task-object continuity, contact ordering, and temporal phase. The task objects and fixtures needed for \"{TASK_TEXT}\" must be where the gripper interacts with them. No extra robot, arm, or gripper may appear. Do not spawn or teleport task-relevant objects.\n\ndetailed_description:\nApply this visual change faithfully: {EDIT_TEXT}\nThe new appearance may affect scene/background, lighting, materials/textures, non-interacting clutter/distractors, or robot surface appearance only when explicitly requested. It must not alter the executable behavior or task geometry.\n\noverall_soundscape:\nNo sound requirements. Visual fidelity and action preservation are authoritative.\n\nnon_diegetic_music:\nNone.",
+  "h3_motion_authority": {
+   "source_video": "<Video 1> is the original full-scene source robot video. Preserve its robot identity, source camera, articulation, trajectory, action timing, and task-relevant geometry. Change only the requested visual factor.",
+   "source_video_ref": "<Video 1> is the original full-scene source robot video. Preserve its robot identity, source camera, articulation, trajectory, action timing, and task-relevant geometry. Change only the requested visual factor.",
+   "action_only": "<Video 1> is the kinematics-rendered robot-only video on a black background. It is authoritative for robot identity and geometry, source-camera projection, articulation, trajectory, and action timing. The black background is not a scene to preserve. Synthesize the requested real-world scene around this motion without retargeting the behavior."
+  },
+  "h3_reference_authority": {
+   "none": "No reference image is given.",
+   "ref": "<Picture 1> is a reference image for the requested visual variation only (scene, object, or appearance); it never overrides the robot, its motion, or the camera of <Video 1>."
+  },
+  "text_v1": "{EDIT_TEXT} The video shows a {ROBOT_DESCRIPTION} performing the task: {TASK_TEXT}. Photorealistic real-world footage, the robot motion is unchanged.",
+  "animate2_v1": "主体外观描述：{ROBOT_DESCRIPTION}。 背景描述：{EDIT_TEXT}",
+  "animate2_prompt_ref": "视频中的机器人在做动作，背景静止",
+  "wan_negative_zh": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走",
+  "first_frame_edit_v1": "{EDIT_TEXT} Keep the robot, its pose, the camera viewpoint and every task object exactly where they are. Photorealistic real-world photo.",
+  "h3_realism_v1": "subject_definitions:\n- {MOTION_AUTHORITY}\n- {REFERENCE_AUTHORITY}\n- The robot ({ROBOT_DESCRIPTION}) is performing this task: {TASK_TEXT}.\n- The requested visual variation is: {EDIT_TEXT}\n- The executable source behavior is fixed. Do not invent, retarget, speed up, slow down, or replace the robot action.\n\nsummary:\nThe robot performs the task \"{TASK_TEXT}\" with the complete source behavior and task-relevant geometry preserved, while the requested visual change is applied and the entire video is rendered as photorealistic real-world footage from a physical camera, not a simulator or CGI render.\n\nretention_analysis:\nKeep the same robot embodiment and link geometry, source camera, arm and wrist trajectory, gripper timing, task-object continuity, contact ordering, and temporal phase. The task objects and fixtures needed for \"{TASK_TEXT}\" must be where the gripper interacts with them. No extra robot, arm, or gripper may appear. Do not spawn or teleport task-relevant objects.\n\ndetailed_description:\nApply this visual change faithfully: {EDIT_TEXT}\nAlso render the entire video as photorealistic real-world footage: convert any simulator/CGI appearance (flat shading, clean synthetic textures, missing sensor noise) into physical-camera footage with real materials, natural light and camera noise. Beyond the requested change and this photorealistic conversion, keep everything else; the robot keeps its colours and surface design unless the request changes them. It must not alter the executable behavior or task geometry.\n\noverall_soundscape:\nNo sound requirements. Visual fidelity and action preservation are authoritative.\n\nnon_diegetic_music:\nNone.",
+  "h3_motion_authority_realism": {
+   "source_video": "<Video 1> is the original full-scene source robot video. Preserve its robot identity, source camera, articulation, trajectory, action timing, and task-relevant geometry. Apply the requested visual change and render the whole video as photorealistic real-world footage.",
+   "source_video_ref": "<Video 1> is the original full-scene source robot video. Preserve its robot identity, source camera, articulation, trajectory, action timing, and task-relevant geometry. Apply the requested visual change and render the whole video as photorealistic real-world footage.",
+   "action_only": "<Video 1> is the kinematics-rendered robot-only video on a black background. It is authoritative for robot identity and geometry, source-camera projection, articulation, trajectory, and action timing. The black background is not a scene to preserve. Synthesize the requested real-world scene around this motion without retargeting the behavior."
+  }
+ },
+ "shared": {
+  "edited_first_frame": {
+   "backend": "qwen_image_edit",
+   "model_key": "generators.qwen_image_edit_2511 (本地 ${MANYWORLDS_MODELS}/Qwen/Qwen-Image-Edit-2511)",
+   "prompt": "first_frame_edit_v1",
+   "num_inference_steps": 40,
+   "seed": 0,
+   "cache_dir": "outputs/bench/generations/_shared/edited_first_frame",
+   "used_by": [
+    "animate2_act",
+    "cosmos_predict2_base_act",
+    "robotransfer_sv_system"
+   ],
+   "note": "同一张编辑后首帧供所有需要图像条件的模型共用；它不是任何被评测视频模型的输出。"
+  }
+ },
+ "runs": {
+  "h3_sv_realism": {
+   "model": "minimax_h3",
+   "track": "source_video",
+   "adapter": "h3",
+   "backend": "h3_http",
+   "endpoint_pool": "outputs/bench/generations/_ab_h3_realism/servers",
+   "prompt": "h3_realism_v1",
+   "variant": "full",
+   "steps": 40,
+   "seed": 42,
+   "fps": 24,
+   "resolution": {
+    "short_side": 480,
+    "multiple": 32
+   },
+   "frame_policy": "single",
+   "max_frames": 243,
+   "motion_authority": "h3_motion_authority_realism"
+  }
+ }
+}

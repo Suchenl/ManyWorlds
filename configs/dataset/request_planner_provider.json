@@ -1,0 +1,12 @@
+{
+  "name": "qwen38_27b_request_planner_nothink",
+  "kind": "openai_chat",
+  "model": "request-planner",
+  "base_url": "http://127.0.0.1:18731/v1",
+  "api_key_optional": true,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": 20,
+  "max_output_tokens": 2048,
+  "chat_template_kwargs": {"enable_thinking": false}
+}

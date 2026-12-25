@@ -1,0 +1,67 @@
+{
+  "_doc": "W3 calibration trajectories for answer-known reference videos. 'robocasa365' is the W4 calibration list (configs/bench/sources_calibration.json: 12 tasks x 2 episodes, RoboCasa365 pretrain/atomic, extras cached by W4 under cache_root) and is the primary set. 'robocasa' is the earlier PROVISIONAL set (local AnchorDream-RoboCasa-HDF5 v0.1, only 3 tasks; first two demos per task with 150-300 steps that are not Tier-A sources, PnPCounterToSink falls back to its two shortest remaining demos) and is kept as an extra embodiment (PandaMobile). Source-set is selected with --source-set; each set runs in its own python env (the simulator version its demos were recorded with).",
+  "status": "w4_calibration",
+  "robocasa": {
+    "status": "provisional_w3",
+    "python": "python",
+    "dataset_root": "${MANYWORLDS_DATA}/AnchorDream-RoboCasa-HDF5/datasets/v0.1/single_stage",
+    "cameras": {"third_person": "robot0_agentview_left", "wrist": "robot0_eye_in_hand"},
+    "embodiment": "pandamobile",
+    "sources": [
+      {"task": "OpenSingleDoor", "hdf5": "kitchen_doors/OpenSingleDoor/2024-04-24/demo_gentex_im128_randcams_im128.hdf5", "demo": "demo_3", "steps": 283, "interaction_type": "articulated"},
+      {"task": "OpenSingleDoor", "hdf5": "kitchen_doors/OpenSingleDoor/2024-04-24/demo_gentex_im128_randcams_im128.hdf5", "demo": "demo_4", "steps": 235, "interaction_type": "articulated"},
+      {"task": "PnPCounterToCab", "hdf5": "kitchen_pnp/PnPCounterToCab/2024-04-24/demo_gentex_im128_randcams_im128.hdf5", "demo": "demo_3", "steps": 186, "interaction_type": "pick_place"},
+      {"task": "PnPCounterToCab", "hdf5": "kitchen_pnp/PnPCounterToCab/2024-04-24/demo_gentex_im128_randcams_im128.hdf5", "demo": "demo_4", "steps": 244, "interaction_type": "pick_place"},
+      {"task": "PnPCounterToSink", "hdf5": "kitchen_pnp/PnPCounterToSink/2024-04-25/demo_gentex_im128_randcams_im128.hdf5", "demo": "demo_6", "steps": 317, "interaction_type": "pick_place"},
+      {"task": "PnPCounterToSink", "hdf5": "kitchen_pnp/PnPCounterToSink/2024-04-25/demo_gentex_im128_randcams_im128.hdf5", "demo": "demo_46", "steps": 333, "interaction_type": "pick_place"}
+    ]
+  },
+  "robocasa365": {
+    "status": "w4_calibration",
+    "python": "python",
+    "cache_root": "outputs/bench/_cache/robocasa365",
+    "cameras": {"third_person": "robot0_agentview_left", "wrist": "robot0_eye_in_hand"},
+    "embodiment": "pandaomron",
+    "sources": [
+      {"source_id": "rc-AdjustToasterOvenTemperature-ep000011", "task": "AdjustToasterOvenTemperature", "episode": 11, "steps": 194, "interaction_type": "fine_contact", "subtype": "knob", "w4_source_ids": ["rc-AdjustToasterOvenTemperature-ep000011-left", "rc-AdjustToasterOvenTemperature-ep000011-right"]},
+      {"source_id": "rc-AdjustToasterOvenTemperature-ep000102", "task": "AdjustToasterOvenTemperature", "episode": 102, "steps": 213, "interaction_type": "fine_contact", "subtype": "knob", "w4_source_ids": ["rc-AdjustToasterOvenTemperature-ep000102-left", "rc-AdjustToasterOvenTemperature-ep000102-right"]},
+      {"source_id": "rc-CloseFridge-ep000002", "task": "CloseFridge", "episode": 2, "steps": 141, "interaction_type": "articulated", "subtype": "hinge_door_close", "w4_source_ids": ["rc-CloseFridge-ep000002-left", "rc-CloseFridge-ep000002-right"]},
+      {"source_id": "rc-CloseFridge-ep000090", "task": "CloseFridge", "episode": 90, "steps": 289, "interaction_type": "articulated", "subtype": "hinge_door_close", "w4_source_ids": ["rc-CloseFridge-ep000090-left", "rc-CloseFridge-ep000090-right"]},
+      {"source_id": "rc-OpenCabinet-ep000077", "task": "OpenCabinet", "episode": 77, "steps": 367, "interaction_type": "articulated", "subtype": "hinge_door_open", "w4_source_ids": ["rc-OpenCabinet-ep000077-left", "rc-OpenCabinet-ep000077-right"]},
+      {"source_id": "rc-OpenCabinet-ep000104", "task": "OpenCabinet", "episode": 104, "steps": 398, "interaction_type": "articulated", "subtype": "hinge_door_open", "w4_source_ids": ["rc-OpenCabinet-ep000104-left", "rc-OpenCabinet-ep000104-right"]},
+      {"source_id": "rc-OpenDrawer-ep000070", "task": "OpenDrawer", "episode": 70, "steps": 188, "interaction_type": "articulated", "subtype": "drawer_open", "w4_source_ids": ["rc-OpenDrawer-ep000070-left", "rc-OpenDrawer-ep000070-right", "rc-OpenDrawer-ep000070-wrist"]},
+      {"source_id": "rc-OpenDrawer-ep000086", "task": "OpenDrawer", "episode": 86, "steps": 177, "interaction_type": "articulated", "subtype": "drawer_open", "w4_source_ids": ["rc-OpenDrawer-ep000086-left", "rc-OpenDrawer-ep000086-right", "rc-OpenDrawer-ep000086-wrist"]},
+      {"source_id": "rc-OpenMicrowave-ep000043", "task": "OpenMicrowave", "episode": 43, "steps": 303, "interaction_type": "articulated", "subtype": "hinge_door_open", "w4_source_ids": ["rc-OpenMicrowave-ep000043-left", "rc-OpenMicrowave-ep000043-right"]},
+      {"source_id": "rc-OpenMicrowave-ep000086", "task": "OpenMicrowave", "episode": 86, "steps": 216, "interaction_type": "articulated", "subtype": "hinge_door_open", "w4_source_ids": ["rc-OpenMicrowave-ep000086-left", "rc-OpenMicrowave-ep000086-right"]},
+      {"source_id": "rc-PickPlaceCounterToCabinet-ep000050", "task": "PickPlaceCounterToCabinet", "episode": 50, "steps": 191, "interaction_type": "pick_place", "subtype": "counter_to_cabinet", "w4_source_ids": ["rc-PickPlaceCounterToCabinet-ep000050-left", "rc-PickPlaceCounterToCabinet-ep000050-right", "rc-PickPlaceCounterToCabinet-ep000050-wrist"]},
+      {"source_id": "rc-PickPlaceCounterToCabinet-ep000058", "task": "PickPlaceCounterToCabinet", "episode": 58, "steps": 258, "interaction_type": "pick_place", "subtype": "counter_to_cabinet", "w4_source_ids": ["rc-PickPlaceCounterToCabinet-ep000058-left", "rc-PickPlaceCounterToCabinet-ep000058-right", "rc-PickPlaceCounterToCabinet-ep000058-wrist"]},
+      {"source_id": "rc-PickPlaceCounterToMicrowave-ep000054", "task": "PickPlaceCounterToMicrowave", "episode": 54, "steps": 299, "interaction_type": "pick_place", "subtype": "counter_to_microwave", "w4_source_ids": ["rc-PickPlaceCounterToMicrowave-ep000054-left", "rc-PickPlaceCounterToMicrowave-ep000054-right"]},
+      {"source_id": "rc-PickPlaceCounterToMicrowave-ep000085", "task": "PickPlaceCounterToMicrowave", "episode": 85, "steps": 354, "interaction_type": "pick_place", "subtype": "counter_to_microwave", "w4_source_ids": ["rc-PickPlaceCounterToMicrowave-ep000085-left", "rc-PickPlaceCounterToMicrowave-ep000085-right"]},
+      {"source_id": "rc-PickPlaceCounterToSink-ep000009", "task": "PickPlaceCounterToSink", "episode": 9, "steps": 162, "interaction_type": "pick_place", "subtype": "counter_to_sink", "w4_source_ids": ["rc-PickPlaceCounterToSink-ep000009-left", "rc-PickPlaceCounterToSink-ep000009-right", "rc-PickPlaceCounterToSink-ep000009-wrist"]},
+      {"source_id": "rc-PickPlaceCounterToSink-ep000097", "task": "PickPlaceCounterToSink", "episode": 97, "steps": 224, "interaction_type": "pick_place", "subtype": "counter_to_sink", "w4_source_ids": ["rc-PickPlaceCounterToSink-ep000097-left", "rc-PickPlaceCounterToSink-ep000097-right", "rc-PickPlaceCounterToSink-ep000097-wrist"]},
+      {"source_id": "rc-PickPlaceStoveToCounter-ep000044", "task": "PickPlaceStoveToCounter", "episode": 44, "steps": 156, "interaction_type": "pick_place", "subtype": "stove_to_counter", "w4_source_ids": ["rc-PickPlaceStoveToCounter-ep000044-left", "rc-PickPlaceStoveToCounter-ep000044-right"]},
+      {"source_id": "rc-PickPlaceStoveToCounter-ep000092", "task": "PickPlaceStoveToCounter", "episode": 92, "steps": 178, "interaction_type": "pick_place", "subtype": "stove_to_counter", "w4_source_ids": ["rc-PickPlaceStoveToCounter-ep000092-left", "rc-PickPlaceStoveToCounter-ep000092-right"]},
+      {"source_id": "rc-StartCoffeeMachine-ep000035", "task": "StartCoffeeMachine", "episode": 35, "steps": 132, "interaction_type": "fine_contact", "subtype": "button", "w4_source_ids": ["rc-StartCoffeeMachine-ep000035-left", "rc-StartCoffeeMachine-ep000035-right"]},
+      {"source_id": "rc-StartCoffeeMachine-ep000064", "task": "StartCoffeeMachine", "episode": 64, "steps": 104, "interaction_type": "fine_contact", "subtype": "button", "w4_source_ids": ["rc-StartCoffeeMachine-ep000064-left", "rc-StartCoffeeMachine-ep000064-right"]},
+      {"source_id": "rc-TurnOnMicrowave-ep000040", "task": "TurnOnMicrowave", "episode": 40, "steps": 133, "interaction_type": "fine_contact", "subtype": "button", "w4_source_ids": ["rc-TurnOnMicrowave-ep000040-left", "rc-TurnOnMicrowave-ep000040-right"]},
+      {"source_id": "rc-TurnOnMicrowave-ep000101", "task": "TurnOnMicrowave", "episode": 101, "steps": 159, "interaction_type": "fine_contact", "subtype": "button", "w4_source_ids": ["rc-TurnOnMicrowave-ep000101-left", "rc-TurnOnMicrowave-ep000101-right"]},
+      {"source_id": "rc-TurnOnStove-ep000038", "task": "TurnOnStove", "episode": 38, "steps": 203, "interaction_type": "fine_contact", "subtype": "knob", "w4_source_ids": ["rc-TurnOnStove-ep000038-left", "rc-TurnOnStove-ep000038-right", "rc-TurnOnStove-ep000038-wrist"]},
+      {"source_id": "rc-TurnOnStove-ep000055", "task": "TurnOnStove", "episode": 55, "steps": 115, "interaction_type": "fine_contact", "subtype": "knob", "w4_source_ids": ["rc-TurnOnStove-ep000055-left", "rc-TurnOnStove-ep000055-right", "rc-TurnOnStove-ep000055-wrist"]}
+    ]
+  },
+  "robotwin": {
+    "status": "rendered",
+    "jobs": "all tier=calibration jobs of configs/bench/sources_robotwin.json (22 = aloha + 4 homogeneous + 6 heterogeneous pairs, 2 trajectories each); source_id rt-<job_id>",
+    "w4_collected": "outputs/bench/_staging/robotwin_raw/<job_id>/ (seed + _traj_data planner path replayed, no planning)",
+    "python": "python",
+    "cameras": {"third_person": "head_camera", "wrist": "<active arm>_camera"},
+    "edits": {"scene": "wall / ground / table (top + legs) swapped to RoboTwin seen DR textures (500-texture subset) at the CIELAB distance percentile; wall and table rebuilt as textured copies, ground takes the mean colour",
+              "material": "table top (counter) and legs (cab) texture swap",
+              "lighting": "ambient / light colour and point-light shift",
+              "clutter": "static RoboTwin distractor models (radius <= 0.12 m) on the table, clear of robot links and actor paths, visible in the head camera",
+              "robot_appearance": "robot render materials (textured aloha links only tint)"},
+    "negatives": "all kinds; object_scale = per-frame proxy of the object's own geometry, object_replace = magenta box / cylinder proxy (originals parked)",
+    "edited_negatives": "head camera only, one edit tier per negative (round-robin)",
+    "note": "scripts/bench_render_reference_robotwin.py --job-id <job_id> on a GPU node after `source env/setup_env.sh`; SAPIEN ray-traced Large_D435 640x480 at 250/15 fps; kinematic write-back reproduces W4 keypoints to 1e-7 m; the reference frame is re-rendered after every edit revert (job aborts on a render-state leak)"
+  }
+}

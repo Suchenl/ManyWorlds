@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""Build the ManyWorlds project page from site_src/ (index.html, data/*.json, assets/).
+
+    python3 tools/build_site.py                                   # public page -> site/index.html (+ site/assets/img)
+    python3 tools/build_site.py --anonymous --out <dir>           # anonymous offline page + only the media it uses
+
+site_src/index.html marks variant-only blocks with <!--PUBLIC-->...<!--/PUBLIC--> and <!--ANON-->...<!--/ANON-->.
+Authors, links and BibTeX come from site_src/authors.json; while it has "pending": true the public page shows a
+placeholder and the build prints a warning. The page itself is assembled by site_src/tools/build_page.py (CSS, JS,
+Chinese strings and data inlined into one file); videos and images stay external under assets/. The anonymous build
+fails if any identifying string remains. Standard library only.
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import os
+import re
+import shutil
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "site_src"
+SITE = ROOT / "site"
+sys.path.insert(0, str(SRC / "tools"))
+from build_page import STATIC_RE, embed, fill, inline_assets, load_data, sync_numbers  # noqa: E402
+
+BLOCK = {"public": ("PUBLIC", "ANON"), "anonymous": ("ANON", "PUBLIC")}
+IDENTIFYING = [r"Suchenl", r"github\.com", r"github\.io", r"arxiv\.org"]
+MEDIA_EXT = re.compile(r"\.(mp4|webm|jpe?g|png|webp|gif|svg)$", re.I)
+ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">{}</svg>')
+PDF_ICON = ICON.format('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/>')
+PLAY_ICON = ICON.format('<rect x="2" y="5" width="20" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>')
+
+
+def private_patterns() -> list[str]:
+    """Extra regexes (one per line) naming internal hosts, paths and people; kept out of the repository."""
+    path = Path(os.environ.get("MANYWORLDS_ANON_PATTERNS", SRC / "anonymity_patterns.local.txt"))
+    if not path.is_file():
+        sys.exit(f"anonymous build needs the private pattern list {path} (or set MANYWORLDS_ANON_PATTERNS)")
+    return [l.strip() for l in path.read_text().splitlines() if l.strip() and not l.lstrip().startswith("#")]
+
+
+def variant(text: str, keep: str, drop: str) -> str:
+    text = re.sub(rf"[ \t]*<!--{drop}-->.*?<!--/{drop}-->\n?", "", text, flags=re.S)
+    return text.replace(f"<!--{keep}-->", "").replace(f"<!--/{keep}-->", "")
+
+
+def authors_html(cfg: dict) -> str:
+    if cfg.get("pending"):
+        return '<div class="authors">Author list to be announced</div>'
+    names = []
+    for a in cfg["authors"]:
+        marks = [str(i) for i in a.get("affiliations", [])]
+        if a.get("equal"):
+            marks.append("†")
+        if a.get("corresponding"):
+            marks.append("*")
+        if a.get("leader"):
+            marks.append("‡")
+        mark = ",".join(marks)
+        label = html.escape(a["name"]) + (f"<sup>{mark}</sup>" if mark else "")
+        names.append(f'<a href="{html.escape(a["url"])}">{label}</a>' if a.get("url") else label)
+    affils = " · ".join(f"<sup>{i}</sup>{html.escape(n)}" for i, n in enumerate(cfg["affiliations"], 1))
+    notes = " · ".join(html.escape(n) for n in cfg.get("notes", []))
+    return f'<div class="authors">{", ".join(names)}<br>{affils}' + (f"<br>{notes}" if notes else "") + "</div>"
+
+
+def bibtex(cfg: dict, kind: str) -> str:
+    if kind == "anonymous":
+        names, venue = "Anonymous", "booktitle = {Under review}"
+    else:
+        names = " and ".join(a["name"] for a in cfg["authors"]) if not cfg.get("pending") else "ManyWorlds Authors"
+        venue = f"journal   = {{{'arXiv preprint arXiv:' + cfg['arxiv_id'] if cfg.get('arxiv_id') else 'arXiv preprint'}}}"
+    return "\n".join([f"@{'inproceedings' if kind == 'anonymous' else 'article'}{{manyworlds{cfg.get('year', 2026)},",
+                      "  title     = {One Trajectory, Many Worlds: Scaling Robot Video-Action Data",
+                      "               with Quality-Aware Generative Re-Rendering},",
+                      f"  author    = {{{names}}},", f"  {venue},", f"  year      = {{{cfg.get('year', 2026)}}}", "}"])
+
+
+def paper_buttons(cfg: dict) -> str:
+    if cfg.get("arxiv_id"):
+        return f'<a class="btn primary" href="https://arxiv.org/abs/{cfg["arxiv_id"]}">{PDF_ICON}arXiv</a>'
+    return f'<span class="btn disabled" title="Link added when the preprint is online">{PDF_ICON}arXiv <small>soon</small></span>'
+
+
+def video_button(src: str | None) -> str:
+    return f'<a class="btn" href="#overview">{PLAY_ICON}Overview video</a>' if src else ""
+
+
+def video_section(src: str | None) -> str:
+    if not src:
+        return ""
+    return ('<section class="s" id="overview">\n  <div class="wrap">\n    <div class="kicker">Overview video · about 2.5 minutes</div>\n'
+            '    <h2>ManyWorlds in under three minutes</h2>\n'
+            f'    <div class="ovw"><video controls playsinline preload="metadata" poster="assets/video/manyworlds_promo.jpg" src="{src}"></video></div>\n'
+            '    <p class="note">English narration with subtitles; turn the sound on. The sections below give every number and clip in full.</p>\n'
+            '  </div>\n</section>\n')
+
+
+def media_refs(x, acc: set) -> set:
+    if isinstance(x, dict):
+        for v in x.values():
+            media_refs(v, acc)
+    elif isinstance(x, list):
+        for v in x:
+            media_refs(v, acc)
+    elif isinstance(x, str) and x.startswith("assets/") and MEDIA_EXT.search(x):
+        acc.add(x)
+    return acc
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--anonymous", action="store_true")
+    ap.add_argument("--out", type=Path, help="output directory (default: site/)")
+    ap.add_argument("--video", help="overview video path relative to the output directory")
+    a = ap.parse_args()
+    kind = "anonymous" if a.anonymous else "public"
+    out = (a.out or SITE).resolve()
+    cfg = json.loads((SRC / "authors.json").read_text())
+
+    data = load_data()
+    data["paper"] = sync_numbers(data["paper"], data["numbers"])
+    data["paper"]["bibtex"] = bibtex(cfg, kind)
+    data["paper"]["links"] = {"paper": None, "code": None, "dataset": None}
+    values = data["numbers"]["values"]
+    data["paper"] = json.loads(fill(json.dumps(data["paper"], ensure_ascii=False), values))
+
+    default_video = "assets/video/manyworlds_promo.mp4"
+    vid = a.video or (default_video if kind == "public" and (SITE / default_video).is_file() else None)
+    page = variant((SRC / "index.html").read_text(encoding="utf-8"), *BLOCK[kind])
+    page = (page.replace("@@AUTHORS@@", authors_html(cfg)).replace("@@PAPER_BUTTONS@@", paper_buttons(cfg))
+                .replace("@@VIDEO_BUTTON@@", video_button(vid)).replace("@@VIDEO_SECTION@@", video_section(vid)))
+    if "@@" in page:
+        sys.exit(f"unfilled placeholder: {sorted(set(re.findall(r'@@\\w+@@', page)))}")
+    built = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    page = embed(fill(page, values), {**data, "media_base": "", "prefer_embedded": True, "built": built})
+    page = inline_assets(page, "")
+
+    out.mkdir(parents=True, exist_ok=True)
+    refs = media_refs(data["media"], set()) | {m.group(2)[:-1] for m in STATIC_RE.finditer(page)}
+    refs |= set(re.findall(r'(?:src|poster|href)="(assets/[^"]+)"', page))
+    missing = sorted(r for r in refs if not (SRC / r).is_file())
+    if missing:
+        sys.exit(f"missing assets ({len(missing)}): {missing[:5]}")
+    for r in sorted(refs):
+        src, dst = (SRC / r).resolve(), out / r
+        if src == dst.resolve():
+            continue
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dst)
+    (out / "index.html").write_text(page, encoding="utf-8")
+    print(f"{out / 'index.html'}: {kind}, {len(page.encode()) / 1e6:.2f} MB, {len(refs)} assets")
+    if kind == "public" and cfg.get("pending"):
+        print("WARNING: site_src/authors.json is pending; the public page shows a placeholder author line.")
+    if kind == "anonymous":
+        names = [] if cfg.get("pending") else [re.escape(x["name"]) for x in cfg["authors"]] + \
+                [re.escape(x) for x in cfg["affiliations"]]
+        pattern = re.compile("|".join(IDENTIFYING + private_patterns() + names), re.I)
+        hits = []
+        for f in out.rglob("*"):
+            rel = f.relative_to(out).as_posix()
+            hits += [f"path {rel}: {m.group(0)}" for m in pattern.finditer(rel)]
+            if f.is_file() and f.suffix in {".html", ".css", ".js", ".json", ".md", ".txt", ".svg"}:
+                hits += [f"{rel}: {m.group(0)}" for m in pattern.finditer(f.read_text(errors="replace"))]
+        if hits:
+            sys.exit("identifying strings in the anonymous build:\n" + "\n".join(hits[:40]))
+        print("anonymity scan: no identifying strings")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,11 @@
+{
+  "name": "deepseek_v41_flash_local",
+  "kind": "openai_chat",
+  "model": "unirobo-deepseek-v41-flash",
+  "base_url": "http://127.0.0.1:8002/v1",
+  "api_key_optional": true,
+  "image_detail": "original",
+  "reasoning_effort": "high",
+  "top_p": 0.95,
+  "max_output_tokens": 8192
+}

@@ -1,0 +1,1154 @@
+{
+  "version": 1,
+  "dataset": "table30",
+  "source_set": "w4b_extra",
+  "tier": "broad",
+  "module": "manyworlds.bench.sources_extra.table30",
+  "description": "RoboChallenge Table30 real-robot sources (gt_kind = tracker_pseudo; no camera calibration shipped).",
+  "strata": {
+    "task": {
+      "arrange_flowers": 1,
+      "clean_dining_table": 1,
+      "arrange_fruits_in_basket": 1,
+      "move_objects_into_box": 1,
+      "arrange_paper_cups": 1,
+      "make_vegetarian_sandwich": 1,
+      "hang_toothbrush_cup": 1,
+      "press_three_buttons": 1,
+      "fold_dishcloth": 1,
+      "plug_in_network_cable": 1,
+      "set_the_plates": 1,
+      "open_the_drawer": 1,
+      "pour_fries_into_plate": 1,
+      "shred_scrap_paper": 1,
+      "place_shoes_on_rack": 1,
+      "put_opener_in_drawer": 1,
+      "sort_books": 1,
+      "put_cup_on_coaster": 1,
+      "put_pen_into_pencil_case": 1,
+      "stack_color_blocks": 1,
+      "search_green_boxes": 1,
+      "scan_QR_code": 1,
+      "sort_electronic_products": 1,
+      "stack_bowls": 1
+    },
+    "camera": {
+      "global_realsense_rgb": 11,
+      "cam_high_rgb": 7,
+      "main_realsense_rgb": 2,
+      "arm_realsense_rgb": 2,
+      "cam_wrist_right_rgb": 1,
+      "handeye_realsense_rgb": 1
+    }
+  },
+  "episodes": [
+    {
+      "task": "arrange_flowers",
+      "episode": "episode_000688",
+      "robot_id": "arx5_1",
+      "kind": "arx5",
+      "prompt": "insert the three flowers on the table into the vase one by one",
+      "task_tag": [
+        "repeated",
+        "single-arm",
+        "ARX5",
+        "precise3d"
+      ],
+      "fps": 30.0,
+      "frames": 2389,
+      "videos": {
+        "arm_realsense_rgb": [
+          24119313408,
+          26539162
+        ],
+        "global_realsense_rgb": [
+          24145853440,
+          12509869
+        ],
+        "right_realsense_rgb": [
+          24158364160,
+          9568313
+        ]
+      },
+      "states": {
+        "states.jsonl": [
+          24118017536,
+          1294834
+        ]
+      },
+      "domain": "table30",
+      "camera": "global_realsense_rgb",
+      "cameras": [
+        "arm_realsense_rgb",
+        "global_realsense_rgb",
+        "right_realsense_rgb"
+      ],
+      "rank": 0,
+      "episode_key": "arrange_flowers/episode_000688",
+      "source_id": "t30-arrangeflowers-ep000688-globalrealsenser"
+    },
+    {
+      "task": "clean_dining_table",
+      "episode": "episode_000478",
+      "robot_id": "aloha_4",
+      "kind": "aloha",
+      "prompt": "place all the trash into the green trash bin, and put the dishes into the transparent basket",
+      "task_tag": [
+        "repeated",
+        "two-arm",
+        "ALOHA",
+        "classification"
+      ],
+      "fps": 30.0,
+      "frames": 1600,
+      "videos": {
+        "cam_high_rgb": [
+          13943718400,
+          9810853
+        ],
+        "cam_wrist_left_rgb": [
+          13953529856,
+          5765299
+        ],
+        "cam_wrist_right_rgb": [
+          13959296000,
+          10469823
+        ]
+      },
+      "states": {
+        "left_states.jsonl": [
+          13941287936,
+          1222983
+        ],
+        "right_states.jsonl": [
+          13942511616,
+          1205409
+        ]
+      },
+      "domain": "table30",
+      "camera": "cam_high_rgb",
+      "cameras": [
+        "cam_high_rgb",
+        "cam_wrist_left_rgb",
+        "cam_wrist_right_rgb"
+      ],
+      "rank": 1,
+      "episode_key": "clean_dining_table/episode_000478",
+      "source_id": "t30-cleandiningtable-ep000478-camhighrgb"
+    },
+    {
+      "task": "arrange_fruits_in_basket",
+      "episode": "episode_000550",
+      "robot_id": "UR5_2",
+      "kind": "ur5",
+      "prompt": "Place the four fruits into the nearby basket one by one",
+      "task_tag": [
+        "simple-pick",
+        "repeated",
+        "single-arm",
+        "UR5"
+      ],
+      "fps": 30.0,
+      "frames": 2128,
+      "videos": {
+        "global_realsense_rgb": [
+          55767299584,
+          44471914
+        ],
+        "handeye_realsense_rgb": [
+          55811772416,
+          45672332
+        ]
+      },
+      "states": {
+        "states.jsonl": [
+          55766563840,
+          734494
+        ]
+      },
+      "domain": "table30",
+      "camera": "global_realsense_rgb",
+      "cameras": [
+        "global_realsense_rgb",
+        "handeye_realsense_rgb"
+      ],
+      "rank": 2,
+      "episode_key": "arrange_fruits_in_basket/episode_000550",
+      "source_id": "t30-arrangefruitsinbasket-ep000550-globalrealsenser"
+    },
+    {
+      "task": "move_objects_into_box",
+      "episode": "episode_000596",
+      "robot_id": "Franka_3",
+      "kind": "franka",
+      "prompt": "place all the clutter on the desk into the white box",
+      "task_tag": [
+        "repeated",
+        "single-arm",
+        "Franka"
+      ],
+      "fps": 30.0,
+      "frames": 1108,
+      "videos": {
+        "handeye_realsense_rgb": [
+          8723588608,
+          5670263
+        ],
+        "main_realsense_rgb": [
+          8729259520,
+          3591423
+        ],
+        "side_realsense_rgb": [
+          8732851712,
+          4307612
+        ]
+      },
+      "states": {
+        "states.jsonl": [
+          8723138560,
+          448725
+        ]
+      },
+      "domain": "table30",
+      "camera": "main_realsense_rgb",
+      "cameras": [
+        "handeye_realsense_rgb",
+        "main_realsense_rgb",
+        "side_realsense_rgb"
+      ],
+      "rank": 3,
+      "episode_key": "move_objects_into_box/episode_000596",
+      "source_id": "t30-moveobjectsintobox-ep000596-mainrealsensergb"
+    },
+    {
+      "task": "arrange_paper_cups",
+      "episode": "episode_000586",
+      "robot_id": "arx5_1",
+      "kind": "arx5",
+      "prompt": "stack the four paper cups on top of the paper cup closest to the shelf one by one and place the stacked cups on the shelf",
+      "task_tag": [
+        "repeated",
+        "single-arm",
+        "ARX5",
+        "precise3d"
+      ],
+      "fps": 30.0,
+      "frames": 2036,
+      "videos": {
+        "arm_realsense_rgb": [
+          14211566592,
+          6623604
+        ],
+        "global_realsense_rgb": [
+          14218190848,
+          11362606
+        ],
+        "right_realsense_rgb": [
+          14229554176,
+          6338048
+        ]
+      },
+      "states": {
+        "states.jsonl": [
+          14210471424,
+          1093727
+        ]
+      },
+      "domain": "table30",
+      "camera": "arm_realsense_rgb",
+      "cameras": [
+        "arm_realsense_rgb",
+        "global_realsense_rgb",
+        "right_realsense_rgb"
+      ],
+      "rank": 4,
+      "episode_key": "arrange_paper_cups/episode_000586",
+      "source_id": "t30-arrangepapercups-ep000586-armrealsensergb"
+    },
+    {
+      "task": "make_vegetarian_sandwich",
+      "episode": "episode_000906",
+      "robot_id": "aloha_3",
+      "kind": "aloha",
+      "prompt": "make a vegetable sandwich",
+      "task_tag": [
+        "bimanual",
+        "two-arm",
+        "ALOHA",
+        "precise3d"
+      ],
+      "fps": 30.0,
+      "frames": 1200,
+      "videos": {
+        "cam_high_rgb": [
+          17971615232,
+          4778658
+        ],
+        "cam_wrist_left_rgb": [
+          17976394752,
+          7749150
+        ],
+        "cam_wrist_right_rgb": [
+          17984144896,
+          5204036
+        ]
+      },
+      "states": {
+        "left_states.jsonl": [
+          17969947136,
+          836592
+        ],
+        "right_states.jsonl": [
+          17970784256,
+          829638
+        ]
+      },
+      "domain": "table30",
+      "camera": "cam_high_rgb",
+      "cameras": [
+        "cam_high_rgb",
+        "cam_wrist_left_rgb",
+        "cam_wrist_right_rgb"
+      ],
+      "rank": 5,
+      "episode_key": "make_vegetarian_sandwich/episode_000906",
+      "source_id": "t30-makevegetariansandwich-ep000906-camhighrgb"
+    },
+    {
+      "task": "hang_toothbrush_cup",
+      "episode": "episode_000009",
+      "robot_id": "UR5_2",
+      "kind": "ur5",
+      "prompt": "hang the orange toothbrush cup on the cup holder",
+      "task_tag": [
+        "multiview",
+        "single-arm",
+        "UR5",
+        "precise3d"
+      ],
+      "fps": 30.0,
+      "frames": 1038,
+      "videos": {
+        "global_realsense_rgb": [
+          223849984,
+          13566331
+        ],
+        "handeye_realsense_rgb": [
+          237416960,
+          9789747
+        ]
+      },
+      "states": {
+        "states.jsonl": [
+          223491072,
+          357542
+        ]
+      },
+      "domain": "table30",
+      "camera": "global_realsense_rgb",
+      "cameras": [
+        "global_realsense_rgb",
+        "handeye_realsense_rgb"
+      ],
+      "rank": 6,
+      "episode_key": "hang_toothbrush_cup/episode_000009",
+      "source_id": "t30-hangtoothbrushcup-ep000009-globalrealsenser"
+    },
+    {
+      "task": "press_three_buttons",
+      "episode": "episode_000398",
+      "robot_id": "Franka_4",
+      "kind": "franka",
+      "prompt": "press the pink, blue, and green buttons in sequence",
+      "task_tag": [
+        "temporal",
+        "single-arm",
+        "Franka",
+        "repeated"
+      ],
+      "fps": 30.0,
+      "frames": 622,
+      "videos": {
+        "handeye_realsense_rgb": [
+          2871413248,
+          2287061
+        ],
+        "main_realsense_rgb": [
+          2873700864,
+          1529061
+        ],
+        "side_realsense_rgb": [
+          2875230720,
+          2164501
+        ]
+      },
+      "states": {
+        "states.jsonl": [
+          2871163904,
+          247998
+        ]
+      },
+      "domain": "table30",
+      "camera": "main_realsense_rgb",
+      "cameras": [
+        "handeye_realsense_rgb",
+        "main_realsense_rgb",
+        "side_realsense_rgb"
+      ],
+      "rank": 7,
+      "episode_key": "press_three_buttons/episode_000398",
+      "source_id": "t30-pressthreebuttons-ep000398-mainrealsensergb"
+    },
+    {
+      "task": "fold_dishcloth",
+      "episode": "episode_000382",
+      "robot_id": "arx5_2",
+      "kind": "arx5",
+      "prompt": "fold the dishcloth in half twice, then place it in the position slightly to the front and left",
+      "task_tag": [
+        "softbody",
+        "single-arm",
+        "ARX5"
+      ],
+      "fps": 30.0,
+      "frames": 755,
+      "videos": {
+        "arm_realsense_rgb": [
+          7417441792,
+          5229214
+        ],
+        "global_realsense_rgb": [
+          7422671872,
+          3959806
+        ],
+        "right_realsense_rgb": [
+          7426632192,
+          3470298
+        ]
+      },
+      "states": {
+        "states.jsonl": [
+          7417036288,
+          404415
+        ]
+      },
+      "domain": "table30",
+      "camera": "global_realsense_rgb",
+      "cameras": [
+        "arm_realsense_rgb",
+        "global_realsense_rgb",
+        "right_realsense_rgb"
+      ],
+      "rank": 8,
+      "episode_key": "fold_dishcloth/episode_000382",
+      "source_id": "t30-folddishcloth-ep000382-globalrealsenser"
+    },
+    {
+      "task": "plug_in_network_cable",
+      "episode": "episode_000078",
+      "robot_id": "aloha_6",
+      "kind": "aloha",
+      "prompt": "Insert the RJ45 connector of the Ethernet cable into the host.",
+      "task_tag": [
+        "bimanual",
+        "two-arm",
+        "ALOHA",
+        "precise3d"
+      ],
+      "fps": 30.0,
+      "frames": 800,
+      "videos": {
+        "cam_high_rgb": [
+          990722560,
+          2781143
+        ],
+        "cam_wrist_left_rgb": [
+          993504256,
+          2276671
+        ],
+        "cam_wrist_right_rgb": [
+          995781632,
+          4952723
+        ]
+      },
+      "states": {
+        "left_states.jsonl": [
+          989600768,
+          557135
+        ],
+        "right_states.jsonl": [
+          990158848,
+          562327
+        ]
+      },
+      "domain": "table30",
+      "camera": "cam_wrist_right_rgb",
+      "cameras": [
+        "cam_high_rgb",
+        "cam_wrist_left_rgb",
+        "cam_wrist_right_rgb"
+      ],
+      "rank": 9,
+      "episode_key": "plug_in_network_cable/episode_000078",
+      "source_id": "t30-pluginnetworkcable-ep000078-camwristrightrgb"
+    },
+    {
+      "task": "set_the_plates",
+      "episode": "episode_000224",
+      "robot_id": "UR5_3",
+      "kind": "ur5",
+      "prompt": "place the three plates onto the plate rack one by one",
+      "task_tag": [
+        "repeated",
+        "single-arm",
+        "UR5"
+      ],
+      "fps": 30.0,
+      "frames": 2724,
+      "videos": {
+        "global_realsense_rgb": [
+          33508898304,
+          44773787
+        ],
+        "handeye_realsense_rgb": [
+          33553672704,
+          54820264
+        ]
+      },
+      "states": {
+        "states.jsonl": [
+          33507969024,
+          928123
+        ]
+      },
+      "domain": "table30",
+      "camera": "global_realsense_rgb",
+      "cameras": [
+        "global_realsense_rgb",
+        "handeye_realsense_rgb"
+      ],
+      "rank": 10,
+      "episode_key": "set_the_plates/episode_000224",
+      "source_id": "t30-settheplates-ep000224-globalrealsenser"
+    },
+    {
+      "task": "open_the_drawer",
+      "episode": "episode_000018",
+      "robot_id": "arx5_1",
+      "kind": "arx5",
+      "prompt": "open the drawer",
+      "task_tag": [
+        "precise3d",
+        "single-arm",
+        "ARX5",
+        "manipulation"
+      ],
+      "fps": 30.0,
+      "frames": 643,
+      "videos": {
+        "arm_realsense_rgb": [
+          173184512,
+          2867838
+        ],
+        "global_realsense_rgb": [
+          176053248,
+          2865051
+        ],
+        "right_realsense_rgb": [
+          178918912,
+          1488593
+        ]
+      },
+      "states": {
+        "states.jsonl": [
+          172838400,
+          344693
+        ]
+      },
+      "domain": "table30",
+      "camera": "global_realsense_rgb",
+      "cameras": [
+        "arm_realsense_rgb",
+        "global_realsense_rgb",
+        "right_realsense_rgb"
+      ],
+      "rank": 11,
+      "episode_key": "open_the_drawer/episode_000018",
+      "source_id": "t30-openthedrawer-ep000018-globalrealsenser"
+    },
+    {
+      "task": "pour_fries_into_plate",
+      "episode": "episode_000164",
+      "robot_id": "aloha_5",
+      "kind": "aloha",
+      "prompt": "open the box lid and pour the chips from the box onto the plate.",
+      "task_tag": [
+        "bimanual",
+        "two-arm",
+        "ALOHA",
+        "precise3d"
+      ],
+      "fps": 30.0,
+      "frames": 1100,
+      "videos": {
+        "cam_high_rgb": [
+          2507548160,
+          5545676
+        ],
+        "cam_wrist_left_rgb": [
+          2513094656,
+          3535935
+        ],
+        "cam_wrist_right_rgb": [
+          2516631552,
+          7342316
+        ]
+      },
+      "states": {
+        "left_states.jsonl": [
+          2505886208,
+          832169
+        ],
+        "right_states.jsonl": [
+          2506719232,
+          827544
+        ]
+      },
+      "domain": "table30",
+      "camera": "cam_high_rgb",
+      "cameras": [
+        "cam_high_rgb",
+        "cam_wrist_left_rgb",
+        "cam_wrist_right_rgb"
+      ],
+      "rank": 12,
+      "episode_key": "pour_fries_into_plate/episode_000164",
+      "source_id": "t30-pourfriesintoplate-ep000164-camhighrgb"
+    },
+    {
+      "task": "shred_scrap_paper",
+      "episode": "episode_000375",
+      "robot_id": "UR5_2",
+      "kind": "ur5",
+      "prompt": "place the white paper on the shelf into the shredder for shredding",
+      "task_tag": [
+        "precise3d",
+        "single-arm",
+        "UR5",
+        "softbody",
+        "multiview"
+      ],
+      "fps": 30.0,
+      "frames": 922,
+      "videos": {
+        "global_realsense_rgb": [
+          17431294976,
+          19305679
+        ],
+        "handeye_realsense_rgb": [
+          17450601472,
+          19319222
+        ]
+      },
+      "states": {
+        "states.jsonl": [
+          17430976000,
+          317615
+        ]
+      },
+      "domain": "table30",
+      "camera": "global_realsense_rgb",
+      "cameras": [
+        "global_realsense_rgb",
+        "handeye_realsense_rgb"
+      ],
+      "rank": 13,
+      "episode_key": "shred_scrap_paper/episode_000375",
+      "source_id": "t30-shredscrappaper-ep000375-globalrealsenser"
+    },
+    {
+      "task": "place_shoes_on_rack",
+      "episode": "episode_000086",
+      "robot_id": "arx5_2",
+      "kind": "arx5",
+      "prompt": "place these shoes on the shoe rack",
+      "task_tag": [
+        "simple-pick",
+        "single-arm",
+        "ARX5"
+      ],
+      "fps": 30.0,
+      "frames": 1040,
+      "videos": {
+        "arm_realsense_rgb": [
+          1146119168,
+          3914404
+        ],
+        "global_realsense_rgb": [
+          1150034432,
+          3771289
+        ],
+        "right_realsense_rgb": [
+          1153806336,
+          3273015
+        ]
+      },
+      "states": {
+        "states.jsonl": [
+          1145559040,
+          558663
+        ]
+      },
+      "domain": "table30",
+      "camera": "arm_realsense_rgb",
+      "cameras": [
+        "arm_realsense_rgb",
+        "global_realsense_rgb",
+        "right_realsense_rgb"
+      ],
+      "rank": 14,
+      "episode_key": "place_shoes_on_rack/episode_000086",
+      "source_id": "t30-placeshoesonrack-ep000086-armrealsensergb"
+    },
+    {
+      "task": "put_opener_in_drawer",
+      "episode": "episode_000295",
+      "robot_id": "aloha_4",
+      "kind": "aloha",
+      "prompt": "place the can opener into the right-hand drawer",
+      "task_tag": [
+        "precise3d",
+        "two-arm",
+        "ALOHA",
+        "manipulation"
+      ],
+      "fps": 30.0,
+      "frames": 800,
+      "videos": {
+        "cam_high_rgb": [
+          4212702720,
+          4646947
+        ],
+        "cam_wrist_left_rgb": [
+          4217350656,
+          4862292
+        ],
+        "cam_wrist_right_rgb": [
+          4222213632,
+          5311978
+        ]
+      },
+      "states": {
+        "left_states.jsonl": [
+          4211577856,
+          545960
+        ],
+        "right_states.jsonl": [
+          4212124672,
+          577000
+        ]
+      },
+      "domain": "table30",
+      "camera": "cam_high_rgb",
+      "cameras": [
+        "cam_high_rgb",
+        "cam_wrist_left_rgb",
+        "cam_wrist_right_rgb"
+      ],
+      "rank": 15,
+      "episode_key": "put_opener_in_drawer/episode_000295",
+      "source_id": "t30-putopenerindrawer-ep000295-camhighrgb"
+    },
+    {
+      "task": "sort_books",
+      "episode": "episode_000432",
+      "robot_id": "UR5_2",
+      "kind": "ur5",
+      "prompt": "place the three books on the shelf into the corresponding book sections of the black bookshelf",
+      "task_tag": [
+        "precise3d",
+        "single-arm",
+        "UR5",
+        "repeated",
+        "classification"
+      ],
+      "fps": 30.0,
+      "frames": 2963,
+      "videos": {
+        "global_realsense_rgb": [
+          56350790144,
+          61901884
+        ],
+        "handeye_realsense_rgb": [
+          56412692992,
+          61734130
+        ]
+      },
+      "states": {
+        "states.jsonl": [
+          56349767680,
+          1021090
+        ]
+      },
+      "domain": "table30",
+      "camera": "global_realsense_rgb",
+      "cameras": [
+        "global_realsense_rgb",
+        "handeye_realsense_rgb"
+      ],
+      "rank": 16,
+      "episode_key": "sort_books/episode_000432",
+      "source_id": "t30-sortbooks-ep000432-globalrealsenser"
+    },
+    {
+      "task": "put_cup_on_coaster",
+      "episode": "episode_000033",
+      "robot_id": "arx5_2",
+      "kind": "arx5",
+      "prompt": "place the cup on the coaster",
+      "task_tag": [
+        "simple-pick",
+        "single-arm",
+        "ARX5"
+      ],
+      "fps": 30.0,
+      "frames": 1044,
+      "videos": {
+        "arm_realsense_rgb": [
+          197934592,
+          3389783
+        ],
+        "global_realsense_rgb": [
+          201325056,
+          4104106
+        ],
+        "right_realsense_rgb": [
+          205429760,
+          2468305
+        ]
+      },
+      "states": {
+        "states.jsonl": [
+          197361664,
+          571613
+        ]
+      },
+      "domain": "table30",
+      "camera": "global_realsense_rgb",
+      "cameras": [
+        "arm_realsense_rgb",
+        "global_realsense_rgb",
+        "right_realsense_rgb"
+      ],
+      "rank": 17,
+      "episode_key": "put_cup_on_coaster/episode_000033",
+      "source_id": "t30-putcuponcoaster-ep000033-globalrealsenser"
+    },
+    {
+      "task": "put_pen_into_pencil_case",
+      "episode": "episode_000449",
+      "robot_id": "aloha_5",
+      "kind": "aloha",
+      "prompt": "place the pen on the table into the pencil case",
+      "task_tag": [
+        "manipulation",
+        "two-arm",
+        "ALOHA",
+        "bimanual"
+      ],
+      "fps": 30.0,
+      "frames": 450,
+      "videos": {
+        "cam_high_rgb": [
+          2866789888,
+          1396339
+        ],
+        "cam_wrist_left_rgb": [
+          2868187136,
+          1945863
+        ],
+        "cam_wrist_right_rgb": [
+          2870133760,
+          2374196
+        ]
+      },
+      "states": {
+        "left_states.jsonl": [
+          2866106880,
+          338767
+        ],
+        "right_states.jsonl": [
+          2866446336,
+          342158
+        ]
+      },
+      "domain": "table30",
+      "camera": "cam_high_rgb",
+      "cameras": [
+        "cam_high_rgb",
+        "cam_wrist_left_rgb",
+        "cam_wrist_right_rgb"
+      ],
+      "rank": 18,
+      "episode_key": "put_pen_into_pencil_case/episode_000449",
+      "source_id": "t30-putpenintopencilcase-ep000449-camhighrgb"
+    },
+    {
+      "task": "stack_color_blocks",
+      "episode": "episode_000008",
+      "robot_id": "UR5_2",
+      "kind": "ur5",
+      "prompt": "stack the yellow block on top of the orange block",
+      "task_tag": [
+        "simple-pick",
+        "single-arm",
+        "UR5",
+        "classification"
+      ],
+      "fps": 30.0,
+      "frames": 732,
+      "videos": {
+        "global_realsense_rgb": [
+          129951232,
+          10612599
+        ],
+        "handeye_realsense_rgb": [
+          140564480,
+          6664140
+        ]
+      },
+      "states": {
+        "states.jsonl": [
+          129697280,
+          252518
+        ]
+      },
+      "domain": "table30",
+      "camera": "handeye_realsense_rgb",
+      "cameras": [
+        "global_realsense_rgb",
+        "handeye_realsense_rgb"
+      ],
+      "rank": 19,
+      "episode_key": "stack_color_blocks/episode_000008",
+      "source_id": "t30-stackcolorblocks-ep000008-handeyerealsense"
+    },
+    {
+      "task": "search_green_boxes",
+      "episode": "episode_000110",
+      "robot_id": "arx5_2",
+      "kind": "arx5",
+      "prompt": "search through the stack of blocks for the green blocks and place it into the yellow box",
+      "task_tag": [
+        "multiview",
+        "single-arm",
+        "ARX5"
+      ],
+      "fps": 30.0,
+      "frames": 1558,
+      "videos": {
+        "arm_realsense_rgb": [
+          1458605568,
+          5807384
+        ],
+        "global_realsense_rgb": [
+          1464413696,
+          8470461
+        ],
+        "right_realsense_rgb": [
+          1472884736,
+          5857285
+        ]
+      },
+      "states": {
+        "states.jsonl": [
+          1457768960,
+          835563
+        ]
+      },
+      "domain": "table30",
+      "camera": "global_realsense_rgb",
+      "cameras": [
+        "arm_realsense_rgb",
+        "global_realsense_rgb",
+        "right_realsense_rgb"
+      ],
+      "rank": 20,
+      "episode_key": "search_green_boxes/episode_000110",
+      "source_id": "t30-searchgreenboxes-ep000110-globalrealsenser"
+    },
+    {
+      "task": "scan_QR_code",
+      "episode": "episode_000082",
+      "robot_id": "aloha_3",
+      "kind": "aloha",
+      "prompt": "scan the QR code on the medicine box using the scanner",
+      "task_tag": [
+        "bimanual",
+        "two-arm",
+        "ALOHA",
+        "temporal"
+      ],
+      "fps": 30.0,
+      "frames": 600,
+      "videos": {
+        "cam_high_rgb": [
+          430795264,
+          2035493
+        ],
+        "cam_wrist_left_rgb": [
+          432831488,
+          1205539
+        ],
+        "cam_wrist_right_rgb": [
+          434037760,
+          1572322
+        ]
+      },
+      "states": {
+        "left_states.jsonl": [
+          429945344,
+          424883
+        ],
+        "right_states.jsonl": [
+          430370816,
+          423229
+        ]
+      },
+      "domain": "table30",
+      "camera": "cam_high_rgb",
+      "cameras": [
+        "cam_high_rgb",
+        "cam_wrist_left_rgb",
+        "cam_wrist_right_rgb"
+      ],
+      "rank": 21,
+      "episode_key": "scan_QR_code/episode_000082",
+      "source_id": "t30-scanqrcode-ep000082-camhighrgb"
+    },
+    {
+      "task": "sort_electronic_products",
+      "episode": "episode_000864",
+      "robot_id": "arx5_3",
+      "kind": "arx5",
+      "prompt": "classify the four electronic products on the table and place them into the corresponding transparent baskets",
+      "task_tag": [
+        "repeated",
+        "single-arm",
+        "ARX5",
+        "classification"
+      ],
+      "fps": 30.0,
+      "frames": 1903,
+      "videos": {
+        "arm_realsense_rgb": [
+          24519673344,
+          9068126
+        ],
+        "global_realsense_rgb": [
+          24528742400,
+          9554575
+        ],
+        "right_realsense_rgb": [
+          24538297856,
+          7153152
+        ]
+      },
+      "states": {
+        "states.jsonl": [
+          24518657024,
+          1015084
+        ]
+      },
+      "domain": "table30",
+      "camera": "global_realsense_rgb",
+      "cameras": [
+        "arm_realsense_rgb",
+        "global_realsense_rgb",
+        "right_realsense_rgb"
+      ],
+      "rank": 22,
+      "episode_key": "sort_electronic_products/episode_000864",
+      "source_id": "t30-sortelectronicproducts-ep000864-globalrealsenser"
+    },
+    {
+      "task": "stack_bowls",
+      "episode": "episode_000168",
+      "robot_id": "aloha_5",
+      "kind": "aloha",
+      "prompt": "stack the two smaller bowls on top of the largest bowl one by one.",
+      "task_tag": [
+        "bimanual",
+        "two-arm",
+        "ALOHA",
+        "repeated",
+        "classification"
+      ],
+      "fps": 30.0,
+      "frames": 400,
+      "videos": {
+        "cam_high_rgb": [
+          930648064,
+          1401671
+        ],
+        "cam_wrist_left_rgb": [
+          932050432,
+          2013612
+        ],
+        "cam_wrist_right_rgb": [
+          934064640,
+          1976245
+        ]
+      },
+      "states": {
+        "left_states.jsonl": [
+          930036224,
+          301201
+        ],
+        "right_states.jsonl": [
+          930338304,
+          308490
+        ]
+      },
+      "domain": "table30",
+      "camera": "cam_high_rgb",
+      "cameras": [
+        "cam_high_rgb",
+        "cam_wrist_left_rgb",
+        "cam_wrist_right_rgb"
+      ],
+      "rank": 23,
+      "episode_key": "stack_bowls/episode_000168",
+      "source_id": "t30-stackbowls-ep000168-camhighrgb"
+    }
+  ],
+  "final": {
+    "sources": [
+      "t30-arrangeflowers-ep000688-globalrealsenser",
+      "t30-cleandiningtable-ep000478-camhighrgb",
+      "t30-arrangefruitsinbasket-ep000550-globalrealsenser",
+      "t30-moveobjectsintobox-ep000596-mainrealsensergb",
+      "t30-arrangepapercups-ep000586-armrealsensergb",
+      "t30-makevegetariansandwich-ep000906-camhighrgb",
+      "t30-hangtoothbrushcup-ep000009-globalrealsenser",
+      "t30-pressthreebuttons-ep000398-mainrealsensergb",
+      "t30-folddishcloth-ep000382-globalrealsenser",
+      "t30-pluginnetworkcable-ep000078-camwristrightrgb",
+      "t30-settheplates-ep000224-globalrealsenser",
+      "t30-openthedrawer-ep000018-globalrealsenser",
+      "t30-pourfriesintoplate-ep000164-camhighrgb",
+      "t30-shredscrappaper-ep000375-globalrealsenser",
+      "t30-placeshoesonrack-ep000086-armrealsensergb",
+      "t30-putopenerindrawer-ep000295-camhighrgb",
+      "t30-sortbooks-ep000432-globalrealsenser",
+      "t30-putcuponcoaster-ep000033-globalrealsenser",
+      "t30-putpenintopencilcase-ep000449-camhighrgb",
+      "t30-stackcolorblocks-ep000008-handeyerealsense",
+      "t30-searchgreenboxes-ep000110-globalrealsenser",
+      "t30-scanqrcode-ep000082-camhighrgb",
+      "t30-sortelectronicproducts-ep000864-globalrealsenser",
+      "t30-stackbowls-ep000168-camhighrgb"
+    ],
+    "missing": []
+  }
+}

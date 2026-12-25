@@ -1,0 +1,21 @@
+{
+  "mode": "appearance_transfer",
+  "embodiment_id": "aloha-agilex",
+  "source_action": "<source_action_id>",
+  "visual_action": "<robot_rgb_dir>",
+  "camera": {
+    "id": "head_camera"
+  },
+  "references": [
+    {
+      "path": "<robot_appearance_reference.png>",
+      "role": "appearance",
+      "media_type": "image",
+      "description": "surface appearance reference only"
+    }
+  ],
+  "task_text": "transfer robot color/material/finish only",
+  "metadata": {
+    "appearance_source": "image_reference"
+  }
+}

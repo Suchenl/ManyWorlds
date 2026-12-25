@@ -1,0 +1,9 @@
+{
+  "name": "gemini38_flash",
+  "kind": "openai_chat",
+  "model": "gemini-3.8-flash",
+  "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+  "api_key_env": "GEMINI_API_KEY",
+  "image_detail": null,
+  "max_output_tokens": 8192
+}

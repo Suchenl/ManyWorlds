@@ -1,0 +1,74 @@
+cff-version: 1.2.0
+message: "If you use ManyWorlds, please cite the paper."
+title: "ManyWorlds"
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/Suchenl/ManyWorlds"
+url: "https://suchenl.github.io/ManyWorlds/"
+authors:
+  - family-names: Chen
+    given-names: Yuzhuo
+    affiliation: "University of Science and Technology of China"
+  - family-names: Wang
+    given-names: Xinyu
+    affiliation: "Tsinghua University"
+  - family-names: Shi
+    given-names: Huafeng
+    affiliation: "Independent Researcher"
+  - family-names: Hong
+    given-names: Haoqin
+    affiliation: "University of Science and Technology of China; City University of Hong Kong"
+  - family-names: Tu
+    given-names: Jiahang
+    affiliation: "Zhejiang University"
+  - family-names: Wang
+    given-names: Yucheng
+    affiliation: "The Hong Kong University of Science and Technology"
+  - family-names: Li
+    given-names: Shujuan
+    affiliation: "Tsinghua University"
+  - family-names: Song
+    given-names: Zhiyuan
+    affiliation: "Tsinghua University; Harbin Institute of Technology"
+  - family-names: Xi
+    given-names: Teng
+    affiliation: "Independent Researcher"
+  - family-names: Zhang
+    given-names: Guoxin
+    affiliation: "Independent Researcher"
+  - family-names: Ma
+    given-names: Zehua
+    affiliation: "University of Science and Technology of China"
+  - family-names: Zhang
+    given-names: Weiming
+    affiliation: "University of Science and Technology of China"
+preferred-citation:
+  type: article
+  title: "One Trajectory, Many Worlds: Scaling Robot Video-Action Data with Quality-Aware Generative Re-Rendering"
+  authors:
+    - family-names: Chen
+      given-names: Yuzhuo
+    - family-names: Wang
+      given-names: Xinyu
+    - family-names: Shi
+      given-names: Huafeng
+    - family-names: Hong
+      given-names: Haoqin
+    - family-names: Tu
+      given-names: Jiahang
+    - family-names: Wang
+      given-names: Yucheng
+    - family-names: Li
+      given-names: Shujuan
+    - family-names: Song
+      given-names: Zhiyuan
+    - family-names: Xi
+      given-names: Teng
+    - family-names: Zhang
+      given-names: Guoxin
+    - family-names: Ma
+      given-names: Zehua
+    - family-names: Zhang
+      given-names: Weiming
+  journal: "arXiv preprint"
+  year: 2026

@@ -1,0 +1,3368 @@
+{
+ "ghost": [
+  {
+   "unit": "rt-franka_franka-place_empty_cup-clean-pub44-head__scene_mild",
+   "robot": "left arm: Franka Panda 7-DoF arm with parallel gripper; only the left arm is in view, the right arm stays outside the frame for the whole video and must not be drawn",
+   "task": "Use an arm to place the empty cup on the coaster",
+   "edit": "Repaint the walls and any vertical backdrop behind the work area with brown cork board panels. Everything else, including the work surface and the room layout, stays as it is.",
+   "robot_old": "left arm: Franka Panda 7-DoF arm with parallel gripper; right arm: Franka Panda 7-DoF arm with parallel gripper",
+   "panels": [
+    "source",
+    "both arms described",
+    "visible arm only"
+   ],
+   "video": {
+    "src": "assets/media/ghost/rt-franka_franka-place_empty_cup-clean-pub44-head--scene_mild.mp4",
+    "poster": "assets/media/ghost/rt-franka_franka-place_empty_cup-clean-pub44-head--scene_mild.jpg",
+    "w": 960,
+    "h": 240,
+    "cols": 3,
+    "rows": 1,
+    "sec": 5.17,
+    "bytes": 107545,
+    "crf": 27
+   }
+  },
+  {
+   "unit": "rt-franka_franka-move_can_pot-randomized-pub492-head__clutter_strong",
+   "robot": "right arm: Franka Panda 7-DoF arm with parallel gripper; only the right arm is in view, the left arm stays outside the frame for the whole video and must not be drawn",
+   "task": "There is a can and a pot on the table, use one arm to pick up the can and move it to beside the pot",
+   "edit": "Make the area around the task busy: fill the free parts of the wooden table with many still everyday items (books, notebooks, pens, small boxes, cups, and notebooks) that stay still, never touch the robot, the manipulated object or their path, and leave the task area itself clear.",
+   "robot_old": "left arm: Franka Panda 7-DoF arm with parallel gripper; right arm: Franka Panda 7-DoF arm with parallel gripper",
+   "panels": [
+    "source",
+    "both arms described",
+    "visible arm only"
+   ],
+   "video": {
+    "src": "assets/media/ghost/rt-franka_franka-move_can_pot-randomized-pub492-head--clutter_strong.mp4",
+    "poster": "assets/media/ghost/rt-franka_franka-move_can_pot-randomized-pub492-head--clutter_strong.jpg",
+    "w": 960,
+    "h": 240,
+    "cols": 3,
+    "rows": 1,
+    "sec": 4.46,
+    "bytes": 88954,
+    "crf": 27
+   }
+  },
+  {
+   "unit": "rt-ur5_ur5-click_bell-randomized-pub67-head__robot_appearance_moderate",
+   "robot": "left arm: UR5 6-DoF arm with WSG parallel gripper; only the left arm is in view, the right arm stays outside the frame for the whole video and must not be drawn",
+   "task": "Click the bell's top center on the table",
+   "edit": "Give the robot arm a bold color-block paint scheme with each link in red, yellow or blue; its shape, size and motion stay exactly the same.",
+   "robot_old": "left arm: UR5 6-DoF arm with WSG parallel gripper; right arm: UR5 6-DoF arm with WSG parallel gripper",
+   "panels": [
+    "source",
+    "both arms described",
+    "visible arm only"
+   ],
+   "video": {
+    "src": "assets/media/ghost/rt-ur5_ur5-click_bell-randomized-pub67-head--robot_appearance_moderate.mp4",
+    "poster": "assets/media/ghost/rt-ur5_ur5-click_bell-randomized-pub67-head--robot_appearance_moderate.jpg",
+    "w": 960,
+    "h": 240,
+    "cols": 3,
+    "rows": 1,
+    "sec": 2.33,
+    "bytes": 49945,
+    "crf": 27
+   }
+  }
+ ],
+ "bench": [
+  {
+   "unit": "rc-PickPlaceCounterToSink-ep000015-right__scene_strong",
+   "robot": "Franka Panda 7-DoF arm with parallel gripper on an Omron mobile base with torso lift",
+   "task": "Pick the egg from the counter and place it in the sink",
+   "edit": "Move the whole setup into an industrial workshop: bare concrete walls, steel shelving with tools and a factory hall in the background. The work surface (countertop or table) keeps its position and shape.",
+   "panels": [
+    "Source (sim)",
+    "MiniMax-H3",
+    "Wan2.1-VACE",
+    "Cosmos-Transfer2.5",
+    "RoboTransfer",
+    "Robot-only rendering (action-track input)",
+    "MiniMax-H3",
+    "Wan2.2-Animate-2",
+    "Cosmos-Predict2 (base)",
+    "AnchorDream"
+   ],
+   "panel_keys": [
+    "source",
+    "h3_sv",
+    "vace_sv",
+    "cosmos_transfer_sv",
+    "robotransfer_sv_system",
+    "robot-only",
+    "h3_act",
+    "animate2_act",
+    "cosmos_predict2_base_act",
+    "anchordream_act"
+   ],
+   "video": {
+    "src": "assets/media/bench/rc-PickPlaceCounterToSink-ep000015-right--scene_strong.mp4",
+    "poster": "assets/media/bench/rc-PickPlaceCounterToSink-ep000015-right--scene_strong.jpg",
+    "w": 1080,
+    "h": 432,
+    "cols": 5,
+    "rows": 2,
+    "sec": 10.0,
+    "bytes": 612751,
+    "crf": 27
+   }
+  },
+  {
+   "unit": "rc-PickPlaceCounterToCabinet-ep000015-right__lighting_moderate",
+   "robot": "Franka Panda 7-DoF arm with parallel gripper on an Omron mobile base with torso lift",
+   "task": "Pick the hotdog bun from the counter and place it in the cabinet",
+   "edit": "Light the scene with strong low-angle golden sunlight coming through a window from one side, casting long, sharp shadows across the work surface.",
+   "panels": [
+    "Source (sim)",
+    "MiniMax-H3",
+    "Wan2.1-VACE",
+    "Cosmos-Transfer2.5",
+    "RoboTransfer",
+    "Robot-only rendering (action-track input)",
+    "MiniMax-H3",
+    "Wan2.2-Animate-2",
+    "Cosmos-Predict2 (base)",
+    "AnchorDream"
+   ],
+   "panel_keys": [
+    "source",
+    "h3_sv",
+    "vace_sv",
+    "cosmos_transfer_sv",
+    "robotransfer_sv_system",
+    "robot-only",
+    "h3_act",
+    "animate2_act",
+    "cosmos_predict2_base_act",
+    "anchordream_act"
+   ],
+   "video": {
+    "src": "assets/media/bench/rc-PickPlaceCounterToCabinet-ep000015-right--lighting_moderate.mp4",
+    "poster": "assets/media/bench/rc-PickPlaceCounterToCabinet-ep000015-right--lighting_moderate.jpg",
+    "w": 1080,
+    "h": 432,
+    "cols": 5,
+    "rows": 2,
+    "sec": 10.0,
+    "bytes": 651144,
+    "crf": 27
+   }
+  },
+  {
+   "unit": "rc-TurnOnStove-ep000019-left__robot_appearance_mild",
+   "robot": "Franka Panda 7-DoF arm with parallel gripper on an Omron mobile base with torso lift",
+   "task": "Turn on the front right burner of the stove",
+   "edit": "Change the color of the robot arm's outer shells to matte olive green; its shape, joints, gripper and motion stay exactly the same.",
+   "panels": [
+    "Source (sim)",
+    "MiniMax-H3",
+    "Wan2.1-VACE",
+    "Cosmos-Transfer2.5",
+    "RoboTransfer",
+    "Robot-only rendering (action-track input)",
+    "MiniMax-H3",
+    "Wan2.2-Animate-2",
+    "Cosmos-Predict2 (base)",
+    "AnchorDream"
+   ],
+   "panel_keys": [
+    "source",
+    "h3_sv",
+    "vace_sv",
+    "cosmos_transfer_sv",
+    "robotransfer_sv_system",
+    "robot-only",
+    "h3_act",
+    "animate2_act",
+    "cosmos_predict2_base_act",
+    "anchordream_act"
+   ],
+   "video": {
+    "src": "assets/media/bench/rc-TurnOnStove-ep000019-left--robot_appearance_mild.mp4",
+    "poster": "assets/media/bench/rc-TurnOnStove-ep000019-left--robot_appearance_mild.jpg",
+    "w": 1080,
+    "h": 432,
+    "cols": 5,
+    "rows": 2,
+    "sec": 6.2,
+    "bytes": 303475,
+    "crf": 27
+   }
+  },
+  {
+   "unit": "rc-PickPlaceCounterToCabinet-ep000023-left__scene_moderate",
+   "robot": "Franka Panda 7-DoF arm with parallel gripper on an Omron mobile base with torso lift",
+   "task": "Pick the baguette from the counter and place it in the cabinet",
+   "edit": "Turn the surroundings into a rustic farmhouse room: exposed red-brick walls and warm wooden shelving in the background. The work surface (countertop or table) keeps its position, shape and layout.",
+   "panels": [
+    "Source (sim)",
+    "MiniMax-H3",
+    "Wan2.1-VACE",
+    "Cosmos-Transfer2.5",
+    "RoboTransfer",
+    "Robot-only rendering (action-track input)",
+    "MiniMax-H3",
+    "Wan2.2-Animate-2",
+    "Cosmos-Predict2 (base)",
+    "AnchorDream"
+   ],
+   "panel_keys": [
+    "source",
+    "h3_sv",
+    "vace_sv",
+    "cosmos_transfer_sv",
+    "robotransfer_sv_system",
+    "robot-only",
+    "h3_act",
+    "animate2_act",
+    "cosmos_predict2_base_act",
+    "anchordream_act"
+   ],
+   "video": {
+    "src": "assets/media/bench/rc-PickPlaceCounterToCabinet-ep000023-left--scene_moderate.mp4",
+    "poster": "assets/media/bench/rc-PickPlaceCounterToCabinet-ep000023-left--scene_moderate.jpg",
+    "w": 1080,
+    "h": 432,
+    "cols": 5,
+    "rows": 2,
+    "sec": 10.0,
+    "bytes": 689823,
+    "crf": 27
+   }
+  }
+ ],
+ "groups": {
+  "rc": {
+   "dataset": "RoboCasa",
+   "embodiment": "Franka Panda (PandaOmron)",
+   "domain": "sim"
+  },
+  "rt-aloha": {
+   "dataset": "RoboTwin 2.0",
+   "embodiment": "ALOHA-AgileX",
+   "domain": "sim"
+  },
+  "rt-arx_arx": {
+   "dataset": "RoboTwin 2.0",
+   "embodiment": "ARX-X5 ×2",
+   "domain": "sim"
+  },
+  "rt-franka_franka": {
+   "dataset": "RoboTwin 2.0",
+   "embodiment": "Franka ×2",
+   "domain": "sim"
+  },
+  "rt-piper_piper": {
+   "dataset": "RoboTwin 2.0",
+   "embodiment": "Piper ×2",
+   "domain": "sim"
+  },
+  "rt-ur5_ur5": {
+   "dataset": "RoboTwin 2.0",
+   "embodiment": "UR5-WSG ×2",
+   "domain": "sim"
+  },
+  "droid": {
+   "dataset": "DROID",
+   "embodiment": "Franka + Robotiq",
+   "domain": "real"
+  },
+  "agibot": {
+   "dataset": "AgiBot World",
+   "embodiment": "AgiBot G1",
+   "domain": "real"
+  },
+  "galaxea": {
+   "dataset": "Galaxea Open-World",
+   "embodiment": "Galaxea R1 Lite",
+   "domain": "real"
+  },
+  "dexora": {
+   "dataset": "Dexora",
+   "embodiment": "AIRBOT + dexterous hands",
+   "domain": "real"
+  },
+  "rh20t": {
+   "dataset": "RH20T",
+   "embodiment": "Flexiv / UR5 / KUKA",
+   "domain": "real"
+  },
+  "oxe-bridge": {
+   "dataset": "OXE · Bridge",
+   "embodiment": "WidowX 250",
+   "domain": "real"
+  },
+  "oxe-fractal": {
+   "dataset": "OXE · Fractal",
+   "embodiment": "Google Robot",
+   "domain": "real"
+  },
+  "rm2": {
+   "dataset": "RoboMIND 2.0",
+   "embodiment": "Tianyi dual-arm",
+   "domain": "real"
+  },
+  "t30": {
+   "dataset": "RoboChallenge Table30",
+   "embodiment": "ARX5 / ALOHA",
+   "domain": "real"
+  },
+  "rsw": {
+   "dataset": "RealSource-World",
+   "embodiment": "RealMan RS-02",
+   "domain": "real"
+  },
+  "coin-g1": {
+   "dataset": "RoboCOIN",
+   "embodiment": "Unitree G1 humanoid",
+   "domain": "real"
+  },
+  "coin-kuavo": {
+   "dataset": "RoboCOIN",
+   "embodiment": "Leju Kuavo 4 humanoid",
+   "domain": "real"
+  },
+  "coin-galbot": {
+   "dataset": "RoboCOIN",
+   "embodiment": "Galbot G1 wheeled humanoid",
+   "domain": "real"
+  },
+  "coin-mmk2": {
+   "dataset": "RoboCOIN",
+   "embodiment": "AIRBOT MMK2 mobile bimanual",
+   "domain": "real"
+  },
+  "molmo-yam": {
+   "dataset": "MolmoAct2",
+   "embodiment": "YAM ×2",
+   "domain": "real"
+  },
+  "rh20t-wsg": {
+   "dataset": "RH20T",
+   "embodiment": "UR5 + WSG-50",
+   "domain": "real"
+  }
+ },
+ "hero": [
+  {
+   "source": "rc-PickPlaceStoveToCounter-ep000048-right",
+   "group": "rc",
+   "dataset": "RoboCasa",
+   "embodiment": "Franka Panda (PandaOmron)",
+   "domain": "sim",
+   "task": "Pick the cheese from the pan and place it in the bowl",
+   "robot": "Franka Panda 7-DoF arm with parallel gripper on an Omron mobile base with torso lift",
+   "panels": [
+    "source",
+    "scene",
+    "lighting",
+    "material",
+    "clutter",
+    "robot_appearance",
+    "object"
+   ],
+   "edits": {
+    "scene": "Turn the surroundings into a rustic farmhouse room: exposed red-brick walls and warm wooden shelving in the background. The work surface (countertop or table) keeps its position, shape and layout.",
+    "lighting": "Make it a dim night-time scene lit only by a single narrow cone of light from directly above; the robot and the objects it handles remain clearly visible.",
+    "material": "Change the finish of the speckled beige countertop surrounding the stove to warm honey-colored marble; nothing else changes.",
+    "clutter": "Add three everyday items standing still at the far edges of the work surface: a folded hand towel, a soap bottle, and a scrub brush. None of them touches the robot, the manipulated object, or their path.",
+    "robot_appearance": "Make the robot arm look made of unglazed terracotta clay, keeping its exact shape, size, joints and motion.",
+    "object": "Recolor the cheese that the robot manipulates a solid, saturated cobalt blue; its shape, size, outline, material and position in every frame stay exactly the same, and nothing else in the scene changes."
+   },
+   "units": {
+    "scene": "rc-PickPlaceStoveToCounter-ep000048-right__scene_moderate",
+    "lighting": "rc-PickPlaceStoveToCounter-ep000048-right__lighting_strong",
+    "material": "rc-PickPlaceStoveToCounter-ep000048-right__material_mild",
+    "clutter": "rc-PickPlaceStoveToCounter-ep000048-right__clutter_moderate",
+    "robot_appearance": "rc-PickPlaceStoveToCounter-ep000048-right__robot_appearance_strong",
+    "object": "rc-PickPlaceStoveToCounter-ep000048-right__object_mild"
+   },
+   "video": {
+    "src": "assets/media/hero/rc-PickPlaceStoveToCounter-ep000048-right.mp4",
+    "poster": "assets/media/hero/rc-PickPlaceStoveToCounter-ep000048-right.jpg",
+    "w": 1152,
+    "h": 576,
+    "cols": 4,
+    "rows": 2,
+    "sec": 6.58,
+    "bytes": 785362,
+    "crf": 23
+   },
+   "not_released": []
+  },
+  {
+   "source": "rt-aloha-grab_roller-clean-pub29-head",
+   "group": "rt-aloha",
+   "dataset": "RoboTwin 2.0",
+   "embodiment": "ALOHA-AgileX",
+   "domain": "sim",
+   "task": "Use both arms to grab the roller on the table",
+   "robot": "AgileX ALOHA dual-arm platform: two 6-DoF arms with parallel grippers on one base",
+   "panels": [
+    "source",
+    "scene",
+    "lighting",
+    "material",
+    "clutter",
+    "robot_appearance",
+    "object"
+   ],
+   "edits": {
+    "scene": "Turn the surroundings into a music room: acoustic guitars hanging on the wall and an upright piano in the background. The work surface (countertop or table) keeps its position, shape and layout.",
+    "lighting": "Make it a dim night-time scene lit only by a single warm desk lamp at one side; the robot and the objects it handles remain clearly visible.",
+    "material": "Change the finish of the work surface (countertop or table top) to terrazzo with colorful stone chips; nothing else changes.",
+    "clutter": "Add three everyday items standing still at the far edges of the work surface: a jar of honey, a bag of coffee beans and a teapot. None of them touches the robot, the manipulated object or their path.",
+    "robot_appearance": "Make the robot arm look made of polished red granite, keeping its exact shape, size, joints and motion.",
+    "object": "Recolor the roller that the robot manipulates a solid, saturated cobalt blue; its shape, size, outline, material and position in every frame stay exactly the same, and nothing else in the scene changes."
+   },
+   "units": {
+    "scene": "rt-aloha-grab_roller-clean-pub29-head__scene_moderate",
+    "lighting": "rt-aloha-grab_roller-clean-pub29-head__lighting_strong",
+    "material": "rt-aloha-grab_roller-clean-pub29-head__material_mild",
+    "clutter": "rt-aloha-grab_roller-clean-pub29-head__clutter_moderate",
+    "robot_appearance": "rt-aloha-grab_roller-clean-pub29-head__robot_appearance_strong",
+    "object": "rt-aloha-grab_roller-clean-pub29-head__object_mild"
+   },
+   "video": {
+    "src": "assets/media/hero/rt-aloha-grab_roller-clean-pub29-head.mp4",
+    "poster": "assets/media/hero/rt-aloha-grab_roller-clean-pub29-head.jpg",
+    "w": 1152,
+    "h": 432,
+    "cols": 4,
+    "rows": 2,
+    "sec": 4.46,
+    "bytes": 506607,
+    "crf": 23
+   },
+   "not_released": []
+  },
+  {
+   "source": "rt-arx_arx-place_mouse_pad-clean-pub34-head",
+   "group": "rt-arx_arx",
+   "dataset": "RoboTwin 2.0",
+   "embodiment": "ARX-X5 ×2",
+   "domain": "sim",
+   "task": "Grab the mouse and place it on a colored mat",
+   "robot": "left arm: ARX-X5 6-DoF arm with parallel gripper; only the left arm is in view, the right arm stays outside the frame for the whole video and must not be drawn",
+   "panels": [
+    "source",
+    "scene",
+    "lighting",
+    "material",
+    "clutter",
+    "robot_appearance",
+    "object"
+   ],
+   "edits": {
+    "scene": "Repaint the walls and any vertical backdrop behind the work area with brown cork board panels. Everything else, including the work surface and the room layout, stays as it is.",
+    "lighting": "Light the scene with a strong cool lamp placed low on one side and pointing upward, casting tall sharp shadows across the white wall and table.",
+    "material": "Re-texture every static surface: pastel mint-green ceramic tiles on the work surface, floor and walls, pastel pink on cabinets and table sides. Objects the robot handles keep their look.",
+    "clutter": "Add one small yellow rubber duck standing on the work surface, far from the robot and away from the object being manipulated and its path.",
+    "robot_appearance": "Give the robot arm a glossy cherry-red car-paint finish on every link, with the gripper in dark rubber; its shape, size and motion stay exactly the same.",
+    "object": "Replace the mouse that the robot manipulates with a remote control of about the same size. The remote control is already there from the first frame, in the same place as the original; the gripper closes on it at the same spot and moment, it moves along exactly the same path, and it is released at the same moment and position. No mouse appears anywhere, and nothing else in the scene changes."
+   },
+   "units": {
+    "scene": "rt-arx_arx-place_mouse_pad-clean-pub34-head__scene_mild",
+    "lighting": "rt-arx_arx-place_mouse_pad-clean-pub34-head__lighting_moderate",
+    "material": "rt-arx_arx-place_mouse_pad-clean-pub34-head__material_strong",
+    "clutter": "rt-arx_arx-place_mouse_pad-clean-pub34-head__clutter_mild",
+    "robot_appearance": "rt-arx_arx-place_mouse_pad-clean-pub34-head__robot_appearance_moderate",
+    "object": "rt-arx_arx-place_mouse_pad-clean-pub34-head__object_strong"
+   },
+   "video": {
+    "src": "assets/media/hero/rt-arx_arx-place_mouse_pad-clean-pub34-head.mp4",
+    "poster": "assets/media/hero/rt-arx_arx-place_mouse_pad-clean-pub34-head.jpg",
+    "w": 1152,
+    "h": 432,
+    "cols": 4,
+    "rows": 2,
+    "sec": 4.46,
+    "bytes": 383919,
+    "crf": 23
+   },
+   "not_released": []
+  },
+  {
+   "source": "rt-franka_franka-grab_roller-clean-pub3-head",
+   "group": "rt-franka_franka",
+   "dataset": "RoboTwin 2.0",
+   "embodiment": "Franka ×2",
+   "domain": "sim",
+   "task": "Use both arms to grab the roller on the table",
+   "robot": "left arm: Franka Panda 7-DoF arm with parallel gripper; right arm: Franka Panda 7-DoF arm with parallel gripper",
+   "panels": [
+    "source",
+    "scene",
+    "lighting",
+    "material",
+    "clutter",
+    "robot_appearance",
+    "object"
+   ],
+   "edits": {
+    "scene": "Repaint the walls and any vertical backdrop behind the work area in a soft lavender-purple matte paint. Everything else, including the work surface and the room layout, stays as it is.",
+    "lighting": "Light the scene with a single hard white spotlight from one side, leaving the opposite side in deep shadow.",
+    "material": "Re-texture every static surface: pale bamboo slats on the work surface, floor, walls, cabinets and table sides. Objects the robot handles keep their look.",
+    "clutter": "Add one small closed hardcover book standing upright on the white work surface, placed in the upper-right area, far from the robot, the manipulated object and its path.",
+    "robot_appearance": "Give both robot arms a painted blue-and-yellow diagonal stripe livery on every link; their shape, size, joints, grippers and motion stay exactly the same.",
+    "object": "Replace the roller that the robot manipulates with a wooden dowel of about the same size. The wooden dowel is already there from the first frame, in the same place as the original; the gripper closes on it at the same spot and moment, it moves along exactly the same path, and it is released at the same moment and position. No roller appears anywhere, and nothing else in the scene changes."
+   },
+   "units": {
+    "scene": "rt-franka_franka-grab_roller-clean-pub3-head__scene_mild",
+    "lighting": "rt-franka_franka-grab_roller-clean-pub3-head__lighting_moderate",
+    "material": "rt-franka_franka-grab_roller-clean-pub3-head__material_strong",
+    "clutter": "rt-franka_franka-grab_roller-clean-pub3-head__clutter_mild",
+    "robot_appearance": "rt-franka_franka-grab_roller-clean-pub3-head__robot_appearance_moderate",
+    "object": "rt-franka_franka-grab_roller-clean-pub3-head__object_strong"
+   },
+   "video": {
+    "src": "assets/media/hero/rt-franka_franka-grab_roller-clean-pub3-head.mp4",
+    "poster": "assets/media/hero/rt-franka_franka-grab_roller-clean-pub3-head.jpg",
+    "w": 1152,
+    "h": 432,
+    "cols": 4,
+    "rows": 2,
+    "sec": 3.04,
+    "bytes": 343327,
+    "crf": 23
+   },
+   "not_released": []
+  },
+  {
+   "source": "rt-piper_piper-place_phone_stand-randomized-pub383-head",
+   "group": "rt-piper_piper",
+   "dataset": "RoboTwin 2.0",
+   "embodiment": "Piper ×2",
+   "domain": "sim",
+   "task": "Pick up the phone and put it on the phone stand",
+   "robot": "right arm: AgileX Piper 6-DoF arm with parallel gripper; only the right arm is in view, the left arm stays outside the frame for the whole video and must not be drawn",
+   "panels": [
+    "source",
+    "scene",
+    "lighting",
+    "material",
+    "clutter",
+    "robot_appearance",
+    "object"
+   ],
+   "edits": {
+    "scene": "Repaint the walls and any vertical backdrop behind the work area with a painted mural of a blue sky with white clouds. Everything else, including the work surface and the room layout, stays as it is.",
+    "lighting": "Light the scene with a strong red light from the left and a strong blue light from the right, with sharp colored shadows.",
+    "material": "Re-texture every static surface: dark green marble with gold veins on the work surface, floor, walls, cabinets and table sides. Objects the robot handles keep their look.",
+    "clutter": "Add one small orange toy traffic cone standing on the work surface, far from the robot and away from the object being manipulated and its path.",
+    "robot_appearance": "Give the robot arm a glossy dark racing-green paint with thin gold pinstripes; its shape, size and motion stay exactly the same.",
+    "object": "Replace the phone that the robot manipulates with a e-reader of about the same size. The e-reader is already there from the first frame, in the same place as the original; the gripper closes on it at the same spot and moment, it moves along exactly the same path, and it is released at the same moment and position. No phone appears anywhere, and nothing else in the scene changes."
+   },
+   "units": {
+    "scene": "rt-piper_piper-place_phone_stand-randomized-pub383-head__scene_mild",
+    "lighting": "rt-piper_piper-place_phone_stand-randomized-pub383-head__lighting_moderate",
+    "material": "rt-piper_piper-place_phone_stand-randomized-pub383-head__material_strong",
+    "clutter": "rt-piper_piper-place_phone_stand-randomized-pub383-head__clutter_mild",
+    "robot_appearance": "rt-piper_piper-place_phone_stand-randomized-pub383-head__robot_appearance_moderate",
+    "object": "rt-piper_piper-place_phone_stand-randomized-pub383-head__object_strong"
+   },
+   "video": {
+    "src": "assets/media/hero/rt-piper_piper-place_phone_stand-randomized-pub383-head.mp4",
+    "poster": "assets/media/hero/rt-piper_piper-place_phone_stand-randomized-pub383-head.jpg",
+    "w": 1152,
+    "h": 432,
+    "cols": 4,
+    "rows": 2,
+    "sec": 4.46,
+    "bytes": 230872,
+    "crf": 23
+   },
+   "not_released": []
+  },
+  {
+   "source": "rt-ur5_ur5-place_a2b_left-clean-pub9-head",
+   "group": "rt-ur5_ur5",
+   "dataset": "RoboTwin 2.0",
+   "embodiment": "UR5-WSG ×2",
+   "domain": "sim",
+   "task": "Use appropriate arm to place object A on the left of object B",
+   "robot": "left arm: UR5 6-DoF arm with WSG parallel gripper; only the left arm is in view, the right arm stays outside the frame for the whole video and must not be drawn",
+   "panels": [
+    "source",
+    "scene",
+    "lighting",
+    "material",
+    "clutter",
+    "robot_appearance",
+    "object"
+   ],
+   "edits": {
+    "scene": "Repaint the walls and any vertical backdrop behind the work area with glossy teal ceramic tiles. Everything else, including the work surface and the room layout, stays as it is.",
+    "lighting": "Light the scene with strong sunlight through a window from one side, casting the sharp shadow of the window frame across the work surface.",
+    "material": "Re-texture every static surface: warm honey-colored pine wood on the work surface, floor, walls, cabinets and table sides, like a log cabin. Objects the robot handles keep their look.",
+    "clutter": "Add one small ceramic teacup resting on the white work surface, placed in the upper-right corner, far from the robot arms, the manipulated object and its path.",
+    "robot_appearance": "Give the robot arm a two-tone paint scheme of bright yellow links with dark grey joint covers; its shape, size and motion stay exactly the same.",
+    "object": "Replace the playingcards that the robot manipulates with a small photo album of about the same size. The small photo album is already there from the first frame, in the same place as the original; the gripper closes on it at the same spot and moment, it moves along exactly the same path, and it is released at the same moment and position. No playingcards appears anywhere, and nothing else in the scene changes."
+   },
+   "units": {
+    "scene": "rt-ur5_ur5-place_a2b_left-clean-pub9-head__scene_mild",
+    "lighting": "rt-ur5_ur5-place_a2b_left-clean-pub9-head__lighting_moderate",
+    "material": "rt-ur5_ur5-place_a2b_left-clean-pub9-head__material_strong",
+    "clutter": "rt-ur5_ur5-place_a2b_left-clean-pub9-head__clutter_mild",
+    "robot_appearance": "rt-ur5_ur5-place_a2b_left-clean-pub9-head__robot_appearance_moderate",
+    "object": "rt-ur5_ur5-place_a2b_left-clean-pub9-head__object_strong"
+   },
+   "video": {
+    "src": "assets/media/hero/rt-ur5_ur5-place_a2b_left-clean-pub9-head.mp4",
+    "poster": "assets/media/hero/rt-ur5_ur5-place_a2b_left-clean-pub9-head.jpg",
+    "w": 1152,
+    "h": 432,
+    "cols": 4,
+    "rows": 2,
+    "sec": 3.75,
+    "bytes": 276534,
+    "crf": 23
+   },
+   "not_released": []
+  },
+  {
+   "source": "droid-ep000596-exterior2",
+   "group": "droid",
+   "dataset": "DROID",
+   "embodiment": "Franka + Robotiq",
+   "domain": "real",
+   "task": "Move the grey mug to the right",
+   "robot": "Franka Emika Panda 7-DoF arm with Robotiq 2F-85 parallel gripper",
+   "panels": [
+    "source",
+    "scene",
+    "lighting",
+    "material",
+    "clutter",
+    "robot_appearance",
+    "object"
+   ],
+   "edits": {
+    "scene": "Move the whole setup into a bright modern greenhouse: glass panel walls, sunlit plant shelves and leafy foliage in the background. The work surface (the white round table) keeps its position and shape.",
+    "lighting": "Make the lighting a soft warm amber glow, like candle-colored lamps, slightly dimmer than before.",
+    "material": "Make the round table top butcher-block oak and the visible table sides glossy navy-blue lacquer. Keep the floor, walls and couch as they are. Objects the robot handles keep their look.",
+    "clutter": "Make the area around the task busy: fill the free parts of the work surface and the background with many everyday items (a fruit bowl, books, jars, utensils, a kettle) that stay still, never touch the robot, the manipulated object or their path, and leave the task area itself clear.",
+    "robot_appearance": "Change the color of the robot arm's outer shells to matte teal; its shape, joints, gripper and motion stay exactly the same.",
+    "object": "Make the grey mug that the robot manipulates look as if it were made of brushed stainless steel, with fine linear brushing and soft metallic reflections; its shape, size, outline and position in every frame stay exactly the same, and nothing else in the scene changes."
+   },
+   "units": {
+    "scene": "droid-ep000596-exterior2__scene_strong",
+    "lighting": "droid-ep000596-exterior2__lighting_mild",
+    "material": "droid-ep000596-exterior2__material_moderate",
+    "clutter": "droid-ep000596-exterior2__clutter_strong",
+    "robot_appearance": "droid-ep000596-exterior2__robot_appearance_mild",
+    "object": "droid-ep000596-exterior2__object_moderate"
+   },
+   "video": {
+    "src": "assets/media/hero/droid-ep000596-exterior2.mp4",
+    "poster": "assets/media/hero/droid-ep000596-exterior2.jpg",
+    "w": 1552,
+    "h": 432,
+    "cols": 4,
+    "rows": 2,
+    "sec": 6.58,
+    "bytes": 697267,
+    "crf": 23
+   },
+   "not_released": []
+  },
+  {
+   "source": "rh20t-t0202u0007s0008c0002-104122063678",
+   "group": "rh20t",
+   "dataset": "RH20T",
+   "embodiment": "Flexiv Rizon",
+   "domain": "real",
+   "task": "Insert the tip of a small pipette into the holder for small pipette tips",
+   "robot": "Flexiv Rizon 7-DoF arm with Dahuan AG-95 gripper",
+   "panels": [
+    "source",
+    "scene",
+    "lighting",
+    "material",
+    "clutter",
+    "robot_appearance",
+    "object"
+   ],
+   "edits": {
+    "scene": "Repaint the walls and any vertical backdrop behind the work area in a dusty-pink lime plaster with a soft hand-troweled texture. Everything else, including the work surface and the room layout, stays as it is.",
+    "lighting": "Light the scene with a strong green-tinted lamp from one side, casting long, sharp shadows.",
+    "material": "Re-texture every static surface: brushed copper on the work surface, cabinets, table sides and walls, and copper tiles on the floor. Objects the robot handles keep their look.",
+    "clutter": "Add three everyday items standing still at the far edges of the work surface: a red mug, a short stack of books and a switched-off desk lamp. None of them touches the robot, the manipulated object or their path.",
+    "robot_appearance": "Give the robot arm a pastel pink paint finish with small white polka dots; its shape, size and motion stay exactly the same.",
+    "object": "Make the tip that the robot manipulates look as if it were made of brushed stainless steel, with fine linear brushing and soft metallic reflections; its shape, size, outline and position in every frame stay exactly the same, and nothing else in the scene changes."
+   },
+   "units": {
+    "scene": "rh20t-t0202u0007s0008c0002-104122063678__scene_mild",
+    "lighting": "rh20t-t0202u0007s0008c0002-104122063678__lighting_moderate",
+    "material": "rh20t-t0202u0007s0008c0002-104122063678__material_strong",
+    "clutter": "rh20t-t0202u0007s0008c0002-104122063678__clutter_moderate",
+    "robot_appearance": "rh20t-t0202u0007s0008c0002-104122063678__robot_appearance_moderate",
+    "object": "rh20t-t0202u0007s0008c0002-104122063678__object_moderate"
+   },
+   "video": {
+    "src": "assets/media/hero/rh20t-t0202u0007s0008c0002-104122063678.mp4",
+    "poster": "assets/media/hero/rh20t-t0202u0007s0008c0002-104122063678.jpg",
+    "w": 1552,
+    "h": 432,
+    "cols": 4,
+    "rows": 2,
+    "sec": 5.88,
+    "bytes": 652734,
+    "crf": 23
+   }
+  },
+  {
+   "source": "rh20t-t0103u0014s0011c0004-036422060909",
+   "group": "rh20t",
+   "dataset": "RH20T",
+   "embodiment": "UR5",
+   "domain": "real",
+   "task": "Drag the plate to the goal post after holding it down",
+   "robot": "Universal Robots UR5 6-DoF arm with Robotiq 2F-85 gripper",
+   "panels": [
+    "source",
+    "scene",
+    "lighting",
+    "material",
+    "clutter",
+    "robot_appearance",
+    "object"
+   ],
+   "edits": {
+    "scene": "Turn the surroundings into a laundry room: stacked front-loading washing machines and a wicker laundry basket in the background. The work surface (countertop or table) keeps its position, shape and layout.",
+    "lighting": "Make it a dim night-time scene lit only by a single bare light bulb hanging above; the robot and the objects it handles remain clearly visible.",
+    "material": "Change the finish of the work surface (countertop or table top) to glossy bright-red laminate; nothing else changes.",
+    "clutter": "Add three everyday items standing still at the far edges of the work surface: a potted plant, a paper-towel roll and a glass bottle. None of them touches the robot, the manipulated object or their path.",
+    "robot_appearance": "Make the robot arm look wrapped in brown leather with visible stitching, keeping its exact shape, size, joints and motion.",
+    "object": "Recolor the plate that the robot manipulates a solid, saturated cobalt blue; its shape, size, outline, material and position in every frame stay exactly the same, and nothing else in the scene changes."
+   },
+   "units": {
+    "scene": "rh20t-t0103u0014s0011c0004-036422060909__scene_moderate",
+    "lighting": "rh20t-t0103u0014s0011c0004-036422060909__lighting_strong",
+    "material": "rh20t-t0103u0014s0011c0004-036422060909__material_mild",
+    "clutter": "rh20t-t0103u0014s0011c0004-036422060909__clutter_moderate",
+    "robot_appearance": "rh20t-t0103u0014s0011c0004-036422060909__robot_appearance_strong",
+    "object": "rh20t-t0103u0014s0011c0004-036422060909__object_mild"
+   },
+   "video": {
+    "src": "assets/media/hero/rh20t-t0103u0014s0011c0004-036422060909.mp4",
+    "poster": "assets/media/hero/rh20t-t0103u0014s0011c0004-036422060909.jpg",
+    "w": 1552,
+    "h": 432,
+    "cols": 4,
+    "rows": 2,
+    "sec": 3.75,
+    "bytes": 877712,
+    "crf": 23
+   },
+   "not_released": []
+  },
+  {
+   "source": "rh20t-t0002u0014s0002c0007-104122060811",
+   "group": "rh20t",
+   "dataset": "RH20T",
+   "embodiment": "KUKA iiwa",
+   "domain": "real",
+   "task": "Pull out a napkin",
+   "robot": "KUKA LBR iiwa 14 7-DoF arm with Robotiq 2F-85 gripper",
+   "panels": [
+    "source",
+    "scene",
+    "lighting",
+    "material",
+    "clutter",
+    "robot_appearance",
+    "object"
+   ],
+   "edits": {
+    "scene": "Turn the surroundings into a pottery studio: clay-spattered shelves full of unfinished clay pots and a potter's wheel in the background. The work surface (countertop or table) keeps its position, shape and layout.",
+    "lighting": "Make it a dim night-time scene lit only by a single purple neon tube mounted on the white desk in the background; the robot arm and the objects on the wooden table remain clearly visible.",
+    "material": "Change the finish of the wooden work surface to glossy cobalt-blue ceramic tiles with white grout; nothing else changes.",
+    "clutter": "Add three still everyday items at the far edges of the work surface: a small potted plant at the top-left corner, a closed hardcover book at the top-right corner, and a ceramic mug near the left edge. None of them touches the robot, the manipulated object or their path.",
+    "robot_appearance": "Make the robot arm look cast from glossy deep-teal anodized aluminum with bright-copper joint rings and copper gripper fingers, keeping its exact shape, size, joints and motion.",
+    "object": "Recolor the napkin that the robot manipulates a solid, saturated cobalt blue; its shape, size, outline, material and position in every frame stay exactly the same, and nothing else in the scene changes."
+   },
+   "units": {
+    "scene": "rh20t-t0002u0014s0002c0007-104122060811__scene_moderate",
+    "lighting": "rh20t-t0002u0014s0002c0007-104122060811__lighting_strong",
+    "material": "rh20t-t0002u0014s0002c0007-104122060811__material_mild",
+    "clutter": "rh20t-t0002u0014s0002c0007-104122060811__clutter_moderate",
+    "robot_appearance": "rh20t-t0002u0014s0002c0007-104122060811__robot_appearance_strong",
+    "object": "rh20t-t0002u0014s0002c0007-104122060811__object_mild"
+   },
+   "video": {
+    "src": "assets/media/hero/rh20t-t0002u0014s0002c0007-104122060811.mp4",
+    "poster": "assets/media/hero/rh20t-t0002u0014s0002c0007-104122060811.jpg",
+    "w": 1552,
+    "h": 432,
+    "cols": 4,
+    "rows": 2,
+    "sec": 4.46,
+    "bytes": 567764,
+    "crf": 23
+   },
+   "not_released": []
+  },
+  {
+   "source": "oxe-bridge-ep21809-image0",
+   "group": "oxe-bridge",
+   "dataset": "OXE · Bridge",
+   "embodiment": "WidowX 250",
+   "domain": "real",
+   "task": "closing the drawer",
+   "robot": "Trossen WidowX 250 6-DoF arm with parallel gripper",
+   "panels": [
+    "source",
+    "scene",
+    "lighting",
+    "material",
+    "clutter",
+    "robot_appearance",
+    "object"
+   ],
+   "edits": {
+    "scene": "Turn the surroundings into a bakery: tall wooden racks of bread loaves and a domed brick oven in the background. The work surface (countertop or table) keeps its position, shape and layout.",
+    "lighting": "Make it a dim night-time scene lit only by pale moonlight streaming through a window; the robot and the objects it handles remain clearly visible.",
+    "material": "Change the finish of the work surface (countertop or table top) to speckled lemon-yellow laminate; nothing else changes.",
+    "clutter": "Add three everyday items standing still at the far edges of the work surface: a banana, a tin can and a small flower vase. None of them touches the robot, the manipulated object or their path.",
+    "robot_appearance": "Make the robot arm look carved from polished green jade, keeping its exact shape, size, joints and motion.",
+    "object": "Recolor the drawer that the robot manipulates a solid, saturated cobalt blue; its shape, size, outline, material and position in every frame stay exactly the same, and nothing else in the scene changes."
+   },
+   "units": {
+    "scene": "oxe-bridge-ep21809-image0__scene_moderate",
+    "lighting": "oxe-bridge-ep21809-image0__lighting_strong",
+    "material": "oxe-bridge-ep21809-image0__material_mild",
+    "clutter": "oxe-bridge-ep21809-image0__clutter_moderate",
+    "robot_appearance": "oxe-bridge-ep21809-image0__robot_appearance_strong",
+    "object": "oxe-bridge-ep21809-image0__object_mild"
+   },
+   "video": {
+    "src": "assets/media/hero/oxe-bridge-ep21809-image0.mp4",
+    "poster": "assets/media/hero/oxe-bridge-ep21809-image0.jpg",
+    "w": 1152,
+    "h": 432,
+    "cols": 4,
+    "rows": 2,
+    "sec": 1.62,
+    "bytes": 270748,
+    "crf": 23
+   },
+   "not_released": []
+  },
+  {
+   "source": "oxe-fractal-bad488ff21",
+   "group": "oxe-fractal",
+   "dataset": "OXE · Fractal",
+   "embodiment": "Google Robot",
+   "domain": "real",
+   "task": "move green rice chip bag near green jalapeno chip bag",
+   "robot": "Google Robot (Everyday Robots) 7-DoF mobile manipulator",
+   "panels": [
+    "source",
+    "scene",
+    "lighting",
+    "material",
+    "clutter",
+    "robot_appearance",
+    "object"
+   ],
+   "edits": {
+    "scene": "Turn the surroundings into a pottery studio: clay-spattered shelves full of unfinished clay pots and a potter's wheel in the background. The work surface (countertop or table) keeps its position, shape and layout.",
+    "lighting": "Make it a dim night-time scene lit only by a single purple neon tube on the back wall; the robot and the objects it handles remain clearly visible.",
+    "material": "Change the finish of the gray table top to glossy cobalt-blue ceramic tiles with white grout; nothing else changes.",
+    "clutter": "Add three everyday items standing still at the far edges of the work surface: a teddy bear, a toy car and a few stacked building blocks. None of them touches the robot, the manipulated object or their path.",
+    "robot_appearance": "Make the robot arm look hand-carved from glossy deep-burgundy lacquered wood with polished gold joint rings and gold gripper fingers, keeping its exact shape, size, joints and motion.",
+    "object": "Recolor the green rice chip bag that the robot manipulates a solid, saturated cobalt blue; its shape, size, outline, material and position in every frame stay exactly the same, and nothing else in the scene changes."
+   },
+   "units": {
+    "scene": "oxe-fractal-bad488ff21__scene_moderate",
+    "lighting": "oxe-fractal-bad488ff21__lighting_strong",
+    "material": "oxe-fractal-bad488ff21__material_mild",
+    "clutter": "oxe-fractal-bad488ff21__clutter_moderate",
+    "robot_appearance": "oxe-fractal-bad488ff21__robot_appearance_strong",
+    "object": "oxe-fractal-bad488ff21__object_mild"
+   },
+   "video": {
+    "src": "assets/media/hero/oxe-fractal-bad488ff21.mp4",
+    "poster": "assets/media/hero/oxe-fractal-bad488ff21.jpg",
+    "w": 1096,
+    "h": 432,
+    "cols": 4,
+    "rows": 2,
+    "sec": 1.62,
+    "bytes": 218883,
+    "crf": 23
+   },
+   "not_released": []
+  },
+  {
+   "source": "agibot-t555-ep789498-head",
+   "group": "agibot",
+   "dataset": "AgiBot World",
+   "embodiment": "AgiBot G1",
+   "domain": "real",
+   "task": "Fold shorts",
+   "robot": "AgiBot G1 wheeled humanoid, two 7-DoF arms with parallel grippers",
+   "panels": [
+    "source",
+    "scene",
+    "lighting",
+    "material",
+    "clutter",
+    "robot_appearance",
+    "object"
+   ],
+   "edits": {
+    "scene": "Turn the surroundings into a home garage: a pegboard wall with hanging hand tools and a bicycle leaning against it in the background. The work surface (countertop or table) keeps its position, shape and layout.",
+    "lighting": "Make it a dim night-time scene lit only by an orange sodium street lamp shining in through a window; the robot and the objects it handles remain clearly visible.",
+    "material": "Change the finish of the work surface (countertop or table top) to dark green marble with fine white veins; nothing else changes.",
+    "clutter": "Add three everyday items standing still at the far edges of the work surface: a teddy bear, a toy car and a few stacked building blocks. None of them touches the robot, the manipulated object or their path.",
+    "robot_appearance": "Make the robot arm look made of glazed blue-and-white porcelain, keeping its exact shape, size, joints and motion.",
+    "object": "Recolor the shorts that the robot manipulates a solid, saturated cobalt blue; its shape, size, outline, material and position in every frame stay exactly the same, and nothing else in the scene changes."
+   },
+   "units": {
+    "scene": "agibot-t555-ep789498-head__scene_moderate",
+    "lighting": "agibot-t555-ep789498-head__lighting_strong",
+    "material": "agibot-t555-ep789498-head__material_mild",
+    "clutter": "agibot-t555-ep789498-head__clutter_moderate",
+    "robot_appearance": "agibot-t555-ep789498-head__robot_appearance_strong",
+    "object": "agibot-t555-ep789498-head__object_mild"
+   },
+   "video": {
+    "src": "assets/media/hero/agibot-t555-ep789498-head.mp4",
+    "poster": "assets/media/hero/agibot-t555-ep789498-head.jpg",
+    "w": 1152,
+    "h": 432,
+    "cols": 4,
+    "rows": 2,
+    "sec": 10.0,
+    "bytes": 1090403,
+    "crf": 23
+   },
+   "not_released": []
+  },
+  {
+   "source": "galaxea-handlethewoodenbarrellid20250619-ep000023-headrgb",
+   "group": "galaxea",
+   "dataset": "Galaxea Open-World",
+   "embodiment": "Galaxea R1 Lite",
+   "domain": "real",
+   "task": "Handle the wooden barrel lid",
+   "robot": "Galaxea R1 Lite wheeled robot with torso and two 6-DoF arms with parallel grippers",
+   "panels": [
+    "source",
+    "scene",
+    "lighting",
+    "material",
+    "clutter",
+    "robot_appearance",
+    "object"
+   ],
+   "edits": {
+    "scene": "Turn the surroundings into a music room: acoustic guitars hanging on the wall and an upright piano in the background. The work surface (countertop or table) keeps its position, shape and layout.",
+    "lighting": "Light the scene with a single hard white spotlight from one side, leaving the opposite side in deep shadow.",
+    "material": "Re-texture every static surface: warm honey-toned wood paneling on the table top, the white wall, the window frame, and the floor. The barrel and the cloth keep their look. Objects the robot handles keep their look.",
+    "clutter": "Add three everyday items standing still at the far edges of the work surface: a jar of honey, a bag of coffee beans and a teapot. None of them touches the robot, the manipulated object or their path.",
+    "robot_appearance": "Make both robot arms look made of polished emerald jade, keeping their exact shape, size, joints and motion.",
+    "object": "Make the qualified that the robot manipulates look as if it were made of brushed stainless steel, with fine linear brushing and soft metallic reflections; its shape, size, outline and position in every frame stay exactly the same, and nothing else in the scene changes."
+   },
+   "units": {
+    "scene": "galaxea-handlethewoodenbarrellid20250619-ep000023-headrgb__scene_moderate",
+    "lighting": "galaxea-handlethewoodenbarrellid20250619-ep000023-headrgb__lighting_moderate",
+    "material": "galaxea-handlethewoodenbarrellid20250619-ep000023-headrgb__material_strong",
+    "clutter": "galaxea-handlethewoodenbarrellid20250619-ep000023-headrgb__clutter_moderate",
+    "robot_appearance": "galaxea-handlethewoodenbarrellid20250619-ep000023-headrgb__robot_appearance_strong",
+    "object": "galaxea-handlethewoodenbarrellid20250619-ep000023-headrgb__object_moderate"
+   },
+   "video": {
+    "src": "assets/media/hero/galaxea-handlethewoodenbarrellid20250619-ep000023-headrgb.mp4",
+    "poster": "assets/media/hero/galaxea-handlethewoodenbarrellid20250619-ep000023-headrgb.jpg",
+    "w": 1552,
+    "h": 432,
+    "cols": 4,
+    "rows": 2,
+    "sec": 6.58,
+    "bytes": 940554,
+    "crf": 23
+   }
+  },
+  {
+   "source": "rm2-placecircuitbreakeronshelf-1013144259-top",
+   "group": "rm2",
+   "dataset": "RoboMIND 2.0",
+   "embodiment": "Tianyi dual-arm",
+   "domain": "real",
+   "task": "Place circuit breaker on shelf",
+   "robot": "Tianyi mobile dual-arm robot: wheeled base with two 7-DoF arms and parallel grippers",
+   "panels": [
+    "source",
+    "scene",
+    "lighting",
+    "material",
+    "clutter",
+    "robot_appearance",
+    "object"
+   ],
+   "edits": {
+    "scene": "Repaint the plain light gray walls and the vertical backdrop behind the work area with soft sage-green paint. Keep the table, the orange tray, the floor, the light strip, and the room layout exactly as they are.",
+    "lighting": "Give the lighting a soft reddish tint, like light filtered through a red curtain, with overall brightness almost unchanged.",
+    "material": "Make the table top a deep burgundy wood with a satin finish and the table sides and legs brushed copper metal. Keep the orange tray and the manipulated object exactly as they are.",
+    "clutter": "Add one small stack of yellow sticky notes standing on the work surface, far from the robot and away from the object being manipulated and its path.",
+    "robot_appearance": "Give the robot arm black-and-yellow hazard chevron stripes painted on every link; its shape, size and motion stay exactly the same.",
+    "object": "Replace the circuit breaker that the robot manipulates with a small rectangular wall thermostat of about the same size. The small rectangular wall thermostat is already there from the first frame, in the same place as the original; the gripper closes on it at the same spot and moment, it moves along exactly the same path, and it is released at the same moment and position. No circuit breaker appears anywhere, and nothing else in the scene changes."
+   },
+   "units": {
+    "scene": "rm2-placecircuitbreakeronshelf-1013144259-top__scene_mild",
+    "lighting": "rm2-placecircuitbreakeronshelf-1013144259-top__lighting_mild",
+    "material": "rm2-placecircuitbreakeronshelf-1013144259-top__material_moderate",
+    "clutter": "rm2-placecircuitbreakeronshelf-1013144259-top__clutter_mild",
+    "robot_appearance": "rm2-placecircuitbreakeronshelf-1013144259-top__robot_appearance_moderate",
+    "object": "rm2-placecircuitbreakeronshelf-1013144259-top__object_strong"
+   },
+   "video": {
+    "src": "assets/media/hero/rm2-placecircuitbreakeronshelf-1013144259-top.mp4",
+    "poster": "assets/media/hero/rm2-placecircuitbreakeronshelf-1013144259-top.jpg",
+    "w": 1552,
+    "h": 432,
+    "cols": 4,
+    "rows": 2,
+    "sec": 7.29,
+    "bytes": 1286111,
+    "crf": 23
+   }
+  },
+  {
+   "source": "t30-waterpottedplant-ep000891-globalrealsenser",
+   "group": "t30",
+   "dataset": "RoboChallenge Table30",
+   "embodiment": "ARX5",
+   "domain": "real",
+   "task": "water the potted plant using the kettle",
+   "robot": "ARX5 6-DoF single arm with parallel gripper",
+   "panels": [
+    "source",
+    "scene",
+    "lighting",
+    "material",
+    "clutter",
+    "robot_appearance",
+    "object"
+   ],
+   "edits": {
+    "scene": "Turn the surroundings into a small coffee shop: an espresso machine on a back counter and hanging pendant lamps in the background. The work surface (countertop or table) keeps its position, shape and layout.",
+    "lighting": "Turn the room into a dark night-time scene lit by a single warm lamp from one side; the robot arm, the tabletop, and the items on it stay clearly visible.",
+    "material": "Change the finish of the work surface (countertop or table top) to glossy mint-green enamel; nothing else changes.",
+    "clutter": "Add three everyday items standing still at the far edges of the work surface: a tissue box, a yellow sponge and a pepper grinder. None of them touches the robot, the manipulated object or their path.",
+    "robot_appearance": "Make the robot arm look made of rusty weathered iron, keeping its exact shape, size, joints and motion.",
+    "object": "Recolor the potted plant that the robot manipulates a solid, saturated cobalt blue; its shape, size, outline, material and position in every frame stay exactly the same, and nothing else in the scene changes."
+   },
+   "units": {
+    "scene": "t30-waterpottedplant-ep000891-globalrealsenser__scene_moderate",
+    "lighting": "t30-waterpottedplant-ep000891-globalrealsenser__lighting_strong",
+    "material": "t30-waterpottedplant-ep000891-globalrealsenser__material_mild",
+    "clutter": "t30-waterpottedplant-ep000891-globalrealsenser__clutter_moderate",
+    "robot_appearance": "t30-waterpottedplant-ep000891-globalrealsenser__robot_appearance_strong",
+    "object": "t30-waterpottedplant-ep000891-globalrealsenser__object_mild"
+   },
+   "video": {
+    "src": "assets/media/hero/t30-waterpottedplant-ep000891-globalrealsenser.mp4",
+    "poster": "assets/media/hero/t30-waterpottedplant-ep000891-globalrealsenser.jpg",
+    "w": 1152,
+    "h": 432,
+    "cols": 4,
+    "rows": 2,
+    "sec": 10.0,
+    "bytes": 676626,
+    "crf": 23
+   },
+   "not_released": []
+  },
+  {
+   "source": "t30-putpenintopencilcase-ep001145-camhighrgb",
+   "group": "t30",
+   "dataset": "RoboChallenge Table30",
+   "embodiment": "ALOHA",
+   "domain": "real",
+   "task": "place the pen on the table into the pencil case",
+   "robot": "ALOHA bimanual 6-DoF arms with parallel grippers",
+   "panels": [
+    "source",
+    "scene",
+    "lighting",
+    "material",
+    "clutter",
+    "robot_appearance",
+    "object"
+   ],
+   "edits": {
+    "scene": "Turn the surroundings into a bright home kitchen: a row of wooden upper cabinets, a tiled backsplash and a stainless steel range hood in the background. The white table top keeps its position, shape and layout.",
+    "lighting": "Make it a dim night-time scene lit only by a single bare light bulb hanging above; the robot and the objects it handles remain clearly visible.",
+    "material": "Change the finish of the work surface (countertop or table top) to glossy bright-red laminate; nothing else changes.",
+    "clutter": "Add three everyday items standing still at the far edges of the work surface: a potted plant, a paper-towel roll and a glass bottle. None of them touches the robot, the manipulated object or their path.",
+    "robot_appearance": "Make the robot arm look wrapped in brown leather with visible stitching, keeping its exact shape, size, joints and motion.",
+    "object": "Recolor the pen that the robot manipulates a solid, saturated cobalt blue; its shape, size, outline, material and position in every frame stay exactly the same, and nothing else in the scene changes."
+   },
+   "units": {
+    "scene": "t30-putpenintopencilcase-ep001145-camhighrgb__scene_moderate",
+    "lighting": "t30-putpenintopencilcase-ep001145-camhighrgb__lighting_strong",
+    "material": "t30-putpenintopencilcase-ep001145-camhighrgb__material_mild",
+    "clutter": "t30-putpenintopencilcase-ep001145-camhighrgb__clutter_moderate",
+    "robot_appearance": "t30-putpenintopencilcase-ep001145-camhighrgb__robot_appearance_strong",
+    "object": "t30-putpenintopencilcase-ep001145-camhighrgb__object_mild"
+   },
+   "video": {
+    "src": "assets/media/hero/t30-putpenintopencilcase-ep001145-camhighrgb.mp4",
+    "poster": "assets/media/hero/t30-putpenintopencilcase-ep001145-camhighrgb.jpg",
+    "w": 1152,
+    "h": 432,
+    "cols": 4,
+    "rows": 2,
+    "sec": 10.0,
+    "bytes": 668936,
+    "crf": 23
+   },
+   "not_released": []
+  },
+  {
+   "source": "rsw-stackthecups-ep001263-headcamera",
+   "group": "rsw",
+   "dataset": "RealSource-World",
+   "embodiment": "RealMan RS-02",
+   "domain": "real",
+   "task": "Stack the cups",
+   "robot": "Realman RS-02 dual 7-DoF arm robot with lift and parallel grippers",
+   "panels": [
+    "source",
+    "scene",
+    "lighting",
+    "material",
+    "clutter",
+    "robot_appearance",
+    "object"
+   ],
+   "edits": {
+    "scene": "Repaint the white paneled wall and the vertical backdrop behind the table in a soft teal matte paint. Everything else, including the table surface and the room layout, stays as it is.",
+    "lighting": "Light the scene with a single hard white spotlight from one side, leaving the opposite side in deep shadow.",
+    "material": "Re-texture every static surface: pale bamboo slats on the work surface, floor, walls, cabinets and table sides. Objects the robot handles keep their look.",
+    "clutter": "Add one small yellow rubber duck standing on the work surface, far from the robot and away from the object being manipulated and its path.",
+    "robot_appearance": "Give the robot arm a painted red-and-white checkered pattern on every link; its shape, size and motion stay exactly the same.",
+    "object": "Replace the cups that the robot manipulates with a cans of about the same size. The cans is already there from the first frame, in the same place as the original; the gripper closes on it at the same spot and moment, it moves along exactly the same path, and it is released at the same moment and position. No cups appears anywhere, and nothing else in the scene changes."
+   },
+   "units": {
+    "scene": "rsw-stackthecups-ep001263-headcamera__scene_mild",
+    "lighting": "rsw-stackthecups-ep001263-headcamera__lighting_moderate",
+    "material": "rsw-stackthecups-ep001263-headcamera__material_strong",
+    "clutter": "rsw-stackthecups-ep001263-headcamera__clutter_mild",
+    "robot_appearance": "rsw-stackthecups-ep001263-headcamera__robot_appearance_moderate",
+    "object": "rsw-stackthecups-ep001263-headcamera__object_strong"
+   },
+   "video": {
+    "src": "assets/media/hero/rsw-stackthecups-ep001263-headcamera.mp4",
+    "poster": "assets/media/hero/rsw-stackthecups-ep001263-headcamera.jpg",
+    "w": 1552,
+    "h": 432,
+    "cols": 4,
+    "rows": 2,
+    "sec": 10.0,
+    "bytes": 540583,
+    "crf": 23
+   },
+   "not_released": []
+  },
+  {
+   "source": "dexora-airbotarticulation-ep000641-top",
+   "group": "dexora",
+   "dataset": "Dexora",
+   "embodiment": "AIRBOT + dexterous hands",
+   "domain": "real",
+   "task": "Both hands work in unison to close the iron box lid",
+   "robot": "AIRBOT Play dual 6-DoF arms with 12-DoF dexterous hands, head and spine joints",
+   "panels": [
+    "source",
+    "scene",
+    "lighting",
+    "material",
+    "clutter",
+    "robot_appearance",
+    "object"
+   ],
+   "edits": {
+    "scene": "Repaint the walls and any vertical backdrop behind the work area in a dusty-pink lime plaster with a soft hand-troweled texture. Everything else, including the work surface and the room layout, stays as it is.",
+    "lighting": "Light the scene with a strong green-tinted lamp from one side, casting long, sharp shadows.",
+    "material": "Re-texture every static surface: brushed copper on the work surface, cabinets, table sides and walls, and copper tiles on the floor. Objects the robot handles keep their look.",
+    "clutter": "Add one blue desktop stapler standing on the work surface, far from the robot and away from the object being manipulated and its path.",
+    "robot_appearance": "Give both robot arms a teal and white diagonal stripe livery; the paint covers only the outer surfaces while the shape, size, joints and motion stay exactly the same.",
+    "object": "Replace the iron box lid that the robot manipulates with a wooden box lid of about the same size. The wooden box lid is already there from the first frame, in the same place as the original; the gripper closes on it at the same spot and moment, it moves along exactly the same path, and it is released at the same moment and position. No iron box lid appears anywhere, and nothing else in the scene changes."
+   },
+   "units": {
+    "scene": "dexora-airbotarticulation-ep000641-top__scene_mild",
+    "lighting": "dexora-airbotarticulation-ep000641-top__lighting_moderate",
+    "material": "dexora-airbotarticulation-ep000641-top__material_strong",
+    "clutter": "dexora-airbotarticulation-ep000641-top__clutter_mild",
+    "robot_appearance": "dexora-airbotarticulation-ep000641-top__robot_appearance_moderate",
+    "object": "dexora-airbotarticulation-ep000641-top__object_strong"
+   },
+   "video": {
+    "src": "assets/media/hero/dexora-airbotarticulation-ep000641-top.mp4",
+    "poster": "assets/media/hero/dexora-airbotarticulation-ep000641-top.jpg",
+    "w": 1152,
+    "h": 432,
+    "cols": 4,
+    "rows": 2,
+    "sec": 6.58,
+    "bytes": 773916,
+    "crf": 23
+   },
+   "not_released": []
+  },
+  {
+   "source": "coin-airbotmmk2placetheyellowblock-ep000045-camthirdview",
+   "group": "coin-mmk2",
+   "dataset": "RoboCOIN",
+   "embodiment": "AIRBOT MMK2 mobile bimanual",
+   "domain": "real",
+   "task": "place the yellow square on the table onto the rubik's cube with your left hand, and use your right hand to take the yellow square from the rubik's cube to the table",
+   "robot": "AIRBOT MMK2 mobile dual-arm robot with multi-finger hands",
+   "panels": [
+    "source",
+    "scene",
+    "lighting",
+    "material",
+    "clutter",
+    "robot_appearance",
+    "object"
+   ],
+   "edits": {
+    "scene": "Turn the surroundings into a modern open-plan office: glass partition walls, office chairs and a tall potted ficus in the background. The work surface (countertop or table) keeps its position, shape and layout.",
+    "lighting": "Make it a dim night-time scene lit only by a single amber lantern on the far side; the robot and the objects it handles remain clearly visible.",
+    "material": "Make the work surface (countertop or table top) butcher-block oak and the fronts of the cabinets or table sides glossy navy-blue lacquer. Objects the robot handles keep their look.",
+    "clutter": "Add three everyday items standing still at the far edges of the work surface: a puzzle cube, a tennis ball resting in a small dish and a pencil case. None of them touches the robot, the manipulated object or their path.",
+    "robot_appearance": "Give the robot arm a paint gradient fading from teal at the base to purple at the gripper; its shape, size and motion stay exactly the same.",
+    "object": "Make the yellow square that the robot manipulates look as if it were made of brushed stainless steel, with fine linear brushing and soft metallic reflections; its shape, size, outline and position in every frame stay exactly the same, and nothing else in the scene changes."
+   },
+   "units": {
+    "scene": "coin-airbotmmk2placetheyellowblock-ep000045-camthirdview__scene_moderate",
+    "lighting": "coin-airbotmmk2placetheyellowblock-ep000045-camthirdview__lighting_strong",
+    "material": "coin-airbotmmk2placetheyellowblock-ep000045-camthirdview__material_moderate",
+    "clutter": "coin-airbotmmk2placetheyellowblock-ep000045-camthirdview__clutter_moderate",
+    "robot_appearance": "coin-airbotmmk2placetheyellowblock-ep000045-camthirdview__robot_appearance_moderate",
+    "object": "coin-airbotmmk2placetheyellowblock-ep000045-camthirdview__object_moderate"
+   },
+   "video": {
+    "src": "assets/media/hero/coin-airbotmmk2placetheyellowblock-ep000045-camthirdview.mp4",
+    "poster": "assets/media/hero/coin-airbotmmk2placetheyellowblock-ep000045-camthirdview.jpg",
+    "w": 1152,
+    "h": 432,
+    "cols": 4,
+    "rows": 2,
+    "sec": 10.0,
+    "bytes": 1402835,
+    "crf": 23
+   }
+  },
+  {
+   "source": "coin-galbotg1organizetable-ep000026-camleftheadrgb",
+   "group": "coin-galbot",
+   "dataset": "RoboCOIN",
+   "embodiment": "Galbot G1 wheeled humanoid",
+   "domain": "real",
+   "task": "Organize the desk",
+   "robot": "Galbot G1 wheeled dual-arm robot with parallel grippers",
+   "panels": [
+    "source",
+    "scene",
+    "lighting",
+    "material",
+    "clutter",
+    "robot_appearance",
+    "object"
+   ],
+   "edits": {
+    "scene": "Move the whole setup into a mountain log cabin: round log walls and a window looking out on snowy peaks. The work surface (countertop or table) keeps its position and shape.",
+    "lighting": "Make it a dim night-time scene lit only by an orange sodium street lamp shining in through a window; the robot and the objects it handles remain clearly visible.",
+    "material": "Make the white desk top colorful terrazzo and the white shelving unit and desk cabinet fronts pastel pink lacquer. Keep the light wood floor as is. Objects the robot handles keep their look.",
+    "clutter": "Make the area around the task busy: fill the free parts of the work surface and the background with many electronics (old phones, chargers, coiled cables, small speakers, a router) that stay still, never touch the robot, the manipulated object or their path, and leave the task area itself clear.",
+    "robot_appearance": "Make the robot arm look made of glazed blue-and-white porcelain, keeping its exact shape, size, joints and motion.",
+    "object": "Make the item on the desk that the robot manipulates look as if it were made of brushed stainless steel, with fine linear brushing and soft metallic reflections; its shape, size, outline and position in every frame stay exactly the same, and nothing else in the scene changes."
+   },
+   "units": {
+    "scene": "coin-galbotg1organizetable-ep000026-camleftheadrgb__scene_strong",
+    "lighting": "coin-galbotg1organizetable-ep000026-camleftheadrgb__lighting_strong",
+    "material": "coin-galbotg1organizetable-ep000026-camleftheadrgb__material_moderate",
+    "clutter": "coin-galbotg1organizetable-ep000026-camleftheadrgb__clutter_strong",
+    "robot_appearance": "coin-galbotg1organizetable-ep000026-camleftheadrgb__robot_appearance_strong",
+    "object": "coin-galbotg1organizetable-ep000026-camleftheadrgb__object_moderate"
+   },
+   "video": {
+    "src": "assets/media/hero/coin-galbotg1organizetable-ep000026-camleftheadrgb.mp4",
+    "poster": "assets/media/hero/coin-galbotg1organizetable-ep000026-camleftheadrgb.jpg",
+    "w": 1152,
+    "h": 432,
+    "cols": 4,
+    "rows": 2,
+    "sec": 10.0,
+    "bytes": 1125684,
+    "crf": 23
+   }
+  },
+  {
+   "source": "coin-lejukuavo4boxstorageparcel-ep000006-camfrontheadrgb",
+   "group": "coin-kuavo",
+   "dataset": "RoboCOIN",
+   "embodiment": "Leju Kuavo 4 humanoid",
+   "domain": "real",
+   "task": "moved the parcel from conveyor to table for the left to box",
+   "robot": "Leju Kuavo 4 humanoid with dexterous hands",
+   "panels": [
+    "source",
+    "scene",
+    "lighting",
+    "material",
+    "clutter",
+    "robot_appearance",
+    "object"
+   ],
+   "edits": {
+    "scene": "Move the whole setup into a rooftop terrace with a wide city skyline behind the work area. The work surface (countertop or table) keeps its position and shape.",
+    "lighting": "Make it a dim night-time scene lit only by a single cool-blue lamp from above; the robot and the objects it handles remain clearly visible.",
+    "material": "Make the work surface (countertop or table top) hammered copper and the fronts of the cabinets or table sides dark walnut wood. Objects the robot handles keep their look.",
+    "clutter": "Make the area around the task busy: fill the free parts of the work surface and the background with many picnic items (a wicker basket, a thermos, napkins, fruit, plates) that stay still, never touch the robot, the manipulated object or their path, and leave the task area itself clear.",
+    "robot_appearance": "Change the color of the robot arm's outer shells to matte burgundy; its shape, joints, gripper and motion stay exactly the same.",
+    "object": "Make the parcel that the robot manipulates look as if it were made of brushed stainless steel, with fine linear brushing and soft metallic reflections; its shape, size, outline and position in every frame stay exactly the same, and nothing else in the scene changes."
+   },
+   "units": {
+    "scene": "coin-lejukuavo4boxstorageparcel-ep000006-camfrontheadrgb__scene_strong",
+    "lighting": "coin-lejukuavo4boxstorageparcel-ep000006-camfrontheadrgb__lighting_strong",
+    "material": "coin-lejukuavo4boxstorageparcel-ep000006-camfrontheadrgb__material_moderate",
+    "clutter": "coin-lejukuavo4boxstorageparcel-ep000006-camfrontheadrgb__clutter_strong",
+    "robot_appearance": "coin-lejukuavo4boxstorageparcel-ep000006-camfrontheadrgb__robot_appearance_mild",
+    "object": "coin-lejukuavo4boxstorageparcel-ep000006-camfrontheadrgb__object_moderate"
+   },
+   "video": {
+    "src": "assets/media/hero/coin-lejukuavo4boxstorageparcel-ep000006-camfrontheadrgb.mp4",
+    "poster": "assets/media/hero/coin-lejukuavo4boxstorageparcel-ep000006-camfrontheadrgb.jpg",
+    "w": 1552,
+    "h": 432,
+    "cols": 4,
+    "rows": 2,
+    "sec": 10.0,
+    "bytes": 1366448,
+    "crf": 26
+   }
+  },
+  {
+   "source": "coin-g1eduu3stackbowls-ep000193-camhighrgb",
+   "group": "coin-g1",
+   "dataset": "RoboCOIN",
+   "embodiment": "Unitree G1 humanoid",
+   "domain": "real",
+   "task": "the right hand pick up the bowl on the right side of the table and place it on top of the middle bowl, the left hand pick up the bowl on the left side of the table and place it on top of the middle bowls",
+   "robot": "Unitree G1 humanoid with Dex3 three-finger hands",
+   "panels": [
+    "source",
+    "scene",
+    "lighting",
+    "material",
+    "clutter",
+    "robot_appearance",
+    "object"
+   ],
+   "edits": {
+    "scene": "Turn the surroundings into a home kitchen: a wall with white subway tiles and a wooden shelf holding jars and a potted plant in the background. The work surface (countertop or table) keeps its position, shape and layout.",
+    "lighting": "Light the scene with strong low-angle golden sunlight coming through a window from one side, casting long, sharp shadows across the work surface.",
+    "material": "Re-texture every static surface: natural brown cork on the work surface, floor, walls, cabinets and table sides. Objects the robot handles keep their look.",
+    "clutter": "Add three everyday items standing still at the far edges of the work surface: a red mug, a short stack of books and a switched-off desk lamp. None of them touches the robot, the manipulated object or their path.",
+    "robot_appearance": "Give the robot arm a pearlescent purple paint finish that shimmers toward blue; its shape, size and motion stay exactly the same.",
+    "object": "Make the bowl that the robot manipulates look as if it were made of brushed stainless steel, with fine linear brushing and soft metallic reflections; its shape, size, outline and position in every frame stay exactly the same, and nothing else in the scene changes."
+   },
+   "units": {
+    "scene": "coin-g1eduu3stackbowls-ep000193-camhighrgb__scene_moderate",
+    "lighting": "coin-g1eduu3stackbowls-ep000193-camhighrgb__lighting_moderate",
+    "material": "coin-g1eduu3stackbowls-ep000193-camhighrgb__material_strong",
+    "clutter": "coin-g1eduu3stackbowls-ep000193-camhighrgb__clutter_moderate",
+    "robot_appearance": "coin-g1eduu3stackbowls-ep000193-camhighrgb__robot_appearance_moderate",
+    "object": "coin-g1eduu3stackbowls-ep000193-camhighrgb__object_moderate"
+   },
+   "video": {
+    "src": "assets/media/hero/coin-g1eduu3stackbowls-ep000193-camhighrgb.mp4",
+    "poster": "assets/media/hero/coin-g1eduu3stackbowls-ep000193-camhighrgb.jpg",
+    "w": 1152,
+    "h": 432,
+    "cols": 4,
+    "rows": 2,
+    "sec": 10.0,
+    "bytes": 936703,
+    "crf": 23
+   }
+  },
+  {
+   "source": "rh20t-t0071u0010s0006c0003-036422060909",
+   "group": "rh20t-wsg",
+   "dataset": "RH20T",
+   "embodiment": "UR5 + WSG-50",
+   "domain": "real",
+   "task": "Close a sliding window",
+   "robot": "Universal Robots UR5 6-DoF arm with WSG-50 gripper",
+   "panels": [
+    "source",
+    "scene",
+    "lighting",
+    "material",
+    "clutter",
+    "robot_appearance",
+    "object"
+   ],
+   "edits": {
+    "scene": "Turn the surroundings into a children's playroom: colorful toy shelves and bright rainbow-striped walls in the background. The work surface (countertop or table) keeps its position, shape and layout.",
+    "lighting": "Make it a dim night-time scene lit only by a single red darkroom safelight; the robot and the objects it handles remain clearly visible.",
+    "material": "Make the work surface (countertop or table top) glossy red quartz and the fronts of the cabinets or table sides light birch plywood. Objects the robot handles keep their look.",
+    "clutter": "Make the area around the task busy: fill the free parts of the work surface and the background with many workshop items (toolboxes, cable reels, spray cans, work gloves, tape rolls) that stay still, never touch the robot, the manipulated object or their path, and leave the task area itself clear.",
+    "robot_appearance": "Change the color of the robot arm's outer shells to matte chocolate brown; its shape, joints, gripper and motion stay exactly the same.",
+    "object": "Make the sliding window that the robot manipulates look as if it were made of brushed stainless steel, with fine linear brushing and soft metallic reflections; its shape, size, outline and position in every frame stay exactly the same, and nothing else in the scene changes."
+   },
+   "units": {
+    "scene": "rh20t-t0071u0010s0006c0003-036422060909__scene_moderate",
+    "lighting": "rh20t-t0071u0010s0006c0003-036422060909__lighting_strong",
+    "material": "rh20t-t0071u0010s0006c0003-036422060909__material_moderate",
+    "clutter": "rh20t-t0071u0010s0006c0003-036422060909__clutter_strong",
+    "robot_appearance": "rh20t-t0071u0010s0006c0003-036422060909__robot_appearance_mild",
+    "object": "rh20t-t0071u0010s0006c0003-036422060909__object_moderate"
+   },
+   "video": {
+    "src": "assets/media/hero/rh20t-t0071u0010s0006c0003-036422060909.mp4",
+    "poster": "assets/media/hero/rh20t-t0071u0010s0006c0003-036422060909.jpg",
+    "w": 1552,
+    "h": 432,
+    "cols": 4,
+    "rows": 2,
+    "sec": 3.75,
+    "bytes": 540762,
+    "crf": 23
+   }
+  },
+  {
+   "source": "yam-ep00804-top",
+   "group": "molmo-yam",
+   "dataset": "MolmoAct2",
+   "embodiment": "YAM ×2",
+   "domain": "real",
+   "task": "Pick up the C block, place it down, then pick up V, P, and R blocks sequentially to spell CVPR",
+   "robot": "two i2rt YAM 6-DoF arms with parallel grippers mounted on a table",
+   "panels": [
+    "source",
+    "scene",
+    "lighting",
+    "material",
+    "clutter",
+    "robot_appearance",
+    "object"
+   ],
+   "edits": {
+    "scene": "Turn the surroundings into a cozy home library: warm bookshelves filled with hardcover books and a soft green accent wall in the background. The work surface keeps its position, shape and layout.",
+    "lighting": "Make it a dim night-time scene lit only by a single green emergency light on the wall; the robot and the objects it handles remain clearly visible.",
+    "material": "Re-texture every static surface: blue-and-white patterned ceramic tiles on the work surface, floor, walls, cabinets and table sides. Objects the robot handles keep their look.",
+    "clutter": "Add three everyday items standing still at the far edges of the work surface: a coffee thermos, a spiral notebook and a pair of headphones. None of them touches the robot, the manipulated object or their path.",
+    "robot_appearance": "Make the robot arm look made of brushed gold, keeping its exact shape, size, joints and motion.",
+    "object": "Make the c block that the robot manipulates look as if it were made of brushed stainless steel, with fine linear brushing and soft metallic reflections; its shape, size, outline and position in every frame stay exactly the same, and nothing else in the scene changes."
+   },
+   "units": {
+    "scene": "yam-ep00804-top__scene_moderate",
+    "lighting": "yam-ep00804-top__lighting_strong",
+    "material": "yam-ep00804-top__material_strong",
+    "clutter": "yam-ep00804-top__clutter_moderate",
+    "robot_appearance": "yam-ep00804-top__robot_appearance_strong",
+    "object": "yam-ep00804-top__object_moderate"
+   },
+   "video": {
+    "src": "assets/media/hero/yam-ep00804-top.mp4",
+    "poster": "assets/media/hero/yam-ep00804-top.jpg",
+    "w": 1552,
+    "h": 432,
+    "cols": 4,
+    "rows": 2,
+    "sec": 10.0,
+    "bytes": 1068344,
+    "crf": 23
+   }
+  }
+ ],
+ "gallery": [
+  {
+   "unit": "agibot-t369-ep790865-head__clutter_moderate",
+   "group": "agibot",
+   "dataset": "AgiBot World",
+   "embodiment": "AgiBot G1",
+   "domain": "real",
+   "family": "clutter",
+   "variant": "moderate",
+   "robot": "AgiBot G1 wheeled humanoid, two 7-DoF arms with parallel grippers",
+   "task": "Remove clothes from the washing machine",
+   "edit": "Add three everyday items standing still at the far edges of the work surface: a jar of honey, a bag of coffee beans and a teapot. None of them touches the robot, the manipulated object or their path.",
+   "video": {
+    "src": "assets/media/gallery/agibot-t369-ep790865-head--clutter_moderate.mp4",
+    "poster": "assets/media/gallery/agibot-t369-ep790865-head--clutter_moderate.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 10.0,
+    "bytes": 317176,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "agibot-t503-ep755563-head__lighting_strong",
+   "group": "agibot",
+   "dataset": "AgiBot World",
+   "embodiment": "AgiBot G1",
+   "domain": "real",
+   "family": "lighting",
+   "variant": "strong",
+   "robot": "AgiBot G1 wheeled humanoid, two 7-DoF arms with parallel grippers",
+   "task": "Store toys",
+   "edit": "Make it a dim night-time scene lit only by a single cool blue overhead spotlight; the robot arms and the objects on the table remain clearly visible.",
+   "video": {
+    "src": "assets/media/gallery/agibot-t503-ep755563-head--lighting_strong.mp4",
+    "poster": "assets/media/gallery/agibot-t503-ep755563-head--lighting_strong.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 10.0,
+    "bytes": 253268,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "agibot-t558-ep789253-head__object_mild",
+   "group": "agibot",
+   "dataset": "AgiBot World",
+   "embodiment": "AgiBot G1",
+   "domain": "real",
+   "family": "object",
+   "variant": "mild",
+   "robot": "AgiBot G1 wheeled humanoid, two 7-DoF arms with parallel grippers",
+   "task": "Pour water",
+   "edit": "Recolor the water that the robot manipulates a solid, saturated cobalt blue; its shape, size, outline, material and position in every frame stay exactly the same, and nothing else in the scene changes.",
+   "video": {
+    "src": "assets/media/gallery/agibot-t558-ep789253-head--object_mild.mp4",
+    "poster": "assets/media/gallery/agibot-t558-ep789253-head--object_mild.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 10.0,
+    "bytes": 279011,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "agibot-t428-ep755817-head__robot_appearance_strong",
+   "group": "agibot",
+   "dataset": "AgiBot World",
+   "embodiment": "AgiBot G1",
+   "domain": "real",
+   "family": "robot_appearance",
+   "variant": "strong",
+   "robot": "AgiBot G1 wheeled humanoid, two 7-DoF arms with parallel grippers",
+   "task": "Open drawer and store items",
+   "edit": "Make the robot arm look made of polished copper with a warm reddish metallic sheen, keeping its exact shape, size, joints and motion.",
+   "video": {
+    "src": "assets/media/gallery/agibot-t428-ep755817-head--robot_appearance_strong.mp4",
+    "poster": "assets/media/gallery/agibot-t428-ep755817-head--robot_appearance_strong.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 10.0,
+    "bytes": 216842,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "agibot-t463-ep706462-head__scene_mild",
+   "group": "agibot",
+   "dataset": "AgiBot World",
+   "embodiment": "AgiBot G1",
+   "domain": "real",
+   "family": "scene",
+   "variant": "mild",
+   "robot": "AgiBot G1 wheeled humanoid, two 7-DoF arms with parallel grippers",
+   "task": "Clean the microwave and range hood",
+   "edit": "Replace the plain white wall and vertical backdrop behind the work area with glossy, sky-blue ceramic tiles. Everything else, including the counter, the appliances and the room layout, stays as it is.",
+   "video": {
+    "src": "assets/media/gallery/agibot-t463-ep706462-head--scene_mild.mp4",
+    "poster": "assets/media/gallery/agibot-t463-ep706462-head--scene_mild.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 10.0,
+    "bytes": 389211,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "dexora-airbotarticulation-ep000030-top__lighting_strong",
+   "group": "dexora",
+   "dataset": "Dexora",
+   "embodiment": "AIRBOT + dexterous hands",
+   "domain": "real",
+   "family": "lighting",
+   "variant": "strong",
+   "robot": "AIRBOT Play dual 6-DoF arms with 12-DoF dexterous hands, head and spine joints",
+   "task": "Press down on the lower right corner of the laptop with your right hand, then use your left hand to gently open the laptop",
+   "edit": "Make it a dim night-time scene lit only by a single warm amber desk lamp glowing from the front right; the robot arms and the objects it handles remain clearly visible.",
+   "video": {
+    "src": "assets/media/gallery/dexora-airbotarticulation-ep000030-top--lighting_strong.mp4",
+    "poster": "assets/media/gallery/dexora-airbotarticulation-ep000030-top--lighting_strong.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 8.71,
+    "bytes": 373636,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "dexora-airbotarticulation-ep000827-top__material_moderate",
+   "group": "dexora",
+   "dataset": "Dexora",
+   "embodiment": "AIRBOT + dexterous hands",
+   "domain": "real",
+   "family": "material",
+   "variant": "moderate",
+   "robot": "AIRBOT Play dual 6-DoF arms with 12-DoF dexterous hands, head and spine joints",
+   "task": "A dual-handed action is performed to cover the wooden box with its lid",
+   "edit": "Make the light gray table top glossy teal lacquer and the dark background wall behind the arms matte brushed copper.",
+   "video": {
+    "src": "assets/media/gallery/dexora-airbotarticulation-ep000827-top--material_moderate.mp4",
+    "poster": "assets/media/gallery/dexora-airbotarticulation-ep000827-top--material_moderate.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 6.58,
+    "bytes": 297583,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "dexora-airbotdexterous-ep002038-top__robot_appearance_moderate",
+   "group": "dexora",
+   "dataset": "Dexora",
+   "embodiment": "AIRBOT + dexterous hands",
+   "domain": "real",
+   "family": "robot_appearance",
+   "variant": "moderate",
+   "robot": "AIRBOT Play dual 6-DoF arms with 12-DoF dexterous hands, head and spine joints",
+   "task": "Tap at the keyboard using a bimanual motion",
+   "edit": "Give the robot arm a pastel pink paint finish with small white polka dots; its shape, size and motion stay exactly the same.",
+   "video": {
+    "src": "assets/media/gallery/dexora-airbotdexterous-ep002038-top--robot_appearance_moderate.mp4",
+    "poster": "assets/media/gallery/dexora-airbotdexterous-ep002038-top--robot_appearance_moderate.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 6.58,
+    "bytes": 371692,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "dexora-airbotdexterous-ep001941-top__scene_moderate",
+   "group": "dexora",
+   "dataset": "Dexora",
+   "embodiment": "AIRBOT + dexterous hands",
+   "domain": "real",
+   "family": "scene",
+   "variant": "moderate",
+   "robot": "AIRBOT Play dual 6-DoF arms with 12-DoF dexterous hands, head and spine joints",
+   "task": "Use the tongs with the right hand to lift the meat, place it in the pan, and abandon the tool",
+   "edit": "Turn the surroundings into a small coffee shop: an espresso machine on a back counter and hanging pendant lamps in the background. The work surface (countertop or table) keeps its position, shape and layout.",
+   "video": {
+    "src": "assets/media/gallery/dexora-airbotdexterous-ep001941-top--scene_moderate.mp4",
+    "poster": "assets/media/gallery/dexora-airbotdexterous-ep001941-top--scene_moderate.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 8.71,
+    "bytes": 463013,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "droid-ep000994-exterior1__lighting_strong",
+   "group": "droid",
+   "dataset": "DROID",
+   "embodiment": "Franka + Robotiq",
+   "domain": "real",
+   "family": "lighting",
+   "variant": "strong",
+   "robot": "Franka Emika Panda 7-DoF arm with Robotiq 2F-85 parallel gripper",
+   "task": "Remove the marker from the cup and put it on the table",
+   "edit": "Make it a dark night-time scene lit only by a single warm amber work lamp above the table; the robot arms and the manipulated object remain clearly visible.",
+   "video": {
+    "src": "assets/media/gallery/droid-ep000994-exterior1--lighting_strong.mp4",
+    "poster": "assets/media/gallery/droid-ep000994-exterior1--lighting_strong.jpg",
+    "w": 1152,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 6.58,
+    "bytes": 454668,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "droid-ep000286-exterior1__material_moderate",
+   "group": "droid",
+   "dataset": "DROID",
+   "embodiment": "Franka + Robotiq",
+   "domain": "real",
+   "family": "material",
+   "variant": "moderate",
+   "robot": "Franka Emika Panda 7-DoF arm with Robotiq 2F-85 parallel gripper",
+   "task": "Put the bottles in the white plastic bag",
+   "edit": "Make the work surface (countertop or table top) terracotta tiles and the fronts of the cabinets or table sides sage-green painted wood. Objects the robot handles keep their look.",
+   "video": {
+    "src": "assets/media/gallery/droid-ep000286-exterior1--material_moderate.mp4",
+    "poster": "assets/media/gallery/droid-ep000286-exterior1--material_moderate.jpg",
+    "w": 1152,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 6.58,
+    "bytes": 391807,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "droid-ep000595-exterior2__robot_appearance_mild",
+   "group": "droid",
+   "dataset": "DROID",
+   "embodiment": "Franka + Robotiq",
+   "domain": "real",
+   "family": "robot_appearance",
+   "variant": "mild",
+   "robot": "Franka Emika Panda 7-DoF arm with Robotiq 2F-85 parallel gripper",
+   "task": "Close the oven door",
+   "edit": "Change the color of both robot arm's outer shells to matte teal; its shape, joints, gripper and motion stay exactly the same.",
+   "video": {
+    "src": "assets/media/gallery/droid-ep000595-exterior2--robot_appearance_mild.mp4",
+    "poster": "assets/media/gallery/droid-ep000595-exterior2--robot_appearance_mild.jpg",
+    "w": 1152,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 6.58,
+    "bytes": 345661,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "droid-ep000990-exterior2__scene_strong",
+   "group": "droid",
+   "dataset": "DROID",
+   "embodiment": "Franka + Robotiq",
+   "domain": "real",
+   "family": "scene",
+   "variant": "strong",
+   "robot": "Franka Emika Panda 7-DoF arm with Robotiq 2F-85 parallel gripper",
+   "task": "Pick up the marker in the white bowl and put it on the chair",
+   "edit": "Move the whole setup into a mountain log cabin: round log walls and a window looking out on snowy peaks. The work surface (countertop or table) keeps its position and shape.",
+   "video": {
+    "src": "assets/media/gallery/droid-ep000990-exterior2--scene_strong.mp4",
+    "poster": "assets/media/gallery/droid-ep000990-exterior2--scene_strong.jpg",
+    "w": 1152,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 6.58,
+    "bytes": 283677,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "galaxea-returnclothestobasket-ep000007-headrgb__material_moderate",
+   "group": "galaxea",
+   "dataset": "Galaxea Open-World",
+   "embodiment": "Galaxea R1 Lite",
+   "domain": "real",
+   "family": "material",
+   "variant": "moderate",
+   "robot": "Galaxea R1 Lite wheeled robot with torso and two 6-DoF arms with parallel grippers",
+   "task": "null",
+   "edit": "Make the work surface (countertop or table top) colorful terrazzo and the fronts of the cabinets or table sides pastel pink lacquer. Objects the robot handles keep their look.",
+   "video": {
+    "src": "assets/media/gallery/galaxea-returnclothestobasket-ep000007-headrgb--material_moderate.mp4",
+    "poster": "assets/media/gallery/galaxea-returnclothestobasket-ep000007-headrgb--material_moderate.jpg",
+    "w": 1152,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 6.58,
+    "bytes": 436740,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "galaxea-disposeofleftoverfood-ep000101-headrgb__object_moderate",
+   "group": "galaxea",
+   "dataset": "Galaxea Open-World",
+   "embodiment": "Galaxea R1 Lite",
+   "domain": "real",
+   "family": "object",
+   "variant": "moderate",
+   "robot": "Galaxea R1 Lite wheeled robot with torso and two 6-DoF arms with parallel grippers",
+   "task": "dispose of leftover food",
+   "edit": "Make the leftover food that the robot manipulates look as if it were made of brushed stainless steel, with fine linear brushing and soft metallic reflections; its shape, size, outline and position in every frame stay exactly the same, and nothing else in the scene changes.",
+   "video": {
+    "src": "assets/media/gallery/galaxea-disposeofleftoverfood-ep000101-headrgb--object_moderate.mp4",
+    "poster": "assets/media/gallery/galaxea-disposeofleftoverfood-ep000101-headrgb--object_moderate.jpg",
+    "w": 1152,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 6.58,
+    "bytes": 227726,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "galaxea-storagetools-ep000040-headrgb__robot_appearance_mild",
+   "group": "galaxea",
+   "dataset": "Galaxea Open-World",
+   "embodiment": "Galaxea R1 Lite",
+   "domain": "real",
+   "family": "robot_appearance",
+   "variant": "mild",
+   "robot": "Galaxea R1 Lite wheeled robot with torso and two 6-DoF arms with parallel grippers",
+   "task": "qualified",
+   "edit": "Change the color of both robot arms' outer shells to matte crimson red; their shape, joints, grippers and motion stay exactly the same.",
+   "video": {
+    "src": "assets/media/gallery/galaxea-storagetools-ep000040-headrgb--robot_appearance_mild.mp4",
+    "poster": "assets/media/gallery/galaxea-storagetools-ep000040-headrgb--robot_appearance_mild.jpg",
+    "w": 1152,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 6.58,
+    "bytes": 368026,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "galaxea-switchthefanonandoff-ep000017-headrgb__scene_strong",
+   "group": "galaxea",
+   "dataset": "Galaxea Open-World",
+   "embodiment": "Galaxea R1 Lite",
+   "domain": "real",
+   "family": "scene",
+   "variant": "strong",
+   "robot": "Galaxea R1 Lite wheeled robot with torso and two 6-DoF arms with parallel grippers",
+   "task": "switch the fan on and off",
+   "edit": "Move the whole setup into a sunlit greenhouse: translucent corrugated panels and a window looking out on dense green foliage. The work surface keeps its position and shape.",
+   "video": {
+    "src": "assets/media/gallery/galaxea-switchthefanonandoff-ep000017-headrgb--scene_strong.mp4",
+    "poster": "assets/media/gallery/galaxea-switchthefanonandoff-ep000017-headrgb--scene_strong.jpg",
+    "w": 1152,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 6.58,
+    "bytes": 361178,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "oxe-bridge-ep49083-image0__lighting_strong",
+   "group": "oxe-bridge",
+   "dataset": "OXE · Bridge",
+   "embodiment": "WidowX 250",
+   "domain": "real",
+   "family": "lighting",
+   "variant": "strong",
+   "robot": "Trossen WidowX 250 6-DoF arm with parallel gripper",
+   "task": "Slide the towel towards the middle of counter next to the knife",
+   "edit": "Make it a dim night-time scene lit only by a single cool-blue lamp from above; the robot and the objects it handles remain clearly visible.",
+   "video": {
+    "src": "assets/media/gallery/oxe-bridge-ep49083-image0--lighting_strong.mp4",
+    "poster": "assets/media/gallery/oxe-bridge-ep49083-image0--lighting_strong.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 1.62,
+    "bytes": 122367,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "oxe-bridge-ep25848-image0__material_mild",
+   "group": "oxe-bridge",
+   "dataset": "OXE · Bridge",
+   "embodiment": "WidowX 250",
+   "domain": "real",
+   "family": "material",
+   "variant": "mild",
+   "robot": "Trossen WidowX 250 6-DoF arm with parallel gripper",
+   "task": "took the blue teaspoon and placed it in the center of the table",
+   "edit": "Change the finish of the work surface (countertop or table top) to terrazzo with colorful stone chips; nothing else changes.",
+   "video": {
+    "src": "assets/media/gallery/oxe-bridge-ep25848-image0--material_mild.mp4",
+    "poster": "assets/media/gallery/oxe-bridge-ep25848-image0--material_mild.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 1.62,
+    "bytes": 97448,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "oxe-bridge-ep18935-image0__object_mild",
+   "group": "oxe-bridge",
+   "dataset": "OXE · Bridge",
+   "embodiment": "WidowX 250",
+   "domain": "real",
+   "family": "object",
+   "variant": "mild",
+   "robot": "Trossen WidowX 250 6-DoF arm with parallel gripper",
+   "task": "Mueve la tapa al lado izquierdo de la mesa",
+   "edit": "Recolor the mueve la tapa al that the robot manipulates a solid, saturated cobalt blue; its shape, size, outline, material and position in every frame stay exactly the same, and nothing else in the scene changes.",
+   "video": {
+    "src": "assets/media/gallery/oxe-bridge-ep18935-image0--object_mild.mp4",
+    "poster": "assets/media/gallery/oxe-bridge-ep18935-image0--object_mild.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 1.62,
+    "bytes": 100693,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "oxe-bridge-ep47827-image0__robot_appearance_strong",
+   "group": "oxe-bridge",
+   "dataset": "OXE · Bridge",
+   "embodiment": "WidowX 250",
+   "domain": "real",
+   "family": "robot_appearance",
+   "variant": "strong",
+   "robot": "Trossen WidowX 250 6-DoF arm with parallel gripper",
+   "task": "bring the blue cloth to the front edge of the table",
+   "edit": "Make the robot arm look cast from glossy crimson plastic, keeping its exact shape, size, joints and motion.",
+   "video": {
+    "src": "assets/media/gallery/oxe-bridge-ep47827-image0--robot_appearance_strong.mp4",
+    "poster": "assets/media/gallery/oxe-bridge-ep47827-image0--robot_appearance_strong.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 1.62,
+    "bytes": 108250,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "oxe-fractal-3011763a3d__material_strong",
+   "group": "oxe-fractal",
+   "dataset": "OXE · Fractal",
+   "embodiment": "Google Robot",
+   "domain": "real",
+   "family": "material",
+   "variant": "strong",
+   "robot": "Google Robot (Everyday Robots) 7-DoF mobile manipulator",
+   "task": "move white bowl near rxbar chocolate",
+   "edit": "Re-texture every static surface: black-and-white checkered tiles on the work surface and floor, glossy red lacquer on cabinets, walls and table sides. Objects the robot handles keep their look.",
+   "video": {
+    "src": "assets/media/gallery/oxe-fractal-3011763a3d--material_strong.mp4",
+    "poster": "assets/media/gallery/oxe-fractal-3011763a3d--material_strong.jpg",
+    "w": 812,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 1.62,
+    "bytes": 105598,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "oxe-fractal-dab0f1a9f2__robot_appearance_moderate",
+   "group": "oxe-fractal",
+   "dataset": "OXE · Fractal",
+   "embodiment": "Google Robot",
+   "domain": "real",
+   "family": "robot_appearance",
+   "variant": "moderate",
+   "robot": "Google Robot (Everyday Robots) 7-DoF mobile manipulator",
+   "task": "pick water bottle",
+   "edit": "Give the robot arm a bold livery of alternating orange and teal diagonal stripes wrapping each link; its shape, size and motion stay exactly the same.",
+   "video": {
+    "src": "assets/media/gallery/oxe-fractal-dab0f1a9f2--robot_appearance_moderate.mp4",
+    "poster": "assets/media/gallery/oxe-fractal-dab0f1a9f2--robot_appearance_moderate.jpg",
+    "w": 812,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 1.62,
+    "bytes": 89261,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "oxe-fractal-4cc896b0f9__scene_mild",
+   "group": "oxe-fractal",
+   "dataset": "OXE · Fractal",
+   "embodiment": "Google Robot",
+   "domain": "real",
+   "family": "scene",
+   "variant": "mild",
+   "robot": "Google Robot (Everyday Robots) 7-DoF mobile manipulator",
+   "task": "place rxbar chocolate into top drawer",
+   "edit": "Repaint the plain vertical wall behind the work area with soft sage-green wallpaper featuring a subtle leaf pattern. Everything else, including the table, drawer, and room layout, stays as it is.",
+   "video": {
+    "src": "assets/media/gallery/oxe-fractal-4cc896b0f9--scene_mild.mp4",
+    "poster": "assets/media/gallery/oxe-fractal-4cc896b0f9--scene_mild.jpg",
+    "w": 812,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 1.62,
+    "bytes": 83842,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "rc-CoffeeServeMug-ep000059-left__lighting_strong",
+   "group": "rc",
+   "dataset": "RoboCasa",
+   "embodiment": "Franka Panda (PandaOmron)",
+   "domain": "sim",
+   "family": "lighting",
+   "variant": "strong",
+   "robot": "Franka Panda 7-DoF arm with parallel gripper on an Omron mobile base with torso lift",
+   "task": "Pick the mug from under the coffee machine dispenser and place it on the counter",
+   "edit": "Make it a dim night-time scene lit only by a single warm spotlight shining down from above onto the counter; the robot and the objects it handles remain clearly visible.",
+   "video": {
+    "src": "assets/media/gallery/rc-CoffeeServeMug-ep000059-left--lighting_strong.mp4",
+    "poster": "assets/media/gallery/rc-CoffeeServeMug-ep000059-left--lighting_strong.jpg",
+    "w": 640,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 5.88,
+    "bytes": 130692,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "rc-OpenOven-ep000092-left__material_mild",
+   "group": "rc",
+   "dataset": "RoboCasa",
+   "embodiment": "Franka Panda (PandaOmron)",
+   "domain": "sim",
+   "family": "material",
+   "variant": "mild",
+   "robot": "Franka Panda 7-DoF arm with parallel gripper on an Omron mobile base with torso lift",
+   "task": "Open the oven door",
+   "edit": "Change the finish of the work surface (countertop or table top) to pale pink quartz; nothing else changes.",
+   "video": {
+    "src": "assets/media/gallery/rc-OpenOven-ep000092-left--material_mild.mp4",
+    "poster": "assets/media/gallery/rc-OpenOven-ep000092-left--material_mild.jpg",
+    "w": 640,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 5.88,
+    "bytes": 156380,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "rc-SlideDishwasherRack-ep000001-right__robot_appearance_strong",
+   "group": "rc",
+   "dataset": "RoboCasa",
+   "embodiment": "Franka Panda (PandaOmron)",
+   "domain": "sim",
+   "family": "robot_appearance",
+   "variant": "strong",
+   "robot": "Franka Panda 7-DoF arm with parallel gripper on an Omron mobile base with torso lift",
+   "task": "Fully slide the top dishwasher rack out",
+   "edit": "Make the robot arm look made of unglazed terracotta clay, keeping its exact shape, size, joints and motion.",
+   "video": {
+    "src": "assets/media/gallery/rc-SlideDishwasherRack-ep000001-right--robot_appearance_strong.mp4",
+    "poster": "assets/media/gallery/rc-SlideDishwasherRack-ep000001-right--robot_appearance_strong.jpg",
+    "w": 640,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 8.71,
+    "bytes": 247596,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "rc-OpenElectricKettleLid-ep000037-left__scene_moderate",
+   "group": "rc",
+   "dataset": "RoboCasa",
+   "embodiment": "Franka Panda (PandaOmron)",
+   "domain": "sim",
+   "family": "scene",
+   "variant": "moderate",
+   "robot": "Franka Panda 7-DoF arm with parallel gripper on an Omron mobile base with torso lift",
+   "task": "Press the button to open the lid of the electric kettle",
+   "edit": "Turn the surroundings into a greenhouse potting room: glass panes and rows of potted seedlings on wooden shelves in the background. The work surface (countertop or table) keeps its position, shape and layout.",
+   "video": {
+    "src": "assets/media/gallery/rc-OpenElectricKettleLid-ep000037-left--scene_moderate.mp4",
+    "poster": "assets/media/gallery/rc-OpenElectricKettleLid-ep000037-left--scene_moderate.jpg",
+    "w": 640,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 4.46,
+    "bytes": 147433,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "rh20t-t0067u0007s0007c0004-f0172289__lighting_moderate",
+   "group": "rh20t",
+   "dataset": "RH20T",
+   "embodiment": "Flexiv / UR5 / KUKA",
+   "domain": "real",
+   "family": "lighting",
+   "variant": "moderate",
+   "robot": "Universal Robots UR5 6-DoF arm with Robotiq 2F-85 gripper",
+   "task": "Press a button from top to bottom with obstacles",
+   "edit": "Light the scene with strong sunlight coming through venetian blinds from one side, casting sharp parallel stripes of light and shadow across the work surface.",
+   "video": {
+    "src": "assets/media/gallery/rh20t-t0067u0007s0007c0004-f0172289--lighting_moderate.mp4",
+    "poster": "assets/media/gallery/rh20t-t0067u0007s0007c0004-f0172289--lighting_moderate.jpg",
+    "w": 1152,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 5.17,
+    "bytes": 297617,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "rh20t-t0066u0007s0002c0002-105422061350__object_mild",
+   "group": "rh20t",
+   "dataset": "RH20T",
+   "embodiment": "Flexiv / UR5 / KUKA",
+   "domain": "real",
+   "family": "object",
+   "variant": "mild",
+   "robot": "Flexiv Rizon 7-DoF arm with Dahuan AG-95 gripper",
+   "task": "Build with large Megabloks",
+   "edit": "Recolor the build that the robot manipulates a solid, saturated bright red; its shape, size, outline, material and position in every frame stay exactly the same, and nothing else in the scene changes.",
+   "video": {
+    "src": "assets/media/gallery/rh20t-t0066u0007s0002c0002-105422061350--object_mild.mp4",
+    "poster": "assets/media/gallery/rh20t-t0066u0007s0002c0002-105422061350--object_mild.jpg",
+    "w": 1152,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 5.88,
+    "bytes": 167440,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "rh20t-t0046u0015s0008c0001-750612070851__scene_mild",
+   "group": "rh20t",
+   "dataset": "RH20T",
+   "embodiment": "Flexiv / UR5 / KUKA",
+   "domain": "real",
+   "family": "scene",
+   "variant": "mild",
+   "robot": "Flexiv Rizon 7-DoF arm with Dahuan AG-95 gripper",
+   "task": "Hang the cup on the cup rack",
+   "edit": "Repaint the walls and any vertical backdrop behind the work area with light pine wood paneling made of vertical planks. Everything else, including the work surface and the room layout, stays as it is.",
+   "video": {
+    "src": "assets/media/gallery/rh20t-t0046u0015s0008c0001-750612070851--scene_mild.mp4",
+    "poster": "assets/media/gallery/rh20t-t0046u0015s0008c0001-750612070851--scene_mild.jpg",
+    "w": 1152,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 5.17,
+    "bytes": 235059,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "rm2-placeyellowikeacuponmiddlerightshelf-1009153623-top__clutter_strong",
+   "group": "rm2",
+   "dataset": "RoboMIND 2.0",
+   "embodiment": "Tianyi dual-arm",
+   "domain": "real",
+   "family": "clutter",
+   "variant": "strong",
+   "robot": "Tianyi mobile dual-arm robot: wheeled base with two 7-DoF arms and parallel grippers",
+   "task": "Place yellow ikea cup on middle right shelf",
+   "edit": "Make the area around the task busy: fill the free parts of the work surface and the background with many toys (plush animals, building blocks, toy cars, picture books) that stay still, never touch the robot, the manipulated object or their path, and leave the task area itself clear.",
+   "video": {
+    "src": "assets/media/gallery/rm2-placeyellowikeacuponmiddlerightshelf-1009153623-top--clutter_strong.mp4",
+    "poster": "assets/media/gallery/rm2-placeyellowikeacuponmiddlerightshelf-1009153623-top--clutter_strong.jpg",
+    "w": 1152,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 8.0,
+    "bytes": 692506,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "rm2-placegreenappleonleftshelfmiddlelayer-0926134342-top__lighting_strong",
+   "group": "rm2",
+   "dataset": "RoboMIND 2.0",
+   "embodiment": "Tianyi dual-arm",
+   "domain": "real",
+   "family": "lighting",
+   "variant": "strong",
+   "robot": "Tianyi mobile dual-arm robot: wheeled base with two 7-DoF arms and parallel grippers",
+   "task": "Place green apple on left shelf middle layer",
+   "edit": "Make it a dim night-time scene lit only by a single magenta LED strip along the back wall; the robot and the objects it handles remain clearly visible.",
+   "video": {
+    "src": "assets/media/gallery/rm2-placegreenappleonleftshelfmiddlelayer-0926134342-top--lighting_strong.mp4",
+    "poster": "assets/media/gallery/rm2-placegreenappleonleftshelfmiddlelayer-0926134342-top--lighting_strong.jpg",
+    "w": 1152,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 7.29,
+    "bytes": 348967,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "rm2-stackpinkikeabowlsonleftshelfmiddle-1011165839-top__robot_appearance_strong",
+   "group": "rm2",
+   "dataset": "RoboMIND 2.0",
+   "embodiment": "Tianyi dual-arm",
+   "domain": "real",
+   "family": "robot_appearance",
+   "variant": "strong",
+   "robot": "Tianyi mobile dual-arm robot: wheeled base with two 7-DoF arms and parallel grippers",
+   "task": "Stack pink ikea bowls on left shelf middle",
+   "edit": "Make the robot arms look made of glossy deep purple plastic, keeping their exact shape, size, joints, and motion.",
+   "video": {
+    "src": "assets/media/gallery/rm2-stackpinkikeabowlsonleftshelfmiddle-1011165839-top--robot_appearance_strong.mp4",
+    "poster": "assets/media/gallery/rm2-stackpinkikeabowlsonleftshelfmiddle-1011165839-top--robot_appearance_strong.jpg",
+    "w": 1152,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 8.0,
+    "bytes": 305168,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "rm2-placecircuitbreakeronshelf-1013153837-top__scene_mild",
+   "group": "rm2",
+   "dataset": "RoboMIND 2.0",
+   "embodiment": "Tianyi dual-arm",
+   "domain": "real",
+   "family": "scene",
+   "variant": "mild",
+   "robot": "Tianyi mobile dual-arm robot: wheeled base with two 7-DoF arms and parallel grippers",
+   "task": "Place circuit breaker on shelf",
+   "edit": "Repaint the light-gray wall and the vertical backdrop behind the work area with a painted mural of a blue sky with white clouds. Everything else, including the table, the tray, the robot arm and the room layout, stays as it is.",
+   "video": {
+    "src": "assets/media/gallery/rm2-placecircuitbreakeronshelf-1013153837-top--scene_mild.mp4",
+    "poster": "assets/media/gallery/rm2-placecircuitbreakeronshelf-1013153837-top--scene_mild.jpg",
+    "w": 1152,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 7.29,
+    "bytes": 564472,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "rsw-tidyupthecookingcounter-ep002112-headcamera__material_strong",
+   "group": "rsw",
+   "dataset": "RealSource-World",
+   "embodiment": "RealMan RS-02",
+   "domain": "real",
+   "family": "material",
+   "variant": "strong",
+   "robot": "Realman RS-02 dual 7-DoF arm robot with lift and parallel grippers",
+   "task": "Tidy up the cooking counter",
+   "edit": "Re-texture every static surface: natural brown cork on the work surface, floor, walls, cabinets and table sides. Objects the robot handles keep their look.",
+   "video": {
+    "src": "assets/media/gallery/rsw-tidyupthecookingcounter-ep002112-headcamera--material_strong.mp4",
+    "poster": "assets/media/gallery/rsw-tidyupthecookingcounter-ep002112-headcamera--material_strong.jpg",
+    "w": 1152,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 10.0,
+    "bytes": 407579,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "rsw-moveindustrialpartstodifferentplasti-ep000012-headcamera__robot_appearance_mild",
+   "group": "rsw",
+   "dataset": "RealSource-World",
+   "embodiment": "RealMan RS-02",
+   "domain": "real",
+   "family": "robot_appearance",
+   "variant": "mild",
+   "robot": "Realman RS-02 dual 7-DoF arm robot with lift and parallel grippers",
+   "task": "Move industrial parts to different plastic boxes",
+   "edit": "Change the color of the robot arm's outer shells to matte mustard yellow; its shape, joints, gripper and motion stay exactly the same.",
+   "video": {
+    "src": "assets/media/gallery/rsw-moveindustrialpartstodifferentplasti-ep000012-headcamera--robot_appearance_mild.mp4",
+    "poster": "assets/media/gallery/rsw-moveindustrialpartstodifferentplasti-ep000012-headcamera--robot_appearance_mild.jpg",
+    "w": 1152,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 10.0,
+    "bytes": 395119,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "rsw-organizethetoys-ep000018-headcamera__scene_mild",
+   "group": "rsw",
+   "dataset": "RealSource-World",
+   "embodiment": "RealMan RS-02",
+   "domain": "real",
+   "family": "scene",
+   "variant": "mild",
+   "robot": "Realman RS-02 dual 7-DoF arm robot with lift and parallel grippers",
+   "task": "Organize the toys",
+   "edit": "Repaint the plain gray paneled walls behind the work area with warm terracotta-colored wallpaper featuring a subtle vertical stripe pattern. Everything else, including the white table, the bin, the floor and the room layout, stays exactly as it is.",
+   "video": {
+    "src": "assets/media/gallery/rsw-organizethetoys-ep000018-headcamera--scene_mild.mp4",
+    "poster": "assets/media/gallery/rsw-organizethetoys-ep000018-headcamera--scene_mild.jpg",
+    "w": 1152,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 10.0,
+    "bytes": 363583,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "rt-aloha-grab_roller-randomized-pub2-head__lighting_strong",
+   "group": "rt-aloha",
+   "dataset": "RoboTwin 2.0",
+   "embodiment": "ALOHA-AgileX",
+   "domain": "sim",
+   "family": "lighting",
+   "variant": "strong",
+   "robot": "AgileX ALOHA dual-arm platform: two 6-DoF arms with parallel grippers on one base",
+   "task": "Use both arms to grab the roller on the table",
+   "edit": "Make it a dim night-time scene lit only by a single magenta LED strip along the back wall; the robot and the objects it handles remain clearly visible.",
+   "video": {
+    "src": "assets/media/gallery/rt-aloha-grab_roller-randomized-pub2-head--lighting_strong.mp4",
+    "poster": "assets/media/gallery/rt-aloha-grab_roller-randomized-pub2-head--lighting_strong.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 4.46,
+    "bytes": 160348,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "rt-aloha-place_object_basket-clean-pub5-head__material_strong",
+   "group": "rt-aloha",
+   "dataset": "RoboTwin 2.0",
+   "embodiment": "ALOHA-AgileX",
+   "domain": "sim",
+   "family": "material",
+   "variant": "strong",
+   "robot": "AgileX ALOHA dual-arm platform: two 6-DoF arms with parallel grippers on one base; only the left arm is in view, the right arm stays outside the frame for the whole video and must not be drawn",
+   "task": "Use one arm to grab the target object and put it in the basket, then use the other arm to grab the basket, and finally move the basket slightly away",
+   "edit": "Re-texture every static surface: warm honey-toned oak with visible grain on the work surface, the wall behind the arms, and any table sides. The basket and the small package keep their look.",
+   "video": {
+    "src": "assets/media/gallery/rt-aloha-place_object_basket-clean-pub5-head--material_strong.mp4",
+    "poster": "assets/media/gallery/rt-aloha-place_object_basket-clean-pub5-head--material_strong.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 7.29,
+    "bytes": 262521,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "rt-aloha-click_bell-clean-pub42-head__robot_appearance_mild",
+   "group": "rt-aloha",
+   "dataset": "RoboTwin 2.0",
+   "embodiment": "ALOHA-AgileX",
+   "domain": "sim",
+   "family": "robot_appearance",
+   "variant": "mild",
+   "robot": "AgileX ALOHA dual-arm platform: two 6-DoF arms with parallel grippers on one base; only the left arm is in view, the right arm stays outside the frame for the whole video and must not be drawn",
+   "task": "Click the bell's top center on the table",
+   "edit": "Change the color of the robot arm's outer shells to matte teal; its shape, joints, gripper and motion stay exactly the same.",
+   "video": {
+    "src": "assets/media/gallery/rt-aloha-click_bell-clean-pub42-head--robot_appearance_mild.mp4",
+    "poster": "assets/media/gallery/rt-aloha-click_bell-clean-pub42-head--robot_appearance_mild.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 3.75,
+    "bytes": 91590,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "rt-arx_arx-click_bell-clean-pub43-head__clutter_mild",
+   "group": "rt-arx_arx",
+   "dataset": "RoboTwin 2.0",
+   "embodiment": "ARX-X5 ×2",
+   "domain": "sim",
+   "family": "clutter",
+   "variant": "mild",
+   "robot": "right arm: ARX-X5 6-DoF arm with parallel gripper; only the right arm is in view, the left arm stays outside the frame for the whole video and must not be drawn",
+   "task": "Click the bell's top center on the table",
+   "edit": "Add one small potted succulent in a terracotta pot standing on the work surface, far from the robot and away from the object being manipulated and its path.",
+   "video": {
+    "src": "assets/media/gallery/rt-arx_arx-click_bell-clean-pub43-head--clutter_mild.mp4",
+    "poster": "assets/media/gallery/rt-arx_arx-click_bell-clean-pub43-head--clutter_mild.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 2.33,
+    "bytes": 61518,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "rt-arx_arx-place_shoe-clean-pub23-head__material_mild",
+   "group": "rt-arx_arx",
+   "dataset": "RoboTwin 2.0",
+   "embodiment": "ARX-X5 ×2",
+   "domain": "sim",
+   "family": "material",
+   "variant": "mild",
+   "robot": "right arm: ARX-X5 6-DoF arm with parallel gripper; only the right arm is in view, the left arm stays outside the frame for the whole video and must not be drawn",
+   "task": "Use one arm to grab the shoe from the table and place it on the mat",
+   "edit": "Change the finish of the work surface (countertop or table top) to a woven bamboo mat surface; nothing else changes.",
+   "video": {
+    "src": "assets/media/gallery/rt-arx_arx-place_shoe-clean-pub23-head--material_mild.mp4",
+    "poster": "assets/media/gallery/rt-arx_arx-place_shoe-clean-pub23-head--material_mild.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 5.17,
+    "bytes": 220795,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "rt-arx_arx-put_object_cabinet-randomized-pub488-head__robot_appearance_moderate",
+   "group": "rt-arx_arx",
+   "dataset": "RoboTwin 2.0",
+   "embodiment": "ARX-X5 ×2",
+   "domain": "sim",
+   "family": "robot_appearance",
+   "variant": "moderate",
+   "robot": "left arm: ARX-X5 6-DoF arm with parallel gripper; right arm: ARX-X5 6-DoF arm with parallel gripper",
+   "task": "Use {a} to open the cabinet's drawer, and use another arm to put the object on the table to the drawer",
+   "edit": "Give the robot arm a glossy dark-blue paint with two thin white racing stripes along each link; its shape, size and motion stay exactly the same.",
+   "video": {
+    "src": "assets/media/gallery/rt-arx_arx-put_object_cabinet-randomized-pub488-head--robot_appearance_moderate.mp4",
+    "poster": "assets/media/gallery/rt-arx_arx-put_object_cabinet-randomized-pub488-head--robot_appearance_moderate.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 7.29,
+    "bytes": 244277,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "rt-arx_arx-place_object_stand-randomized-pub192-head__scene_mild",
+   "group": "rt-arx_arx",
+   "dataset": "RoboTwin 2.0",
+   "embodiment": "ARX-X5 ×2",
+   "domain": "sim",
+   "family": "scene",
+   "variant": "mild",
+   "robot": "left arm: ARX-X5 6-DoF arm with parallel gripper; only the left arm is in view, the right arm stays outside the frame for the whole video and must not be drawn",
+   "task": "Use appropriate arm to place the object on the stand",
+   "edit": "Repaint the walls and any vertical backdrop behind the work area in a warm mustard-yellow matte paint. Everything else, including the work surface and the room layout, stays as it is.",
+   "video": {
+    "src": "assets/media/gallery/rt-arx_arx-place_object_stand-randomized-pub192-head--scene_mild.mp4",
+    "poster": "assets/media/gallery/rt-arx_arx-place_object_stand-randomized-pub192-head--scene_mild.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 4.46,
+    "bytes": 98128,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "rt-franka_franka-place_shoe-randomized-pub122-head__material_mild",
+   "group": "rt-franka_franka",
+   "dataset": "RoboTwin 2.0",
+   "embodiment": "Franka ×2",
+   "domain": "sim",
+   "family": "material",
+   "variant": "mild",
+   "robot": "left arm: Franka Panda 7-DoF arm with parallel gripper; only the left arm is in view, the right arm stays outside the frame for the whole video and must not be drawn",
+   "task": "Use one arm to grab the shoe from the table and place it on the mat",
+   "edit": "Change the finish of the gray table top to a warm walnut wood grain; nothing else changes.",
+   "video": {
+    "src": "assets/media/gallery/rt-franka_franka-place_shoe-randomized-pub122-head--material_mild.mp4",
+    "poster": "assets/media/gallery/rt-franka_franka-place_shoe-randomized-pub122-head--material_mild.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 6.58,
+    "bytes": 216989,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "rt-franka_franka-place_a2b_left-randomized-pub10-head__robot_appearance_mild",
+   "group": "rt-franka_franka",
+   "dataset": "RoboTwin 2.0",
+   "embodiment": "Franka ×2",
+   "domain": "sim",
+   "family": "robot_appearance",
+   "variant": "mild",
+   "robot": "left arm: Franka Panda 7-DoF arm with parallel gripper; only the left arm is in view, the right arm stays outside the frame for the whole video and must not be drawn",
+   "task": "Use appropriate arm to place object A on the left of object B",
+   "edit": "Change the color of the robot arm's outer shells to matte coral red; its shape, joints, gripper and motion stay exactly the same.",
+   "video": {
+    "src": "assets/media/gallery/rt-franka_franka-place_a2b_left-randomized-pub10-head--robot_appearance_mild.mp4",
+    "poster": "assets/media/gallery/rt-franka_franka-place_a2b_left-randomized-pub10-head--robot_appearance_mild.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 4.46,
+    "bytes": 154529,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "rt-franka_franka-place_object_scale-clean-pub18-head__scene_mild",
+   "group": "rt-franka_franka",
+   "dataset": "RoboTwin 2.0",
+   "embodiment": "Franka ×2",
+   "domain": "sim",
+   "family": "scene",
+   "variant": "mild",
+   "robot": "left arm: Franka Panda 7-DoF arm with parallel gripper; only the left arm is in view, the right arm stays outside the frame for the whole video and must not be drawn",
+   "task": "Use one arm to grab the object and put it on the scale",
+   "edit": "Repaint the walls and any vertical backdrop behind the work area in a dusty-pink lime plaster with a soft hand-troweled texture. Everything else, including the work surface and the room layout, stays as it is.",
+   "video": {
+    "src": "assets/media/gallery/rt-franka_franka-place_object_scale-clean-pub18-head--scene_mild.mp4",
+    "poster": "assets/media/gallery/rt-franka_franka-place_object_scale-clean-pub18-head--scene_mild.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 4.46,
+    "bytes": 144807,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "rt-piper_piper-turn_switch-randomized-pub216-head__lighting_strong",
+   "group": "rt-piper_piper",
+   "dataset": "RoboTwin 2.0",
+   "embodiment": "Piper ×2",
+   "domain": "sim",
+   "family": "lighting",
+   "variant": "strong",
+   "robot": "right arm: AgileX Piper 6-DoF arm with parallel gripper; only the right arm is in view, the left arm stays outside the frame for the whole video and must not be drawn",
+   "task": "Use the robotic arm to click the switch",
+   "edit": "Make it a dim night-time scene lit only by a single narrow cone of light from directly above; the robot and the objects it handles remain clearly visible.",
+   "video": {
+    "src": "assets/media/gallery/rt-piper_piper-turn_switch-randomized-pub216-head--lighting_strong.mp4",
+    "poster": "assets/media/gallery/rt-piper_piper-turn_switch-randomized-pub216-head--lighting_strong.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 3.75,
+    "bytes": 44841,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "rt-piper_piper-stack_bowls_two-randomized-pub467-head__material_strong",
+   "group": "rt-piper_piper",
+   "dataset": "RoboTwin 2.0",
+   "embodiment": "Piper ×2",
+   "domain": "sim",
+   "family": "material",
+   "variant": "strong",
+   "robot": "left arm: AgileX Piper 6-DoF arm with parallel gripper; right arm: AgileX Piper 6-DoF arm with parallel gripper",
+   "task": "Stack the two bowls on top of each other",
+   "edit": "Re-texture every static surface: red brick on the walls and floor and red clay tiles on the work surface, cabinets and table sides. Objects the robot handles keep their look.",
+   "video": {
+    "src": "assets/media/gallery/rt-piper_piper-stack_bowls_two-randomized-pub467-head--material_strong.mp4",
+    "poster": "assets/media/gallery/rt-piper_piper-stack_bowls_two-randomized-pub467-head--material_strong.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 7.29,
+    "bytes": 160358,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "rt-piper_piper-place_dual_shoes-clean-pub20-head__object_mild",
+   "group": "rt-piper_piper",
+   "dataset": "RoboTwin 2.0",
+   "embodiment": "Piper ×2",
+   "domain": "sim",
+   "family": "object",
+   "variant": "mild",
+   "robot": "left arm: AgileX Piper 6-DoF arm with parallel gripper; right arm: AgileX Piper 6-DoF arm with parallel gripper",
+   "task": "Use both arms to pick up the two shoes on the table and put them in the shoebox, with the shoe tip pointing to the left",
+   "edit": "Recolor the shoe that the robot manipulates a solid, saturated cobalt blue; its shape, size, outline, material and position in every frame stay exactly the same, and nothing else in the scene changes.",
+   "video": {
+    "src": "assets/media/gallery/rt-piper_piper-place_dual_shoes-clean-pub20-head--object_mild.mp4",
+    "poster": "assets/media/gallery/rt-piper_piper-place_dual_shoes-clean-pub20-head--object_mild.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 7.29,
+    "bytes": 270591,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "rt-piper_piper-place_a2b_left-clean-pub10-head__scene_mild",
+   "group": "rt-piper_piper",
+   "dataset": "RoboTwin 2.0",
+   "embodiment": "Piper ×2",
+   "domain": "sim",
+   "family": "scene",
+   "variant": "mild",
+   "robot": "left arm: AgileX Piper 6-DoF arm with parallel gripper; only the left arm is in view, the right arm stays outside the frame for the whole video and must not be drawn",
+   "task": "Use appropriate arm to place object A on the left of object B",
+   "edit": "Repaint the thin vertical backdrop visible along the top edge of the frame with a painted mural of a blue sky with white clouds. Everything else, including the white work surface and the room layout, stays as it is.",
+   "video": {
+    "src": "assets/media/gallery/rt-piper_piper-place_a2b_left-clean-pub10-head--scene_mild.mp4",
+    "poster": "assets/media/gallery/rt-piper_piper-place_a2b_left-clean-pub10-head--scene_mild.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 4.46,
+    "bytes": 100544,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "rt-ur5_ur5-place_object_stand-clean-pub10-head__clutter_strong",
+   "group": "rt-ur5_ur5",
+   "dataset": "RoboTwin 2.0",
+   "embodiment": "UR5-WSG ×2",
+   "domain": "sim",
+   "family": "clutter",
+   "variant": "strong",
+   "robot": "right arm: UR5 6-DoF arm with WSG parallel gripper; only the right arm is in view, the left arm stays outside the frame for the whole video and must not be drawn",
+   "task": "Use appropriate arm to place the object on the stand",
+   "edit": "Make the area around the task busy: fill the free parts of the work surface and the background with many toys (plush animals, building blocks, toy cars, picture books) that stay still, never touch the robot, the manipulated object or their path, and leave the task area itself clear.",
+   "video": {
+    "src": "assets/media/gallery/rt-ur5_ur5-place_object_stand-clean-pub10-head--clutter_strong.mp4",
+    "poster": "assets/media/gallery/rt-ur5_ur5-place_object_stand-clean-pub10-head--clutter_strong.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 4.46,
+    "bytes": 161798,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "rt-ur5_ur5-lift_pot-clean-pub5-head__material_mild",
+   "group": "rt-ur5_ur5",
+   "dataset": "RoboTwin 2.0",
+   "embodiment": "UR5-WSG ×2",
+   "domain": "sim",
+   "family": "material",
+   "variant": "mild",
+   "robot": "left arm: UR5 6-DoF arm with WSG parallel gripper; right arm: UR5 6-DoF arm with WSG parallel gripper",
+   "task": "Use BOTH!!! arms to lift the pot",
+   "edit": "Change the finish of the pale work surface (table top) to warm honey-colored oak; nothing else changes.",
+   "video": {
+    "src": "assets/media/gallery/rt-ur5_ur5-lift_pot-clean-pub5-head--material_mild.mp4",
+    "poster": "assets/media/gallery/rt-ur5_ur5-lift_pot-clean-pub5-head--material_mild.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 3.75,
+    "bytes": 98905,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "rt-ur5_ur5-place_dual_shoes-randomized-pub295-head__robot_appearance_mild",
+   "group": "rt-ur5_ur5",
+   "dataset": "RoboTwin 2.0",
+   "embodiment": "UR5-WSG ×2",
+   "domain": "sim",
+   "family": "robot_appearance",
+   "variant": "mild",
+   "robot": "left arm: UR5 6-DoF arm with WSG parallel gripper; right arm: UR5 6-DoF arm with WSG parallel gripper",
+   "task": "Use both arms to pick up the two shoes on the table and put them in the shoebox, with the shoe tip pointing to the left",
+   "edit": "Change the color of both robot arms' outer shells to matte coral pink; their shape, joints, grippers and motion stay exactly the same.",
+   "video": {
+    "src": "assets/media/gallery/rt-ur5_ur5-place_dual_shoes-randomized-pub295-head--robot_appearance_mild.mp4",
+    "poster": "assets/media/gallery/rt-ur5_ur5-place_dual_shoes-randomized-pub295-head--robot_appearance_mild.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 6.58,
+    "bytes": 249187,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "rt-ur5_ur5-place_dual_shoes-clean-pub34-head__scene_moderate",
+   "group": "rt-ur5_ur5",
+   "dataset": "RoboTwin 2.0",
+   "embodiment": "UR5-WSG ×2",
+   "domain": "sim",
+   "family": "scene",
+   "variant": "moderate",
+   "robot": "left arm: UR5 6-DoF arm with WSG parallel gripper; right arm: UR5 6-DoF arm with WSG parallel gripper",
+   "task": "Use both arms to pick up the two shoes on the table and put them in the shoebox, with the shoe tip pointing to the left",
+   "edit": "Turn the surroundings into a cozy home library: floor-to-ceiling bookshelves packed with colorful books in the background. The work surface (countertop or table) keeps its position, shape and layout.",
+   "video": {
+    "src": "assets/media/gallery/rt-ur5_ur5-place_dual_shoes-clean-pub34-head--scene_moderate.mp4",
+    "poster": "assets/media/gallery/rt-ur5_ur5-place_dual_shoes-clean-pub34-head--scene_moderate.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 6.58,
+    "bytes": 277869,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "t30-putpenintopencilcase-ep000691-camhighrgb__clutter_moderate",
+   "group": "t30",
+   "dataset": "RoboChallenge Table30",
+   "embodiment": "ARX5 / ALOHA",
+   "domain": "real",
+   "family": "clutter",
+   "variant": "moderate",
+   "robot": "ALOHA bimanual 6-DoF arms with parallel grippers",
+   "task": "place the pen on the table into the pencil case",
+   "edit": "Add three everyday items standing still at the far edges of the work surface: a jar of honey, a bag of coffee beans and a teapot. None of them touches the robot, the manipulated object or their path.",
+   "video": {
+    "src": "assets/media/gallery/t30-putpenintopencilcase-ep000691-camhighrgb--clutter_moderate.mp4",
+    "poster": "assets/media/gallery/t30-putpenintopencilcase-ep000691-camhighrgb--clutter_moderate.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 10.0,
+    "bytes": 248112,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "t30-sticktapetobox-ep000069-camhighrgb__object_mild",
+   "group": "t30",
+   "dataset": "RoboChallenge Table30",
+   "embodiment": "ARX5 / ALOHA",
+   "domain": "real",
+   "family": "object",
+   "variant": "mild",
+   "robot": "ALOHA bimanual 6-DoF arms with parallel grippers",
+   "task": "tear off a piece of clear tape and stick it onto the metal box",
+   "edit": "Recolor the piece that the robot manipulates a solid, saturated cobalt blue; its shape, size, outline, material and position in every frame stay exactly the same, and nothing else in the scene changes.",
+   "video": {
+    "src": "assets/media/gallery/t30-sticktapetobox-ep000069-camhighrgb--object_mild.mp4",
+    "poster": "assets/media/gallery/t30-sticktapetobox-ep000069-camhighrgb--object_mild.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 10.0,
+    "bytes": 262187,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "t30-putpenintopencilcase-ep000224-camhighrgb__robot_appearance_mild",
+   "group": "t30",
+   "dataset": "RoboChallenge Table30",
+   "embodiment": "ARX5 / ALOHA",
+   "domain": "real",
+   "family": "robot_appearance",
+   "variant": "mild",
+   "robot": "ALOHA bimanual 6-DoF arms with parallel grippers",
+   "task": "place the pen on the table into the pencil case",
+   "edit": "Change the color of the robot arm's outer shells to matte mustard yellow; its shape, joints, gripper and motion stay exactly the same.",
+   "video": {
+    "src": "assets/media/gallery/t30-putpenintopencilcase-ep000224-camhighrgb--robot_appearance_mild.mp4",
+    "poster": "assets/media/gallery/t30-putpenintopencilcase-ep000224-camhighrgb--robot_appearance_mild.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 10.0,
+    "bytes": 248535,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "t30-sticktapetobox-ep000768-camhighrgb__scene_strong",
+   "group": "t30",
+   "dataset": "RoboChallenge Table30",
+   "embodiment": "ARX5 / ALOHA",
+   "domain": "real",
+   "family": "scene",
+   "variant": "strong",
+   "robot": "ALOHA bimanual 6-DoF arms with parallel grippers",
+   "task": "tear off a piece of clear tape and stick it onto the metal box",
+   "edit": "Move the whole setup into an aircraft hangar with a small propeller plane parked in the background. The work surface (countertop or table) keeps its position and shape.",
+   "video": {
+    "src": "assets/media/gallery/t30-sticktapetobox-ep000768-camhighrgb--scene_strong.mp4",
+    "poster": "assets/media/gallery/t30-sticktapetobox-ep000768-camhighrgb--scene_strong.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 10.0,
+    "bytes": 328166,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "coin-g1eduu3pickcupa-ep000002-egoview__scene_moderate",
+   "group": "coin-g1",
+   "dataset": "RoboCOIN",
+   "embodiment": "Unitree G1 humanoid",
+   "domain": "real",
+   "family": "scene",
+   "variant": "moderate",
+   "robot": "Unitree G1 humanoid with Dex3 three-finger hands",
+   "task": "Pick up the cup",
+   "edit": "Turn the surroundings into a children's playroom: colorful toy shelves and bright rainbow-striped walls in the background. The work surface (countertop or table) keeps its position, shape and layout.",
+   "video": {
+    "src": "assets/media/gallery/coin-g1eduu3pickcupa-ep000002-egoview--scene_moderate.mp4",
+    "poster": "assets/media/gallery/coin-g1eduu3pickcupa-ep000002-egoview--scene_moderate.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 10.0,
+    "bytes": 534773,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "coin-g1eduu3traystoragelemona-ep000010-egoview__robot_appearance_strong",
+   "group": "coin-g1",
+   "dataset": "RoboCOIN",
+   "embodiment": "Unitree G1 humanoid",
+   "domain": "real",
+   "family": "robot_appearance",
+   "variant": "strong",
+   "robot": "Unitree G1 humanoid with Dex3 three-finger hands",
+   "task": "Put the lemon into the tray",
+   "edit": "Make the robot arm look hand-carved from warm-brown polished wood with brass joint rings and brass gripper fingers, keeping its exact shape, size, joints and motion.",
+   "video": {
+    "src": "assets/media/gallery/coin-g1eduu3traystoragelemona-ep000010-egoview--robot_appearance_strong.mp4",
+    "poster": "assets/media/gallery/coin-g1eduu3traystoragelemona-ep000010-egoview--robot_appearance_strong.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 9.42,
+    "bytes": 386315,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "coin-galbotg1hangclothes3-ep000164-camleftheadrgb__clutter_strong",
+   "group": "coin-galbot",
+   "dataset": "RoboCOIN",
+   "embodiment": "Galbot G1 wheeled humanoid",
+   "domain": "real",
+   "family": "clutter",
+   "variant": "strong",
+   "robot": "Galbot G1 wheeled dual-arm robot with parallel grippers",
+   "task": "Hang up the clothes",
+   "edit": "Make the area around the task busy: fill the free parts of the work surface and the background with many everyday items (a fruit bowl, books, jars, utensils, a kettle) that stay still, never touch the robot, the manipulated object or their path, and leave the task area itself clear.",
+   "video": {
+    "src": "assets/media/gallery/coin-galbotg1hangclothes3-ep000164-camleftheadrgb--clutter_strong.mp4",
+    "poster": "assets/media/gallery/coin-galbotg1hangclothes3-ep000164-camleftheadrgb--clutter_strong.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 10.0,
+    "bytes": 411508,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "coin-galbotg1bagtabletrash1-ep000173-camleftheadrgb__material_moderate",
+   "group": "coin-galbot",
+   "dataset": "RoboCOIN",
+   "embodiment": "Galbot G1 wheeled humanoid",
+   "domain": "real",
+   "family": "material",
+   "variant": "moderate",
+   "robot": "Galbot G1 wheeled dual-arm robot with parallel grippers",
+   "task": "Pick up the trash on the table",
+   "edit": "Make the work surface (countertop or table top) pale pink quartz and the fronts of the cabinets or table sides dark herringbone wood parquet. Objects the robot handles keep their look.",
+   "video": {
+    "src": "assets/media/gallery/coin-galbotg1bagtabletrash1-ep000173-camleftheadrgb--material_moderate.mp4",
+    "poster": "assets/media/gallery/coin-galbotg1bagtabletrash1-ep000173-camleftheadrgb--material_moderate.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 10.0,
+    "bytes": 409019,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "coin-lejukuavo4boxstorageparcel6-ep000046-camfrontheadrgb__material_moderate",
+   "group": "coin-kuavo",
+   "dataset": "RoboCOIN",
+   "embodiment": "Leju Kuavo 4 humanoid",
+   "domain": "real",
+   "family": "material",
+   "variant": "moderate",
+   "robot": "Leju Kuavo 4 humanoid with dexterous hands",
+   "task": "Move the parcel from the conveyor to the table",
+   "edit": "Make the work surface (countertop or table top) glossy red quartz and the fronts of the cabinets or table sides light birch plywood. Objects the robot handles keep their look.",
+   "video": {
+    "src": "assets/media/gallery/coin-lejukuavo4boxstorageparcel6-ep000046-camfrontheadrgb--material_moderate.mp4",
+    "poster": "assets/media/gallery/coin-lejukuavo4boxstorageparcel6-ep000046-camfrontheadrgb--material_moderate.jpg",
+    "w": 1152,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 10.0,
+    "bytes": 719189,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "coin-lejurobotpassthecleanerb-ep000395-cameraheadrgb__object_mild",
+   "group": "coin-kuavo",
+   "dataset": "RoboCOIN",
+   "embodiment": "Leju Kuavo 4 humanoid",
+   "domain": "real",
+   "family": "object",
+   "variant": "mild",
+   "robot": "Leju Kuavo 4 humanoid with dexterous hands",
+   "task": "Pick up the cleaner and put it on the table",
+   "edit": "Recolor the cleaner that the robot manipulates a solid, saturated cobalt blue; its shape, size, outline, material and position in every frame stay exactly the same, and nothing else in the scene changes.",
+   "video": {
+    "src": "assets/media/gallery/coin-lejurobotpassthecleanerb-ep000395-cameraheadrgb--object_mild.mp4",
+    "poster": "assets/media/gallery/coin-lejurobotpassthecleanerb-ep000395-cameraheadrgb--object_mild.jpg",
+    "w": 1152,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 10.0,
+    "bytes": 592633,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "coin-airbotmmk2cutscallion-ep000018-camheadrgb__material_moderate",
+   "group": "coin-mmk2",
+   "dataset": "RoboCOIN",
+   "embodiment": "AIRBOT MMK2 mobile bimanual",
+   "domain": "real",
+   "family": "material",
+   "variant": "moderate",
+   "robot": "AIRBOT MMK2 mobile dual-arm robot with multi-finger hands",
+   "task": "Pick up the kitchen knife and cut the scallion",
+   "edit": "Replace the plaid tablecloth on the work surface with a warm terracotta-tile finish, and give the visible table sides a sage-green painted wood material. The robot arm, the manipulated object and all other items keep their original look.",
+   "video": {
+    "src": "assets/media/gallery/coin-airbotmmk2cutscallion-ep000018-camheadrgb--material_moderate.mp4",
+    "poster": "assets/media/gallery/coin-airbotmmk2cutscallion-ep000018-camheadrgb--material_moderate.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 10.0,
+    "bytes": 513423,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "coin-airbotmmk2pulltissue-ep000048-camheadrgb__lighting_moderate",
+   "group": "coin-mmk2",
+   "dataset": "RoboCOIN",
+   "embodiment": "AIRBOT MMK2 mobile bimanual",
+   "domain": "real",
+   "family": "lighting",
+   "variant": "moderate",
+   "robot": "AIRBOT MMK2 mobile dual-arm robot with multi-finger hands",
+   "task": "Take a tissue out of the tissue box",
+   "edit": "Light the scene with a single hard white spotlight from one side, leaving the opposite side in deep shadow.",
+   "video": {
+    "src": "assets/media/gallery/coin-airbotmmk2pulltissue-ep000048-camheadrgb--lighting_moderate.mp4",
+    "poster": "assets/media/gallery/coin-airbotmmk2pulltissue-ep000048-camheadrgb--lighting_moderate.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 10.0,
+    "bytes": 504851,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "yam-ep00806-top__scene_strong",
+   "group": "molmo-yam",
+   "dataset": "MolmoAct2",
+   "embodiment": "YAM ×2",
+   "domain": "real",
+   "family": "scene",
+   "variant": "strong",
+   "robot": "two i2rt YAM 6-DoF arms with parallel grippers mounted on a table",
+   "task": "Move the blocks to spell CVPR by picking up and placing each block in the correct order",
+   "edit": "Move the whole setup into a beachside cafe terrace: sand, palm trees and the sea on the horizon. The work surface (countertop or table) keeps its position and shape.",
+   "video": {
+    "src": "assets/media/gallery/yam-ep00806-top--scene_strong.mp4",
+    "poster": "assets/media/gallery/yam-ep00806-top--scene_strong.jpg",
+    "w": 1152,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 10.0,
+    "bytes": 580462,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "yam-ep00802-top__robot_appearance_mild",
+   "group": "molmo-yam",
+   "dataset": "MolmoAct2",
+   "embodiment": "YAM ×2",
+   "domain": "real",
+   "family": "robot_appearance",
+   "variant": "mild",
+   "robot": "two i2rt YAM 6-DoF arms with parallel grippers mounted on a table",
+   "task": "Pick up blocks C, V, P, R and arrange them in order",
+   "edit": "Change the color of the robot arm's outer shells to matte deep purple; its shape, joints, gripper and motion stay exactly the same.",
+   "video": {
+    "src": "assets/media/gallery/yam-ep00802-top--robot_appearance_mild.mp4",
+    "poster": "assets/media/gallery/yam-ep00802-top--robot_appearance_mild.jpg",
+    "w": 1152,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 10.0,
+    "bytes": 485322,
+    "crf": 25
+   }
+  }
+ ],
+ "rejected": [
+  {
+   "unit": "rh20t-t0035u0005s0004c0001-035622060973__scene_moderate",
+   "group": "rh20t",
+   "dataset": "RH20T",
+   "embodiment": "Flexiv / UR5 / KUKA",
+   "domain": "real",
+   "family": "scene",
+   "variant": "moderate",
+   "robot": "Flexiv Rizon 7-DoF arm with Dahuan AG-95 gripper",
+   "task": "Pick up one small block",
+   "edit": "Turn the surroundings into a laundry room: stacked front-loading washing machines and a wicker laundry basket in the background. The work surface (countertop or table) keeps its position, shape and layout.",
+   "video": {
+    "src": "assets/media/rejected/rh20t-t0035u0005s0004c0001-035622060973--scene_moderate.mp4",
+    "poster": "assets/media/rejected/rh20t-t0035u0005s0004c0001-035622060973--scene_moderate.jpg",
+    "w": 1152,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 4.46,
+    "bytes": 301805,
+    "crf": 25
+   },
+   "reason": "view",
+   "failed": [
+    "view_err"
+   ]
+  },
+  {
+   "unit": "rt-ur5_ur5-move_pillbottle_pad-clean-pub43-head__scene_strong",
+   "group": "rt-ur5_ur5",
+   "dataset": "RoboTwin 2.0",
+   "embodiment": "UR5-WSG ×2",
+   "domain": "sim",
+   "family": "scene",
+   "variant": "strong",
+   "robot": "left arm: UR5 6-DoF arm with WSG parallel gripper; only the left arm is in view, the right arm stays outside the frame for the whole video and must not be drawn",
+   "task": "Use one arm to pick the pillbottle and place it onto the pad",
+   "edit": "Move the whole setup into a cozy home living room: a warm beige wall, a wooden bookshelf on the left, and a potted plant on the right. The work surface (table top) keeps its position and shape.",
+   "video": {
+    "src": "assets/media/rejected/rt-ur5_ur5-move_pillbottle_pad-clean-pub43-head--scene_strong.mp4",
+    "poster": "assets/media/rejected/rt-ur5_ur5-move_pillbottle_pad-clean-pub43-head--scene_strong.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 4.46,
+    "bytes": 107785,
+    "crf": 25
+   },
+   "reason": "view",
+   "failed": [
+    "struct_err"
+   ]
+  },
+  {
+   "unit": "rt-ur5_ur5-place_burger_fries-clean-pub41-head__robot_appearance_moderate",
+   "group": "rt-ur5_ur5",
+   "dataset": "RoboTwin 2.0",
+   "embodiment": "UR5-WSG ×2",
+   "domain": "sim",
+   "family": "robot_appearance",
+   "variant": "moderate",
+   "robot": "left arm: UR5 6-DoF arm with WSG parallel gripper; right arm: UR5 6-DoF arm with WSG parallel gripper",
+   "task": "Use dual arm to pick the hamburg and frenchfries and put them onto the tray",
+   "edit": "Give the robot arm a glossy dark racing-green paint with thin gold pinstripes; its shape, size and motion stay exactly the same.",
+   "video": {
+    "src": "assets/media/rejected/rt-ur5_ur5-place_burger_fries-clean-pub41-head--robot_appearance_moderate.mp4",
+    "poster": "assets/media/rejected/rt-ur5_ur5-place_burger_fries-clean-pub41-head--robot_appearance_moderate.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 6.58,
+    "bytes": 194459,
+    "crf": 25
+   },
+   "reason": "keypoints",
+   "failed": [
+    "pck_0.05"
+   ]
+  },
+  {
+   "unit": "rh20t-t0101u0007s0008c0002-037522062165__robot_appearance_moderate",
+   "group": "rh20t",
+   "dataset": "RH20T",
+   "embodiment": "Flexiv / UR5 / KUKA",
+   "domain": "real",
+   "family": "robot_appearance",
+   "variant": "moderate",
+   "robot": "Flexiv Rizon 7-DoF arm with Dahuan AG-95 gripper",
+   "task": "Clean the table with a cloth",
+   "edit": "Give the robot arm a painted blue-and-yellow diagonal striped livery across every link, matching the runner behind it; its shape, size and motion stay exactly the same.",
+   "video": {
+    "src": "assets/media/rejected/rh20t-t0101u0007s0008c0002-037522062165--robot_appearance_moderate.mp4",
+    "poster": "assets/media/rejected/rh20t-t0101u0007s0008c0002-037522062165--robot_appearance_moderate.jpg",
+    "w": 1152,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 5.88,
+    "bytes": 425131,
+    "crf": 25
+   },
+   "reason": "keypoints",
+   "failed": [
+    "pck_0.05"
+   ]
+  },
+  {
+   "unit": "droid-ep000104-exterior2__lighting_mild",
+   "group": "droid",
+   "dataset": "DROID",
+   "embodiment": "Franka + Robotiq",
+   "domain": "real",
+   "family": "lighting",
+   "variant": "mild",
+   "robot": "Franka Emika Panda 7-DoF arm with Robotiq 2F-85 parallel gripper",
+   "task": "Remove the pineapple plush toy from the black pot and put it on the table",
+   "edit": "Give the lighting a soft mint-green tint with overall brightness almost unchanged.",
+   "video": {
+    "src": "assets/media/rejected/droid-ep000104-exterior2--lighting_mild.mp4",
+    "poster": "assets/media/rejected/droid-ep000104-exterior2--lighting_mild.jpg",
+    "w": 1152,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 6.58,
+    "bytes": 359317,
+    "crf": 25
+   },
+   "reason": "edit",
+   "failed": [
+    "p_edit"
+   ]
+  },
+  {
+   "unit": "t30-pourfriesintoplate-ep001006-camhighrgb__lighting_mild",
+   "group": "t30",
+   "dataset": "RoboChallenge Table30",
+   "embodiment": "ARX5 / ALOHA",
+   "domain": "real",
+   "family": "lighting",
+   "variant": "mild",
+   "robot": "ALOHA bimanual 6-DoF arms with parallel grippers",
+   "task": "open the box lid and pour the chips from the box onto the plate",
+   "edit": "Give the lighting a subtle amber-gold tint with overall brightness almost unchanged.",
+   "video": {
+    "src": "assets/media/rejected/t30-pourfriesintoplate-ep001006-camhighrgb--lighting_mild.mp4",
+    "poster": "assets/media/rejected/t30-pourfriesintoplate-ep001006-camhighrgb--lighting_mild.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 10.0,
+    "bytes": 287482,
+    "crf": 25
+   },
+   "reason": "edit",
+   "failed": [
+    "p_edit"
+   ]
+  },
+  {
+   "unit": "rh20t-t0062u0010s0005c0003-104122062295__object_strong",
+   "group": "rh20t",
+   "dataset": "RH20T",
+   "embodiment": "Flexiv / UR5 / KUKA",
+   "domain": "real",
+   "family": "object",
+   "variant": "strong",
+   "robot": "Universal Robots UR5 6-DoF arm with WSG-50 gripper",
+   "task": "Put the toilet paper on its holder",
+   "edit": "Replace the toilet paper that the robot manipulates with a paper towel roll of about the same size. The paper towel roll is already there from the first frame, in the same place as the original; the gripper closes on it at the same spot and moment, it moves along exactly the same path, and it is released at the same moment and position. No toilet paper appears anywhere, and nothing else in the scene changes.",
+   "video": {
+    "src": "assets/media/rejected/rh20t-t0062u0010s0005c0003-104122062295--object_strong.mp4",
+    "poster": "assets/media/rejected/rh20t-t0062u0010s0005c0003-104122062295--object_strong.jpg",
+    "w": 1152,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 3.75,
+    "bytes": 124261,
+    "crf": 25
+   },
+   "reason": "object",
+   "failed": [
+    "obj_traj_err"
+   ]
+  }
+ ],
+ "combo": [
+  {
+   "unit": "t30-arrangepapercups-ep000152-globalrealsenser__material+lighting_mild+moderate",
+   "group": "t30",
+   "dataset": "RoboChallenge Table30",
+   "embodiment": "ARX5",
+   "domain": "real",
+   "family": "material+lighting",
+   "variant": "mild+moderate",
+   "robot": "ARX5 6-DoF single arm with parallel gripper",
+   "task": "stack the four paper cups on top of the paper cup closest to the shelf one by one and place the stacked cups on the shelf",
+   "edit": "Change the finish of the work surface (countertop or table top) to speckled lemon-yellow laminate; nothing else changes. Light the scene with strong directional sunlight coming through venetian blinds from one side, casting sharp parallel stripes of light and shadow across the white work table top, the green backdrop and the white machine on the right.",
+   "video": {
+    "src": "assets/media/combo/t30-arrangepapercups-ep000152-globalrealsenser--material+lighting_mild+moderate.mp4",
+    "poster": "assets/media/combo/t30-arrangepapercups-ep000152-globalrealsenser--material+lighting_mild+moderate.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 10.0,
+    "bytes": 198546,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "rc-PreheatOven-ep000044-right__material+clutter_moderate+mild",
+   "group": "rc",
+   "dataset": "RoboCasa",
+   "embodiment": "Franka Panda (PandaOmron)",
+   "domain": "sim",
+   "family": "material+clutter",
+   "variant": "moderate+mild",
+   "robot": "Franka Panda 7-DoF arm with parallel gripper on an Omron mobile base with torso lift",
+   "task": "Preheat the oven by turning the temperature knob.",
+   "edit": "Make the work surface (countertop or table top) natural cork and the fronts of the cabinets or table sides mint-green paint. Objects the robot handles keep their look. Add one small potted succulent in a terracotta pot standing on the work surface, far from the robot and away from the object being manipulated and its path.",
+   "video": {
+    "src": "assets/media/combo/rc-PreheatOven-ep000044-right--material+clutter_moderate+mild.mp4",
+    "poster": "assets/media/combo/rc-PreheatOven-ep000044-right--material+clutter_moderate+mild.jpg",
+    "w": 640,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 8.71,
+    "bytes": 113349,
+    "crf": 25
+   }
+  },
+  {
+   "unit": "agibot-t510-ep757382-head__material+clutter_strong+mild",
+   "group": "agibot",
+   "dataset": "AgiBot World",
+   "embodiment": "AgiBot G1",
+   "domain": "real",
+   "family": "material+clutter",
+   "variant": "strong+mild",
+   "robot": "AgiBot G1 wheeled humanoid, two 7-DoF arms with parallel grippers",
+   "task": "Stack dishcloth on the kitchen countertop",
+   "edit": "Re-texture every static surface: colorful terrazzo on the work surface, floor, walls, cabinets and table sides. Objects the robot handles keep their look. Add one small glass jar filled with colorful marbles standing on the white countertop, near the back wall but far from the robot and away from the object being manipulated and its path.",
+   "video": {
+    "src": "assets/media/combo/agibot-t510-ep757382-head--material+clutter_strong+mild.mp4",
+    "poster": "assets/media/combo/agibot-t510-ep757382-head--material+clutter_strong+mild.jpg",
+    "w": 852,
+    "h": 320,
+    "cols": 2,
+    "rows": 1,
+    "sec": 10.0,
+    "bytes": 393245,
+    "crf": 25
+   }
+  }
+ ]
+}

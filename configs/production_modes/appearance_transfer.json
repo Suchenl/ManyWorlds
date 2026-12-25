@@ -1,0 +1,23 @@
+{
+  "mode": "appearance_transfer",
+  "description": "Change robot visual/PBR appearance without changing physical robot geometry or action.",
+  "references": [
+    "appearance specification or robot appearance image"
+  ],
+  "default_gripper_directive": "preserve",
+  "must_preserve": [
+    "visual geometry",
+    "collision/inertial geometry",
+    "kinematics",
+    "controller",
+    "trajectory",
+    "camera"
+  ],
+  "may_change": [
+    "per-link base color",
+    "roughness",
+    "metallic",
+    "surface texture"
+  ],
+  "notes": "Follow UniRobo-joint appearance-only replay: visual/PBR only; physics remains invariant."
+}

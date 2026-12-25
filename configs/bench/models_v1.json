@@ -1,0 +1,157 @@
+{
+  "version": "models_v1",
+  "frozen": "2026-09-28",
+  "notes": [
+    "每个 run = (模型, 赛道)；GenerationRecord.model 与磁盘目录 generations/<run>/ 都用 run 名。",
+    "所有推理参数取官方默认/推荐值，不在我们的数据上调参；prompt 模板冻结于此文件，改动必须升版本号。",
+    "frame_policy: single = 一次生成，帧数超过 max_frames 时按 linspace 下采样并记录 frame_indices；chunk = 用模型官方的分段/自回归长视频机制覆盖全长。",
+    "2026-09-29 修订：Cosmos-Transfer 主设置去掉 vis（原设置改名 cosmos_transfer_sv_vis 作附录消融）；所有输出按 bench/models/canonical.py 的同一规则映射回源几何（output_canonical.mp4 + canonical.json 的 valid_box）；run 可带 subset 只跑确定性子集。",
+    "2026-09-30 追加：cosmos_predict25_{action,base}_act 为附录跨本体负例，只跑 gen_subsets.json 的冻结列表 p25_negative（dense_core 左右视角 300 条，15 个 编辑族×强度 格各 20，且已有编辑后首帧）；不改动已有 run。",
+    "control_priority: 控制信号先找仿真真值 sources/<id>/controls/<kind>.mp4（或 SourceRecord.extra.controls），找不到时按官方方式在线估计，并在 GenerationRecord.inputs.control_provenance 记录来源。"
+  ],
+  "prompts": {
+    "h3_v1": "subject_definitions:\n- {MOTION_AUTHORITY}\n- {REFERENCE_AUTHORITY}\n- The robot ({ROBOT_DESCRIPTION}) is performing this task: {TASK_TEXT}.\n- The requested visual variation is: {EDIT_TEXT}\n- The executable source behavior is fixed. Do not invent, retarget, speed up, slow down, or replace the robot action.\n\nsummary:\nThe robot performs the task \"{TASK_TEXT}\" with the complete source behavior and task-relevant geometry preserved, while only the requested visual factor changes. The result is photorealistic real-world footage.\n\nretention_analysis:\nKeep the same robot embodiment and link geometry, source camera, arm and wrist trajectory, gripper timing, task-object continuity, contact ordering, and temporal phase. The task objects and fixtures needed for \"{TASK_TEXT}\" must be where the gripper interacts with them. No extra robot, arm, or gripper may appear. Do not spawn or teleport task-relevant objects.\n\ndetailed_description:\nApply this visual change faithfully: {EDIT_TEXT}\nThe new appearance may affect scene/background, lighting, materials/textures, non-interacting clutter/distractors, or robot surface appearance only when explicitly requested. It must not alter the executable behavior or task geometry.\n\noverall_soundscape:\nNo sound requirements. Visual fidelity and action preservation are authoritative.\n\nnon_diegetic_music:\nNone.",
+    "h3_motion_authority": {
+      "source_video": "<Video 1> is the original full-scene source robot video. Preserve its robot identity, source camera, articulation, trajectory, action timing, and task-relevant geometry. Change only the requested visual factor.",
+      "source_video_ref": "<Video 1> is the original full-scene source robot video. Preserve its robot identity, source camera, articulation, trajectory, action timing, and task-relevant geometry. Change only the requested visual factor.",
+      "action_only": "<Video 1> is the kinematics-rendered robot-only video on a black background. It is authoritative for robot identity and geometry, source-camera projection, articulation, trajectory, and action timing. The black background is not a scene to preserve. Synthesize the requested real-world scene around this motion without retargeting the behavior."
+    },
+    "h3_reference_authority": {
+      "none": "No reference image is given.",
+      "ref": "<Picture 1> is a reference image for the requested visual variation only (scene, object, or appearance); it never overrides the robot, its motion, or the camera of <Video 1>."
+    },
+    "text_v1": "{EDIT_TEXT} The video shows a {ROBOT_DESCRIPTION} performing the task: {TASK_TEXT}. Photorealistic real-world footage, the robot motion is unchanged.",
+    "animate2_v1": "主体外观描述：{ROBOT_DESCRIPTION}。 背景描述：{EDIT_TEXT}",
+    "animate2_prompt_ref": "视频中的机器人在做动作，背景静止",
+    "wan_negative_zh": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走",
+    "first_frame_edit_v1": "{EDIT_TEXT} Keep the robot, its pose, the camera viewpoint and every task object exactly where they are. Photorealistic real-world photo."
+  },
+  "shared": {
+    "edited_first_frame": {
+      "backend": "qwen_image_edit",
+      "model_key": "generators.qwen_image_edit_2511 (本地 ${MANYWORLDS_MODELS}/Qwen/Qwen-Image-Edit-2511)",
+      "prompt": "first_frame_edit_v1",
+      "num_inference_steps": 40,
+      "seed": 0,
+      "cache_dir": "outputs/bench/generations/_shared/edited_first_frame",
+      "used_by": ["animate2_act", "cosmos_predict2_base_act", "robotransfer_sv_system"],
+      "note": "同一张编辑后首帧供所有需要图像条件的模型共用；它不是任何被评测视频模型的输出。"
+    }
+  },
+  "runs": {
+    "h3_sv": {
+      "model": "minimax_h3", "track": "source_video", "adapter": "h3", "backend": "h3_http",
+      "endpoint_pool": "outputs/h3_servers",
+      "prompt": "h3_v1", "variant": "full", "steps": 40, "seed": 42, "fps": 24,
+      "resolution": {"short_side": 480, "multiple": 32}, "frame_policy": "single", "max_frames": 243
+    },
+    "h3_svref": {
+      "model": "minimax_h3", "track": "source_video_ref", "adapter": "h3", "backend": "h3_http",
+      "endpoint_pool": "outputs/h3_servers",
+      "prompt": "h3_v1", "variant": "full", "steps": 40, "seed": 42, "fps": 24,
+      "resolution": {"short_side": 480, "multiple": 32}, "frame_policy": "single", "max_frames": 243
+    },
+    "h3_act": {
+      "model": "minimax_h3", "track": "action_only", "adapter": "h3", "backend": "h3_http",
+      "endpoint_pool": "outputs/h3_servers",
+      "prompt": "h3_v1", "variant": "full", "steps": 40, "seed": 42, "fps": 24,
+      "resolution": {"short_side": 480, "multiple": 32}, "frame_policy": "single", "max_frames": 243
+    },
+    "vace_sv": {
+      "model": "wan2_1_vace_14b", "track": "source_video", "adapter": "wan_vace", "backend": "wan_vace",
+      "prompt": "text_v1", "negative_prompt": "wan_negative_zh",
+      "control": "depth", "steps": 50, "cfg_scale": 5.0, "seed": 42, "fps": 16,
+      "resolution": {"area": 399360, "multiple": 16}, "frame_policy": "single", "max_frames": 81,
+      "mode_note": "VACE 结构条件 V2V（depth）模式：vace_video=源视频深度（仿真真值，逆深度近亮，同 VACE 训练用的 Depth-Anything 可视化），不给 vace_video_mask（全帧重生成）；RGB 源视频本身不进模型。svref 另加 vace_reference_image（R2V+depth 组合）"
+    },
+    "vace_svref": {
+      "model": "wan2_1_vace_14b", "track": "source_video_ref", "adapter": "wan_vace", "backend": "wan_vace",
+      "prompt": "text_v1", "negative_prompt": "wan_negative_zh",
+      "control": "depth", "steps": 50, "cfg_scale": 5.0, "seed": 42, "fps": 16,
+      "resolution": {"area": 399360, "multiple": 16}, "frame_policy": "single", "max_frames": 81
+    },
+    "animate2_act": {
+      "model": "wan2_2_animate_2_14b", "track": "action_only", "adapter": "wan_animate2", "backend": "wan_animate2",
+      "prompt": "animate2_v1", "prompt_ref": "animate2_prompt_ref", "negative_prompt": "wan_negative_zh",
+      "reference_image": "edited_first_frame", "steps": 40, "cfg_scale": 3.0, "seed": 0, "fps": 24,
+      "resolution": {"area": 399360, "multiple": 16}, "frame_policy": "chunk", "clip_len": 81, "first_num": 1
+    },
+    "cosmos_transfer_sv": {
+      "model": "cosmos_transfer2_5_2b", "track": "source_video", "adapter": "cosmos_transfer", "backend": "cosmos_transfer",
+      "prompt": "text_v1",
+      "controls": {"depth": {"control_weight": 0.6}, "edge": {"control_weight": 1.0}, "seg": {"control_weight": 0.4}},
+      "controls_note": "主设置（2026-09-29 定）：NVIDIA Cosmos Cookbook 机器人增广示例 robot_multicontrol（gallery/robotics_inference.html：depth 0.6 + edge 1.0 + seg 0.4，vis 0，guidance 3）。不用 vis：Cookbook control_modalities/overview 说明 vis 保留源视频的背景/光照/外观，与外观编辑目标冲突。depth/seg 用仿真真值",
+      "guidance": 3, "num_steps": 35, "seed": 2025, "resolution": "720", "fps": 16,
+      "frame_policy": "chunk", "num_video_frames_per_chunk": 93, "num_conditional_frames": 1
+    },
+    "cosmos_transfer_sv_vis": {
+      "model": "cosmos_transfer2_5_2b", "track": "source_video", "adapter": "cosmos_transfer", "backend": "cosmos_transfer",
+      "prompt": "text_v1",
+      "controls": {"depth": {"control_weight": 1.0}, "edge": {"control_weight": 0.2}, "seg": {"control_weight": 1.0}, "vis": {"control_weight": 0.5, "preset_blur_strength": "high"}},
+      "controls_note": "附录消融：官方 assets/robot_example/multicontrol/robot_multicontrol_spec.json 的权重组合（含 vis）；只跑 subset 指定的 50 个 dense 单元",
+      "subset": {"n": 50, "tier": "dense", "key": "sha1(source_id__request_id)"},
+      "guidance": 3, "num_steps": 35, "seed": 2025, "resolution": "720", "fps": 16,
+      "frame_policy": "chunk", "num_video_frames_per_chunk": 93, "num_conditional_frames": 1
+    },
+    "cosmos_transfer_svref": {
+      "model": "cosmos_transfer2_5_2b", "track": "source_video_ref", "adapter": "cosmos_transfer", "backend": "cosmos_transfer",
+      "prompt": "text_v1",
+      "controls": {"depth": {"control_weight": 0.6}, "edge": {"control_weight": 1.0}, "seg": {"control_weight": 0.4}},
+      "controls_note": "与 cosmos_transfer_sv 同一主设置；参考图走官方 image_context_path（官方规定与 vis 互斥，主设置本来就不用 vis）",
+      "guidance": 3, "num_steps": 35, "seed": 2025, "resolution": "720", "fps": 16,
+      "frame_policy": "chunk", "num_video_frames_per_chunk": 93, "num_conditional_frames": 1
+    },
+    "robotransfer_svref": {
+      "model": "robotransfer", "track": "source_video_ref", "adapter": "robotransfer", "backend": "robotransfer",
+      "reference_image": "request", "view_packing": "replicate3",
+      "steps": 25, "min_guidance_scale": 1.0, "max_guidance_scale": 3.0, "seed": 42, "fps": 10,
+      "view_hw": [384, 640], "frame_policy": "chunk", "chunk_len": 30
+    },
+    "robotransfer_sv": {
+      "model": "robotransfer", "track": "source_video", "adapter": "robotransfer", "backend": "robotransfer",
+      "reference_image": "request", "view_packing": "replicate3",
+      "note": "主表：纯文本请求没有参考图 → status=unsupported（RoboTransfer 不接受文本）",
+      "steps": 25, "min_guidance_scale": 1.0, "max_guidance_scale": 3.0, "seed": 42, "fps": 10,
+      "view_hw": [384, 640], "frame_policy": "chunk", "chunk_len": 30
+    },
+    "robotransfer_sv_system": {
+      "model": "robotransfer", "track": "source_video", "adapter": "robotransfer", "backend": "robotransfer",
+      "reference_image": "edited_first_frame", "view_packing": "replicate3",
+      "note": "系统级（最佳实践）变体：RoboTransfer 不接受文本，按作者数据流程用图像编辑得到参考图；主表中 RoboTransfer 的纯文本请求记 unsupported，只在系统级表使用本 run",
+      "steps": 25, "min_guidance_scale": 1.0, "max_guidance_scale": 3.0, "seed": 42, "fps": 10,
+      "view_hw": [384, 640], "frame_policy": "chunk", "chunk_len": 30
+    },
+    "anchordream_act": {
+      "model": "anchordream_robocasa", "track": "action_only", "adapter": "anchordream", "backend": "anchordream",
+      "prompt": "text_v1", "domains": ["robocasa"],
+      "resolution": "256", "aspect_ratio": "1,1", "fps": 10, "num_sampling_step": 35, "guidance": 7.0, "seed": 0,
+      "num_conditional_frames": 5, "traj_embedder_type": "vanilla", "frame_policy": "chunk",
+      "note": "官方 custom/shell/run_posttrained_to_gen_obs_robocasa.sh 参数；输入是同一 HDF5 episode 的 4 视角纯机器人视频 + EEF 轨迹，输出 2x2 网格（每视角 128 px），取与源相机对应的一格"
+    },
+    "cosmos_predict2_base_act": {
+      "model": "cosmos_predict2_2b_video2world", "track": "action_only", "adapter": "cosmos_predict2_base", "backend": "cosmos_predict2_base",
+      "prompt": "text_v1", "domains": ["robocasa"], "conditioning_image": "edited_first_frame",
+      "resolution": "480", "aspect_ratio": "1,1", "fps": 10, "num_sampling_step": 35, "guidance": 7.0, "seed": 0,
+      "num_conditional_frames": 1, "frame_policy": "chunk",
+      "note": "AnchorDream 的底座 checkpoint（model-480p-10fps.pt）；步数/guidance/seed/负向 prompt/fps 与 anchordream_act 相同。官方 video2world 只支持 480/720，故用 480 1:1 单视角（AnchorDream 为 256 网格）。底座没有控制视频和轨迹输入：AnchorDream 把机器人渲染 latent 按通道拼到 DiT 输入（in_channels 16→32，traj_video2world_dit.py:157）并新增 traj_embedder，底座两者都没有，只能吃文本 + 条件帧，因此条件帧用共享的编辑后首帧（Video2World image2world，1 帧条件）"
+    },
+    "cosmos_predict25_action_act": {
+      "model": "cosmos_predict2p5_2b_action_cond_bridge", "track": "action_only", "adapter": "cosmos_predict25", "backend": "cosmos_predict25",
+      "mode": "action", "domains": ["robocasa"], "cameras": ["left", "right"], "conditioning_image": "edited_first_frame",
+      "subset": {"list": "p25_negative"},
+      "checkpoint": "nvidia/Cosmos-Predict2.5-2B robot/action-cond 38c6c645 (Bridge 13frame 256x320)",
+      "resolution": "256,320", "control_hz": 5, "chunk_size": 12, "action_scaler": 20.0,
+      "num_sampling_step": 35, "guidance": 0.0, "seed": 0, "frame_policy": "chunk",
+      "note": "附录跨本体负例（2026-09-30 决定，不作 shared-floor 主对照）。官方 action-cond 推理：首帧 resize 到 256x320、guidance 0、空文本、12 动作一段自回归、不足一段的尾巴丢弃；动作 = RoboCasa observation.state 的 EE 位姿按 ~5 Hz 抽帧后换成 Bridge 7 维（上一 EE 系相对 xyz/rpy ×20 + 夹爪 1=闭）。Bridge/WidowX 训练，Franka 为本体外；编辑只能经编辑后首帧进入"
+    },
+    "cosmos_predict25_base_act": {
+      "model": "cosmos_predict2p5_2b_base_post_trained", "track": "action_only", "adapter": "cosmos_predict25", "backend": "cosmos_predict25",
+      "mode": "base", "prompt": "text_v1", "domains": ["robocasa"], "cameras": ["left", "right"], "conditioning_image": "edited_first_frame",
+      "subset": {"list": "p25_negative"},
+      "checkpoint": "nvidia/Cosmos-Predict2.5-2B base/post-trained 81edfebe",
+      "resolution": "640,640", "num_frames": 93, "fps": 16, "num_sampling_step": 35, "guidance": 7.0, "seed": 0,
+      "frame_policy": "single_subsampled",
+      "note": "与 cosmos_predict25_action_act 配对的同底座无动作版：同一编辑后首帧 + text_v1，480p 1:1（640x640）、93 帧 16 fps、官方默认 35 步 guidance 7；没有轨迹输入"
+    }
+  }
+}

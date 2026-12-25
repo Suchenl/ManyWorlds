@@ -1,0 +1,1835 @@
+{
+ "links": {
+  "paper": "../manyworlds_paper/main.pdf",
+  "code": null,
+  "dataset": null
+ },
+ "stats": [
+  {
+   "v": "23.9% → 3.3%",
+   "k": "human-judged action-incompatible rate, unverified → verified"
+  },
+  {
+   "v": "{{nRel}}",
+   "k": "verified video–action pairs",
+   "prov": false
+  },
+  {
+   "v": "{{nSrcRel}}",
+   "k": "source demonstrations"
+  },
+  {
+   "v": "{{nEmb}}",
+   "k": "embodiments, simulated and real"
+  },
+  {
+   "v": "6 × 3",
+   "k": "world families × strengths"
+  },
+  {
+   "v": "{{nPerGPUh}}",
+   "k": "released pairs per GPU-hour, incl. verification",
+   "prov": false
+  },
+  {
+   "v": "0",
+   "k": "robot-data training"
+  }
+ ],
+ "release": {
+  "released": 80894,
+  "rendered": 129272,
+  "rate": 62.6,
+  "hours": 162,
+  "frames": "14.0M",
+  "prov": false,
+  "families": [
+   {
+    "key": "clutter",
+    "label": "Distractors",
+    "rate": 73.1,
+    "paper": "73%"
+   },
+   {
+    "key": "robot_appearance",
+    "label": "Robot appearance",
+    "rate": 69.5,
+    "paper": "70%"
+   },
+   {
+    "key": "object",
+    "label": "Object",
+    "rate": 66.1,
+    "paper": "66%"
+   },
+   {
+    "key": "material",
+    "label": "Material",
+    "rate": 65.9,
+    "paper": "66%"
+   },
+   {
+    "key": "lighting",
+    "label": "Lighting",
+    "rate": 55.4,
+    "paper": "55%"
+   },
+   {
+    "key": "scene",
+    "label": "Scene",
+    "rate": 50.7,
+    "paper": "51%"
+   }
+  ],
+  "family_note": "Released / requested per family under the release rule, over all {{nGen}} requests (six families at up to three strengths, plus {{nCombo}} compositional requests of which {{nRelCombo}} are released; object: {{nUnitsObject}} requests because sources without a named object get none). The gate is the same for every strength, but release rates differ by strength (scene: {{pRelSceneMild}}% mild, {{pRelSceneStrong}}% strong). Real sources release {{pRelReal}}%, simulated {{pRelSim}}%; RoboTwin {{pRelRoboTwin}}%, where {{pRTRejMot}}% of rejects fail the motion check."
+ },
+ "fail_modes": {
+  "prov": false,
+  "columns": [
+   "Rejected",
+   "View",
+   "Motion",
+   "Edit",
+   "Temporal",
+   "Ghost",
+   "Start",
+   "Visibility",
+   "Object"
+  ],
+  "rows": [
+   [
+    "Scene",
+    9914,
+    70,
+    61,
+    4,
+    25,
+    3,
+    6,
+    0,
+    1
+   ],
+   [
+    "Lighting",
+    8878,
+    23,
+    34,
+    45,
+    16,
+    2,
+    7,
+    2,
+    1
+   ],
+   [
+    "Material",
+    6847,
+    25,
+    37,
+    10,
+    47,
+    3,
+    9,
+    0,
+    1
+   ],
+   [
+    "Distractors",
+    5383,
+    15,
+    61,
+    7,
+    29,
+    10,
+    11,
+    0,
+    2
+   ],
+   [
+    "Robot appearance",
+    6087,
+    8,
+    48,
+    9,
+    19,
+    22,
+    15,
+    0,
+    1
+   ],
+   [
+    "Object",
+    5567,
+    4,
+    40,
+    42,
+    16,
+    2,
+    16,
+    0,
+    4
+   ],
+   [
+    "All",
+    47931,
+    31,
+    47,
+    21,
+    25,
+    7,
+    10,
+    0,
+    1
+   ]
+  ],
+  "caption": "Rejection reasons under the release rule: % of rejected units (final decision after seed retries) failing each check; a unit can fail several. View: camera check; Temporal: robot or background warp error; Ghost: VLM sees an extra or missing arm part; Start: the render starts with the task partly done; Visibility: render too dark to see the robot. {{nUnsc}} further units have no score and are not released."
+ },
+ "checks": [
+  {
+   "key": "camera",
+   "name": "Camera",
+   "how": "SIFT matches on 12 frame pairs → similarity transform (RANSAC) → mean corner displacement; affine ECC on gradient images when an edit re-textures most of the frame.",
+   "rule": "corner error ≤ 0.10 D (ECC fallback ≤ 0.03)",
+   "ref": "1.00*",
+   "vis": "0.93",
+   "catches": "re-framed, zoomed or rotated views"
+  },
+  {
+   "key": "keypoints",
+   "name": "Robot motion",
+   "how": "CoWTracker tracks the same query points at the robot keypoints through both the source and the render; the two tracks are compared, which cancels tracker errors shared by both. Outside the validated domain (few tracks, multi-finger hands, robot-appearance edits) a motion-only rejection also needs a side-by-side VLM to judge the motions different.",
+   "rule": "symmetric PCK₀.₀₃ ≥ 0.67 (a reject stands outside the validated domain too)",
+   "ref": "0.99",
+   "vis": "0.88",
+   "catches": "arms that drift, lag, bend wrongly or turn into another robot"
+  },
+  {
+   "key": "object",
+   "name": "Manipulated object",
+   "how": "SAM 2.1 prompted with the source object mask in the first generated frame, propagated; centroid path compared with the source.",
+   "rule": "object error ≤ 0.30",
+   "ref": "0.87",
+   "vis": "0.74",
+   "catches": "objects that float, stay behind, or move at the wrong time"
+  },
+  {
+   "key": "edit",
+   "name": "Edit",
+   "how": "Qwen3-VL-32B sees source and generated frames side by side and answers the request's yes/no question.",
+   "rule": "p_yes ≥ 0.93 (object) · ≥ 0.5 (other families)",
+   "ref": "–",
+   "vis": "0.93 (object)",
+   "catches": "copies of the source and edits on the wrong target"
+  },
+  {
+   "key": "ghost",
+   "name": "Ghost parts",
+   "how": "Qwen3.8-27B sees source and render side by side and is asked whether the render adds or loses an arm or gripper part.",
+   "rule": "p < 0.2 on sources with an arm out of view · < 0.5 elsewhere",
+   "ref": "–",
+   "vis": "–",
+   "catches": "extra arms drawn at the image border, missing grippers"
+  },
+  {
+   "key": "temporal",
+   "name": "Temporal stability",
+   "how": "Optical flow warps each frame onto the next; mean warp error inside the robot mask and, relative to the source, in the background.",
+   "rule": "robot warp ≤ 20 · background warp ≤ 0.086 above source (material ≤ 0.043)",
+   "ref": "1.00 / 0.99",
+   "vis": "0.76",
+   "catches": "flicker, jitter and swimming textures"
+  },
+  {
+   "key": "start",
+   "name": "Start state",
+   "how": "Qwen3.8-27B sees the first and last source frames and the first generated frames and gives the probability that the render already shows the task partly or fully done while the source start does not.",
+   "rule": "p_leak < 0.3 (bar set on the development audit, 12 of 12 leave-one-collection-out folds)",
+   "ref": "–",
+   "vis": "–",
+   "catches": "renders that start with the object already at its goal (goal-state leakage)"
+  },
+  {
+   "key": "visibility",
+   "name": "Exposure",
+   "how": "Mean luma of the render. Dark renders pass when luma ≥ 8 and the robot region still spans ≥ 25 grey levels, so night scenes keep a readable robot.",
+   "rule": "luma ≥ 15, or luma ≥ 8 with robot range ≥ 25",
+   "ref": "–",
+   "vis": "–",
+   "catches": "renders too dark to see the robot"
+  }
+ ],
+ "checks_note": "Ref. AUROC: 156 edited positives vs. the broken reference replays each check targets. *Replays keep the camera fixed, so the camera check is tested on photometric vs. geometric perturbations of 40 real sources. Model-label AUROC: usable / unusable labels on 120 generated videos from one model-based annotator (Claude Opus 5.5) shown source and generated frames side by side, scores and decisions hidden; the independent human audit is reported below. D: image diagonal. Temporal: Ref. AUROC on robot jitter / frame flicker replays.",
+ "validation": [
+  {
+   "v": "83%",
+   "k": "agreement of the historical rule (basic checks + motion rescue) with in-sample Claude Opus 5.5 labels on 120 videos; not human judgments"
+  },
+  {
+   "v": "80%",
+   "k": "of model-labeled usable videos kept by the historical rule"
+  },
+  {
+   "v": "2 / 29",
+   "k": "model-labeled unusable videos accepted (8 / 29 without the camera check)"
+  },
+  {
+   "v": "16–20%",
+   "k": "of released pairs judged unusable on fresh test 2 (Claude Opus 5.5: 15.8%, GPT-5.6: 19.8%); 5–7% carry an invalid action label by model-judge assessment; the independent human audit is reported below"
+  }
+ ],
+ "baselines_metrics": [
+  {
+   "name": "Similarity to source (SSIM)",
+   "v": "0.57",
+   "k": "Ref. AUROC — ranks every unedited copy above every correct edit"
+  },
+  {
+   "name": "Holistic VLM judge (“is the robot intact?”)",
+   "v": "0.50",
+   "k": "Visual AUROC — chance"
+  },
+  {
+   "name": "Sparse trajectory distance (DTW)",
+   "v": "0.65",
+   "k": "Ref. AUROC"
+  }
+ ],
+ "blind_spots": [
+  "End-effector offsets of 4 cm or less (only 10% rejected by the motion check).",
+  "Extra or early-entering arms: the motion check scores only points visible in the source.",
+  "Gripper transitions shifted in time (AUROC ≤ 0.65 for every check, including dedicated gripper readers).",
+  "Agreement drops to 0.62 on other generators, whose failures the checks were not calibrated for — so the dataset is rendered only with the calibrated generator."
+ ],
+ "reported_not_gated": [
+  "Robot-mask IoU",
+  "Contact F1 vs. source",
+  "Object shape & rest stability",
+  "Background drift",
+  "Q_fid",
+  "Real-vs-sim style score p_real (DINOv3 probe)"
+ ],
+ "families": [
+  {
+   "key": "scene",
+   "label": "Scene",
+   "a": "walls and backdrop repainted (e.g. forest-green matte paint)",
+   "b": "different room around the same work surface (red-brick farmhouse, home library)",
+   "c": "different environment (industrial workshop, garden patio, restaurant kitchen)"
+  },
+  {
+   "key": "lighting",
+   "label": "Lighting",
+   "a": "slight warm, cool or pink tint, brightness almost unchanged",
+   "b": "hard directional light (low sun, window blinds, side spotlight)",
+   "c": "dim night scene lit by a single lamp"
+  },
+  {
+   "key": "material",
+   "label": "Material",
+   "a": "work surface only (light oak, green marble)",
+   "b": "work surface and cabinet fronts or table sides",
+   "c": "every static surface"
+  },
+  {
+   "key": "clutter",
+   "label": "Distractors",
+   "a": "one small object far from the robot and the task path",
+   "b": "three everyday objects at the far edges of the work surface",
+   "c": "many objects on the free work surface and in the background"
+  },
+  {
+   "key": "robot_appearance",
+   "label": "Robot appearance",
+   "a": "new matte color of the outer shells",
+   "b": "new paint finish (gloss, two-tone, stripes)",
+   "c": "new material (wood, copper, gold), geometry fixed"
+  },
+  {
+   "key": "object",
+   "label": "Object",
+   "a": "new color, ≥ 60° in hue from the source",
+   "b": "new material (steel, oak, glazed porcelain)",
+   "c": "different category, size ratio within 0.8–1.25"
+  }
+ ],
+ "family_pipelines": {
+  "prov": false,
+  "lead": "Every family runs through the same generator and the same gated checks of the release rule. What differs is what the request changes, what must stay, where the request comes from, and which check rejects most often.",
+  "flow": [
+   {
+    "t": "Source",
+    "d": "video, actions, robot and object geometry"
+   },
+   {
+    "t": "Request",
+    "d": "family, strength, edit text, yes/no question"
+   },
+   {
+    "t": "H3-turbo",
+    "d": "source-video track, frozen"
+   },
+   {
+    "t": "Gated checks",
+    "d": "camera, robot motion, object, edit, ghost parts, temporal stability, start state, robot visibility"
+   },
+   {
+    "t": "Release",
+    "d": "render + the recorded actions"
+   }
+  ],
+  "vlm_roles": [
+   {
+    "key": "plan",
+    "name": "Planner",
+    "model": "Qwen3.8-27B",
+    "d": "adapts a library request to the first frame, or proposes an object swap; never rejects"
+   },
+   {
+    "key": "judge",
+    "name": "Edit judge",
+    "model": "Qwen3-VL-32B",
+    "d": "answers the yes/no question on source and render side by side; can reject"
+   },
+   {
+    "key": "judge",
+    "name": "Ghost judge",
+    "model": "Qwen3.8-27B",
+    "d": "flags arm or gripper parts the render adds or loses; can reject"
+   },
+   {
+    "key": "judge",
+    "name": "Start-state judge",
+    "model": "Qwen3.8-27B",
+    "d": "flags renders that start with the task partly done; can reject"
+   }
+  ],
+  "checks": [
+   [
+    "camera",
+    "Camera"
+   ],
+   [
+    "motion",
+    "Robot motion"
+   ],
+   [
+    "object",
+    "Object"
+   ],
+   [
+    "edit",
+    "Edit"
+   ],
+   [
+    "ghost",
+    "Ghost"
+   ],
+   [
+    "temporal",
+    "Temporal"
+   ],
+   [
+    "start",
+    "Start state"
+   ],
+   [
+    "visibility",
+    "Visibility"
+   ]
+  ],
+  "share_note": "Share of rejected renders of the family that fail each check (a render can fail several). The release rule on all {{nGen}} requests.",
+  "families": [
+   {
+    "key": "scene",
+    "bite": "camera",
+    "n": 20177,
+    "rejected": 9914,
+    "vlm_share": 28,
+    "share": {
+     "start": 6,
+     "camera": 70,
+     "motion": 61,
+     "object": 1,
+     "edit": 4,
+     "ghost": 3,
+     "temporal": 25,
+     "visibility": 0
+    },
+    "changes": "The walls and backdrop, the room around the work surface, or the whole environment.",
+    "keeps": "The work surface keeps its position and shape; robot, manipulated object, contacts and camera stay as recorded.",
+    "request": "A library entry, or one the planner adapts to the first frame (28% of scene units).",
+    "bite_text": "Camera. The generator often redraws the background from a slightly different viewpoint, usually with the robot motion check failing too. Large repaints leave fewer than half of the SIFT matches, so the camera check falls back to ECC on gradient images ({{pSceneECC}}% of scene renders).",
+    "examples": [
+     "galaxea-switchthefanonandoff-ep000017-headrgb__scene_strong",
+     "rt-ur5_ur5-move_pillbottle_pad-clean-pub43-head__scene_strong"
+    ],
+    "failed": {
+     "rt-ur5_ur5-move_pillbottle_pad-clean-pub43-head__scene_strong": [
+      "struct_err",
+      "motion_sym_pck03"
+     ]
+    }
+   },
+   {
+    "key": "lighting",
+    "bite": "edit",
+    "n": 20306,
+    "rejected": 8878,
+    "vlm_share": 27,
+    "share": {
+     "start": 7,
+     "camera": 23,
+     "motion": 34,
+     "object": 1,
+     "edit": 45,
+     "ghost": 2,
+     "temporal": 16,
+     "visibility": 2
+    },
+    "changes": "The light: a warm or cool tint, a hard directional light, or a night scene lit by one lamp.",
+    "keeps": "Geometry, materials and every pose; the robot and the objects it handles stay visible.",
+    "request": "A library entry, or one the planner adapts to the first frame (27% of lighting units).",
+    "bite_text": "Edit. Mild tints often come out unchanged: most rejected mild renders fail the edit check. Dark renders pass only if the robot stays readable.",
+    "examples": [
+     "rc-CoffeeServeMug-ep000059-left__lighting_strong",
+     "droid-ep000104-exterior2__lighting_mild"
+    ],
+    "failed": {
+     "droid-ep000104-exterior2__lighting_mild": [
+      "p_edit"
+     ]
+    }
+   },
+   {
+    "key": "material",
+    "bite": "motion",
+    "n": 20176,
+    "rejected": 6847,
+    "vlm_share": 23,
+    "share": {
+     "start": 9,
+     "camera": 25,
+     "motion": 37,
+     "object": 1,
+     "edit": 10,
+     "ghost": 3,
+     "temporal": 47,
+     "visibility": 0
+    },
+    "changes": "Surface materials: the work surface, then also cabinet fronts or table sides, then every static surface.",
+    "keeps": "Objects the robot handles keep their look; no surface moves.",
+    "request": "A library entry, or one the planner adapts to the first frame (23% of material units).",
+    "bite_text": "Robot motion, closely followed by temporal stability: re-textured surfaces swim from frame to frame, so the background warp bar is halved for this family.",
+    "examples": [
+     "droid-ep000286-exterior1__material_moderate",
+     "rc-OpenOven-ep000092-left__material_mild"
+    ]
+   },
+   {
+    "key": "clutter",
+    "bite": "motion",
+    "n": 20204,
+    "rejected": 5383,
+    "vlm_share": 25,
+    "share": {
+     "start": 11,
+     "camera": 15,
+     "motion": 61,
+     "object": 2,
+     "edit": 7,
+     "ghost": 10,
+     "temporal": 29,
+     "visibility": 0
+    },
+    "changes": "Added still items: one small item far from the task, three at the edges of the work surface, or many around the task.",
+    "keeps": "The task area, the manipulated object and its path stay clear; added items never touch the robot and never move.",
+    "request": "A library entry, or one the planner adapts to the first frame (25% of distractor units).",
+    "bite_text": "Robot motion. Renders with added items are rejected by the robot motion check far more often than by the object check (2% of rejects), although an added item could in principle be mistaken for the manipulated object.",
+    "examples": [
+     "rt-arx_arx-click_bell-clean-pub43-head__clutter_mild",
+     "agibot-t369-ep790865-head__clutter_moderate"
+    ]
+   },
+   {
+    "key": "robot_appearance",
+    "bite": "motion",
+    "n": 20070,
+    "rejected": 6087,
+    "vlm_share": 29,
+    "share": {
+     "start": 15,
+     "camera": 8,
+     "motion": 48,
+     "object": 1,
+     "edit": 9,
+     "ghost": 22,
+     "temporal": 19,
+     "visibility": 0
+    },
+    "changes": "The robot's look: shell color, a paint scheme, or a different material (wood, copper, gold).",
+    "keeps": "Shape, joints, gripper and motion.",
+    "request": "A library entry, or one the planner adapts to the first frame (29% of robot-appearance units).",
+    "bite_text": "Robot motion. A repainted robot is outside the domain on which the motion check was validated; under the release rule its reject stands anyway. Repaints also add arm parts: the ghost check fires in 23% of rejects.",
+    "examples": [
+     "agibot-t428-ep755817-head__robot_appearance_strong",
+     "rt-aloha-click_bell-clean-pub42-head__robot_appearance_mild"
+    ]
+   },
+   {
+    "key": "object",
+    "bite": "edit",
+    "n": 16650,
+    "rejected": 5567,
+    "vlm_share": 23,
+    "share": {
+     "start": 16,
+     "camera": 4,
+     "motion": 40,
+     "object": 4,
+     "edit": 42,
+     "ghost": 2,
+     "temporal": 16,
+     "visibility": 0
+    },
+    "changes": "The manipulated object: a new color, a new material, or a different object of the same size and grasp.",
+    "keeps": "Size, grasp and position in every frame; nothing else in the scene changes.",
+    "request": "Color and material from fixed tables; swaps from the planner (23% of object units), kept only if they pass the synonymy, blocklist, grasp-type and size checks.",
+    "bite_text": "Edit. Small object edits need p_yes ≥ 0.93 instead of 0.5. For a swap the object check tracks the new object from its own mask in the render, compared with the source path up to a constant offset.",
+    "examples": [
+     "rt-piper_piper-place_dual_shoes-clean-pub20-head__object_mild",
+     "rh20t-t0062u0010s0005c0003-104122062295__object_strong"
+    ],
+    "failed": {
+     "rh20t-t0062u0010s0005c0003-104122062295__object_strong": [
+      "motion_sym_pck03",
+      "obj_traj_err"
+     ]
+    }
+   }
+  ]
+ },
+ "bench_main": {
+  "caption": "Generators on the same RoboCasa units (simulated sources only; 200 source-video units, 99 action-track units shared by all models of a track). Pres.: camera, keypoint and object checks pass. Pass: Pres. and the side-by-side VLM edit check pass. This benchmark suite is not the release rule: it was scored before that rule was frozen and applies one rule to all models. p_real: real-vs-simulator style score, reported, not gated. Unedited source: a dash means that check is not scored on the source itself; contact F1 is 1 and Q_fid is 0 by definition.",
+  "groups": [
+   "",
+   "",
+   "",
+   "Preservation",
+   "Preservation",
+   "Preservation",
+   "Transf.",
+   "",
+   "",
+   "Real-vs-sim style (not gated)",
+   "Real-vs-sim style (not gated)"
+  ],
+  "columns": [
+   "Model",
+   "Class",
+   "Cov.",
+   "PCK↑",
+   "Mask IoU↑",
+   "Contact F1↑",
+   "Q_fid↑",
+   "Pres.↑",
+   "Pass↑",
+   "p_real↑",
+   "Δp_real↑"
+  ],
+  "sections": [
+   {
+    "title": "Source-video track (200 units)",
+    "rows": [
+     [
+      "MiniMax-H3",
+      "G",
+      "1.00",
+      "0.71",
+      "0.64",
+      "0.71",
+      "**0.86",
+      "0.67",
+      "**0.63",
+      "0.16",
+      "+0.13"
+     ],
+     [
+      "Wan2.1-VACE",
+      "G",
+      "1.00",
+      "**0.79",
+      "0.69",
+      "0.73",
+      "0.55",
+      "0.54",
+      "0.34",
+      "0.50",
+      "+0.47"
+     ],
+     [
+      "Cosmos-Transfer2.5",
+      "S",
+      "1.00",
+      "0.78",
+      "**0.70",
+      "**0.80",
+      "0.47",
+      "**0.85",
+      "0.43",
+      "0.38",
+      "+0.35"
+     ],
+     [
+      "RoboTransfer",
+      "R",
+      "1.00",
+      "0.71",
+      "0.06",
+      "0.56",
+      "0.19",
+      "0.56",
+      "0.13",
+      "**0.65",
+      "**+0.62"
+     ]
+    ]
+   },
+   {
+    "title": "Action track (robot-only rendering, 99 units)",
+    "rows": [
+     [
+      "MiniMax-H3",
+      "G",
+      "1.00",
+      "0.65",
+      "**0.62",
+      "0.51",
+      "0.89",
+      "0.02",
+      "0.02",
+      "**0.82",
+      "**+0.79"
+     ],
+     [
+      "Wan2.2-Animate-2",
+      "G",
+      "1.00",
+      "0.42",
+      "0.35",
+      "0.39",
+      "**0.94",
+      "0.15",
+      "**0.15",
+      "0.37",
+      "+0.34"
+     ],
+     [
+      "Cosmos-Predict2 (base)",
+      "G",
+      "1.00",
+      "0.15",
+      "0.11",
+      "0.38",
+      "0.93",
+      "0.00",
+      "0.00",
+      "0.67",
+      "+0.65"
+     ],
+     [
+      "AnchorDream (base+FT)",
+      "R",
+      "1.00",
+      "**0.75",
+      "0.36",
+      "**0.54",
+      "0.11",
+      "**0.39",
+      "0.02",
+      "0.18",
+      "+0.15"
+     ]
+    ]
+   },
+   {
+    "title": "",
+    "rows": [
+     [
+      "Unedited source",
+      "–",
+      "–",
+      "0.80",
+      "–",
+      "1",
+      "0",
+      "–",
+      "–",
+      "0.03",
+      "0"
+     ]
+    ]
+   }
+  ]
+ },
+ "bench_samebase": {
+  "caption": "Shared-floor comparison on the 118 RoboCasa units all three action-track models render (98 sources). Both gains are paired differences from the base model, which cannot read the robot rendering.",
+  "columns": [
+   "Action track",
+   "PCK",
+   "Mask IoU",
+   "Q_fid",
+   "Pres.",
+   "Pass"
+  ],
+  "rows": [
+   [
+    "Cosmos-Predict2 (base)",
+    "0.15",
+    "0.11",
+    "0.90",
+    "0.00",
+    "0.00"
+   ],
+   [
+    "AnchorDream (base+FT)",
+    "0.74",
+    "0.36",
+    "0.09",
+    "0.38",
+    "0.02"
+   ],
+   [
+    "H3 (frozen)",
+    "0.65",
+    "0.61",
+    "0.90",
+    "0.02",
+    "0.02"
+   ],
+   [
+    "Δ robot FT",
+    "+0.61",
+    "+0.25",
+    "−0.81",
+    "+0.38",
+    "+0.02"
+   ],
+   [
+    "Δ general model",
+    "+0.53",
+    "+0.51",
+    "−0.01",
+    "+0.02",
+    "+0.02"
+   ]
+  ]
+ },
+ "findings": [
+  {
+   "t": "No tested generator leads on preservation, editing and real-footage style",
+   "d": "Cosmos-Transfer2.5 preserves best (0.85 pass vs. 0.67 for H3; −0.18, CI [−0.26, −0.10]) partly by not editing; with the edit check H3 has the highest pass rate (0.63 vs. 0.43; +0.21, CI [0.14, 0.28]); RoboTransfer scores highest on the real-vs-sim style score but loses the robot (mask IoU 0.06)."
+  },
+  {
+   "t": "Verification, not the generator, sets the quality floor",
+   "d": "Releasing unverified outputs would put 15–46% renders that fail a preservation check into the dataset in the source-video track, and 61–100% in the action track."
+  },
+  {
+   "t": "A robot-finetuned system follows the motion better but rarely edits",
+   "d": "Endpoint comparison, not a causal effect: AnchorDream also reads four views and the end-effector path. Against its base: PCK +0.61 [0.58, 0.65] but Q_fid −0.81 [−0.86, −0.77]. A frozen general model gains comparable preservation (PCK +0.53, mask IoU +0.51) while keeping the edit (Q_fid −0.01)."
+  },
+  {
+   "t": "The action track is not usable yet",
+   "d": "Without source frames the generator invents the scene: H3 and Cosmos-Predict2 fail the camera check on 97 and 83 of 99 units; on the dataset pilot only 2% of H3 action-track outputs pass, vs. 62% in the source-video track."
+  },
+  {
+   "t": "Distillation keeps quality at 6.8× the speed",
+   "d": "4-step H3-turbo vs. the 40-step official model: usable +4.7 points (CI [−1.6, +12.5], 64 units), keypoint failures 23% → 16%; released pairs per GPU-hour 1.1 → 8.0 on the same units."
+  },
+  {
+   "t": "Orderings are robust to thresholds",
+   "d": "Cosmos-Transfer2.5 leads without the edit check and H3 with it for every PCK bar from 0.50 to 0.75, object bar from 0.2 to 0.4, and edit bar from 0.3 to 0.9."
+  }
+ ],
+ "throughput": {
+  "caption": "Throughput on one GPU, including verification. Top rows: the same 72 units (48 simulated, 24 real) rendered by both models with the same seed and prompt; 51 s render + 59 s verification per unit for turbo (pass there: gate without the edit and brightness checks, 64 units with both renders scored). Production row: FlashAttention-4, full gate, measured over every render attempt of the {{nGen}} requests; s / unit and units / GPU-h per attempt, pass is the final release rate. Production accounting: {{nAttempts}} attempts ({{nAttemptsExtra}} seed retries and re-renders), {{nGPUhExact}} measured GPU-hours ({{nGPUhRender}} rendering with source preparation, {{nGPUhVerify}} verification); {{nRel}} / {{nGPUhExact}} = {{nPerGPUh}} released pairs per GPU-hour.",
+  "columns": [
+   "Model",
+   "s / unit",
+   "Units / GPU-h",
+   "Pass",
+   "Released / GPU-h"
+  ],
+  "rows": [
+   {
+    "cells": [
+     "H3 official (40 steps)",
+     "1767",
+     "2.0",
+     "53%",
+     "1.1"
+    ]
+   },
+   {
+    "cells": [
+     "H3 turbo (4 steps)",
+     "260",
+     "13.8",
+     "58%",
+     "8.0"
+    ]
+   },
+   {
+    "cells": [
+     "H3 turbo (production)",
+     "{{nSPerAtt}}",
+     "{{nAttPerGPUh}}",
+     "{{pRel}}%",
+     "{{nPerGPUh}}"
+    ]
+   }
+  ]
+ },
+ "ablation": {
+  "caption": "Separate development studies of individual design choices, not one controlled end-to-end comparison; criteria and labels are historical and not human-calibrated. Trim and seed experiments use 41 RoboTwin units of ≥ 120 frames.",
+  "columns": [
+   "Choice",
+   "Naive default and its failure",
+   "Effect"
+  ],
+  "rows": [
+   [
+    "Describe visible arms only",
+    "All arms described: the unseen arm is drawn",
+    "981 / 1,500 RoboTwin sources affected; same seed: ghost arm 4/5 → 1/5; accepted by the historical rule: 2.8% (model labels); gated in the extended checks"
+   ],
+   [
+    "Resample the seed",
+    "Trim long clips: failures are not length-driven",
+    "Trim 16 → 22 / 41; two seeds 30 / 41; PCK corr. 0.23 across seeds"
+   ],
+   [
+    "Gate the edit",
+    "Preservation only: copies of the source pass",
+    "13 / 18 mild lighting edits unchanged; pilot 253 → 230 / 304"
+   ],
+   [
+    "Robot-visibility rule",
+    "Ratio to source: rejects night edits of white simulated scenes",
+    "Dark renders kept if the robot is readable: 155 / 164 usable, 5 / 15 unusable"
+   ],
+   [
+    "Tracker-ceiling PCK",
+    "Fixed PCK: rejects sources the tracker cannot follow",
+    "Pilot 63.5 → 69.4%; flipped units usable (6 / 6)"
+   ],
+   [
+    "Realism prompt",
+    "“Change only X”: keeps the CG look",
+    "Realism +0.06, fidelity unchanged (48 units)"
+   ],
+   [
+    "Gate-only verifier",
+    "Full report metrics at release time",
+    "1.7× faster, 48 / 48 decisions identical"
+   ]
+  ],
+  "edit_gate_note": "On one archived attempt pool, preservation checks alone release 76.8% of units; adding the edit check lowers this to 71.5% by rejecting copies and missing edits. This is a release-rate effect: the synthetic references carry no edit scores, so it is not independent evidence that the edit check detects edits."
+ },
+ "ablations": {
+  "lead": "Each ablation asks one question about a pipeline component and answers it on production units, known-answer reference videos, or the 120 model-labeled videos (Claude Opus 5.5). Production numbers come from a historical snapshot (basic checks with motion rescue), so they describe those checks, not the released rule.",
+  "items": [
+   {
+    "key": "verifier",
+    "t": "Verifier checks, one at a time",
+    "q": "Does each gated check catch failures the others miss?",
+    "setup": "Drop one check from the historical rule, or keep only one, and re-apply it to the {{nFrame}} first-strength requests of the snapshot, the reference videos, and the 120 labeled videos.",
+    "result": "Without the motion check, gross motion errors (8 cm offsets, 0.3 time warps) are rejected at 9% instead of 60%, and 12.4 points more units are released. Without the camera check, 8 instead of 2 of 29 unusable videos pass. The edit check removes 5.3 points of production units: copies and missing edits. The object check (0.3 points) and the exposure floor (0.2) are nearly inactive.",
+    "takeaway": "Each check covers failures no other check sees. The checks add coverage of reference errors and copies, not agreement with the labels: the camera check alone agrees with the annotator on 90% of videos, the full rule on 83%.",
+    "table": {
+     "columns": [
+      "Rule",
+      "Release %",
+      "Gross motion rej. %",
+      "Object neg. rej. %",
+      "Label agree %",
+      "Unusable acc."
+     ],
+     "rows": [
+      [
+       "Full rule",
+       "71.3",
+       "60.0",
+       "6.9",
+       "83.3",
+       "2 / 29"
+      ],
+      [
+       "− camera",
+       "75.5",
+       "60.0",
+       "6.9",
+       "82.5",
+       "**8 / 29"
+      ],
+      [
+       "− motion",
+       "83.7",
+       "**8.9",
+       "6.0",
+       "86.7",
+       "2 / 29"
+      ],
+      [
+       "− object",
+       "71.6",
+       "58.9",
+       "**0.9",
+       "85.0",
+       "2 / 29"
+      ],
+      [
+       "− edit",
+       "76.6",
+       "60.0",
+       "6.9",
+       "85.0",
+       "2 / 29"
+      ],
+      [
+       "− exposure",
+       "71.5",
+       "60.0",
+       "6.9",
+       "83.3",
+       "2 / 29"
+      ],
+      [
+       "− motion rescue",
+       "70.4",
+       "60.0",
+       "6.9",
+       "83.3",
+       "2 / 29"
+      ],
+      [
+       "Only camera",
+       "90.2",
+       "0.0",
+       "0.0",
+       "90.0",
+       "3 / 29"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "thresholds",
+    "t": "Threshold sensitivity",
+    "fig": "abl-thr-fig",
+    "q": "How much do the release bars matter?",
+    "setup": "Move each bar with the others fixed and track reference rejection, usable videos kept, unusable videos rejected, and production release.",
+    "result": "The motion bar sits where gross-error rejection still rises (36%, 60%, 78% at 0.50, 0.67, 0.80) and before release falls steeply (77.0%, 71.1%, 62.9%). An object bar of 0.10 instead of 0.30 doubles object-negative rejection (6.9% → 13.1%) for 1.2 points of release. Edit scores are bimodal: release is flat for bars from 0.3 to 0.9. A camera bar of 0.02 rejects all 320 synthetic geometric perturbations and 0.10 none, but 0.10 keeps 80% instead of 75% of usable videos.",
+    "takeaway": "The camera and object bars are loose by design and catch only failures visible to the eye; the motion bar is where release is traded for safety."
+   },
+   {
+    "key": "request",
+    "t": "Request source: library vs. VLM-adapted",
+    "q": "Do requests adapted to the first frame by a VLM cost usability?",
+    "setup": "30% of the appearance units are routed to the planner by hash rank, which is quasi-random; 12% of those fall back to the library text after the deterministic re-check. Routed units are compared with library units (intent-to-treat).",
+    "result": "The edit check passes 1.8 points less often (CI −2.4 to −1.1), mostly for lighting (76.1% vs. 81.9%), where adapted requests name specific light sources. Release is unchanged: −0.9 points (CI −2.1 to +0.3). The object-swap planner's proposal is rejected for 41% of sources, which are skipped.",
+    "takeaway": "Adaptation does not detectably lower the release rate; the variety it adds is not measured.",
+    "table": {
+     "columns": [
+      "Requests (5 appearance families)",
+      "Units",
+      "Edit pass %, seed 0",
+      "Released %"
+     ],
+     "rows": [
+      [
+       "Library",
+       "18,630",
+       "94.5",
+       "71.3"
+      ],
+      [
+       "VLM-adapted",
+       "7,014",
+       "92.1",
+       "70.3"
+      ],
+      [
+       "Routed to the VLM (intent-to-treat)",
+       "7,985",
+       "92.7",
+       "70.4"
+      ],
+      [
+       "Difference, intent-to-treat",
+       "–",
+       "−1.8",
+       "−0.9 (n.s.)"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "vlm",
+    "t": "Edit judge: Qwen3-VL-32B vs. Qwen3.8-27B",
+    "q": "Is a stronger general VLM a better edit judge?",
+    "setup": "Replace Qwen3-VL-32B by Qwen3.8-27B (thinking off) with the same six side-by-side frame pairs, prompt and p_yes readout. Re-scoring 600 production units with Qwen3-VL-32B reproduces all 600 decisions.",
+    "result": "Qwen3.8-27B separates the edit labels worse (AUROC 0.83 vs. 0.93 on 36 object units; the intervals overlap). At the frozen bars it flips 7.5% of seed-0 release decisions (141 of 151 toward rejection), mostly object edits that rarely reach the 0.93 bar, and lowers seed-0 acceptance from 66.3% to 59.8%.",
+    "takeaway": "The edit judge stays Qwen3-VL-32B; switching would need new edit labels and re-scoring every attempt. Qwen3.8-27B keeps the planning roles, whose outputs pass deterministic checks.",
+    "table": {
+     "columns": [
+      "Set",
+      "n",
+      "AUROC VL-32B",
+      "AUROC 3.8-27B",
+      "Decisions agree"
+     ],
+     "rows": [
+      [
+       "Object pilot (edit visibly applied)",
+       "36",
+       "**0.93",
+       "0.83",
+       "75.0%"
+      ],
+      [
+       "Model labels (whole-video usability)",
+       "120",
+       "0.49",
+       "0.44",
+       "92.5%"
+      ],
+      [
+       "Other generators",
+       "60",
+       "0.62",
+       "0.62",
+       "86.7%"
+      ],
+      [
+       "Production sample, seed 0",
+       "2,000",
+       "–",
+       "–",
+       "90.3%"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "k",
+    "t": "Frame pairs shown to the edit judge",
+    "q": "How many side-by-side frame pairs does the edit judge need?",
+    "setup": "F = 2, 4, 6, 8 or 12 side-by-side pairs on the labeled sets and 600 production units.",
+    "result": "F = 6 is on the plateau. F = 4 gives the same decision on 98.7% of production units with two thirds of the image tokens; F = 2 loses two AUROC points. More frames help Qwen3.8-27B slightly (0.79 at F = 2, 0.86 at F = 12) but do not close its gap.",
+    "takeaway": "F = 6 is safe; F = 4 would be a cheaper equivalent.",
+    "table": {
+     "columns": [
+      "F",
+      "Object AUROC",
+      "Model-label AUROC",
+      "Agree with F = 6 (prod.)",
+      "Edit pass %"
+     ],
+     "rows": [
+      [
+       "2",
+       "0.91",
+       "0.44",
+       "96.5%",
+       "89.8"
+      ],
+      [
+       "4",
+       "0.93",
+       "0.46",
+       "98.7%",
+       "91.7"
+      ],
+      [
+       "**6 (used)",
+       "0.93",
+       "0.49",
+       "–",
+       "92.0"
+      ],
+      [
+       "8",
+       "0.94",
+       "0.50",
+       "98.3%",
+       "91.7"
+      ],
+      [
+       "12",
+       "0.94",
+       "0.53",
+       "98.5%",
+       "91.5"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "refsize",
+    "t": "Reference-set size and threshold uncertainty",
+    "q": "How uncertain is the motion bar, given small calibration pools?",
+    "setup": "Re-freeze the bar with the same rule on random subsets of one calibration pool, or on bootstrap resamples of all pools (500 draws each).",
+    "result": "The edited positives never bind: all 118 pass at 0.67, so halving them leaves the bar unchanged. The bar is set by the 90% pass constraint on the 75 usable labeled videos; its 95% range (0.48–0.72) corresponds to 69–77% production release.",
+    "takeaway": "This range is the threshold uncertainty of the release rate; more labeled generated videos, not more replays, would narrow it.",
+    "table": {
+     "columns": [
+      "Resampled pool",
+      "n",
+      "Motion bar, median [95%]",
+      "Same cut %",
+      "Release over the range %"
+     ],
+     "rows": [
+      [
+       "Edited positives, 50%",
+       "59",
+       "0.670 [0.670, 0.670]",
+       "100",
+       "71.3"
+      ],
+      [
+       "Edited positives, 75%",
+       "88",
+       "0.670 [0.670, 0.670]",
+       "100",
+       "71.3"
+      ],
+      [
+       "Usable labeled videos, 50%",
+       "38",
+       "0.670 [0.479, 0.719]",
+       "16",
+       "68.7–77.4"
+      ],
+      [
+       "Usable labeled videos, 75%",
+       "56",
+       "0.670 [0.654, 0.711]",
+       "52",
+       "69.2–72.0"
+      ],
+      [
+       "All pools, bootstrap",
+       "118",
+       "0.670 [0.479, 0.719]",
+       "17",
+       "68.7–77.4"
+      ]
+     ]
+    }
+   },
+   {
+    "key": "retry",
+    "t": "Seed retries",
+    "q": "How many seeds are worth rendering?",
+    "setup": "A new seed is rendered only for units not yet released, on the 25,225 non-risky production units.",
+    "result": "The first retry adds 5.0 points. Retried units are released at a third of the seed-0 rate (24% vs. 68%), so failures concentrate on hard sources; a second retry releases 4 of 40 units.",
+    "takeaway": "One retry pays off; a third seed does not.",
+    "bars": [
+     {
+      "label": "Seed 0",
+      "v": 67.7,
+      "txt": "67.7%"
+     },
+     {
+      "label": "+ one retry",
+      "v": 72.7,
+      "txt": "72.7%",
+      "hl": true
+     },
+     {
+      "label": "+ second retry",
+      "v": 72.7,
+      "txt": "72.7%"
+     }
+    ]
+   },
+   {
+    "key": "family",
+    "t": "Release and rejection by family",
+    "q": "Where does each family fail?",
+    "setup": "For each family, the share of units whose kept attempt fails each check (a unit can fail several), under the historical rule.",
+    "result": "Scene edits fail mostly the camera check (33%): a new background makes the generator re-frame the view. Lighting fails mostly the edit check (17%: slight tints are invisible) and causes 155 of 163 exposure rejections. Object edits fail the edit check at 13%, at the 0.93 bar. Robot appearance has the most unscored units (14%) because its motion rejections wait for the rescue VLM.",
+    "takeaway": "The dominant failure differs by family, so per-family release rates describe the dataset better than one pooled rate.",
+    "table": {
+     "columns": [
+      "Family",
+      "Released %",
+      "Camera %",
+      "Motion %",
+      "Edit %",
+      "Exposure %",
+      "Unscored %"
+     ],
+     "rows": [
+      [
+       "Scene",
+       "57.1",
+       "**33.0",
+       "27.3",
+       "1.3",
+       "0.0",
+       "4.9"
+      ],
+      [
+       "Lighting",
+       "61.2",
+       "9.7",
+       "11.9",
+       "**16.8",
+       "2.9",
+       "6.5"
+      ],
+      [
+       "Material",
+       "78.2",
+       "9.1",
+       "8.5",
+       "2.1",
+       "0.2",
+       "6.0"
+      ],
+      [
+       "Distractors",
+       "78.3",
+       "3.2",
+       "**10.2",
+       "1.3",
+       "0.0",
+       "9.1"
+      ],
+      [
+       "Robot appearance",
+       "80.3",
+       "2.3",
+       "3.1",
+       "2.1",
+       "0.0",
+       "**13.6"
+      ],
+      [
+       "Object",
+       "72.7",
+       "1.7",
+       "9.1",
+       "**12.8",
+       "0.0",
+       "7.8"
+      ],
+      [
+       "All",
+       "71.3",
+       "10.1",
+       "11.8",
+       "5.8",
+       "0.5",
+       "8.0"
+      ]
+     ]
+    }
+   }
+  ],
+  "note": "Historical snapshot of the {{nFrame}} audit-frame requests (36,139 attempts), taken while 2,191 units still awaited the rescue VLM: release rates are lower bounds, and differences between rules are what matter. Reference, label and VLM numbers do not depend on the snapshot."
+ },
+ "dataset_compare": {
+  "caption": "Comparison with robot video-action datasets (rows with complete entries in the paper's table). Visual var.: distinct appearances per recorded trajectory (ManyWorlds: released pairs per trajectory with a release, up to {{nReqPerSrcMax}} requested). Verified: every sample passes automatic checks against the recorded action; held-out precision is reported, and model judges call 16–20% of released pairs unusable.",
+  "columns": [
+   "Dataset",
+   "Traj.",
+   "Emb.",
+   "Sim / Real",
+   "Visual var.",
+   "Verified"
+  ],
+  "rows": [
+   [
+    "Open X-Embodiment",
+    "1M+",
+    "22",
+    "R",
+    "1 / traj.",
+    "–"
+   ],
+   [
+    "DROID",
+    "76k",
+    "1",
+    "R",
+    "1 / traj.",
+    "–"
+   ],
+   [
+    "ManyWorlds-{{nRelK}}K",
+    "{{nSrcRel}}",
+    "{{nEmb}}",
+    "S / R",
+    "{{pRelPerTraj}} / traj.",
+    "per sample"
+   ]
+  ]
+ },
+ "coverage": {
+  "lead": "Not every check applies to every pair. All checks are scored on {{pAllChecks}}% of released pairs; the other {{pPartial}}% skip a check whose source annotation failed (mostly the object check) or score motion with the fallback check. Strict pairs ({{pStrict}}%) also lie inside the motion check's validated domain; on the fresh tests they are judged unusable less often than all-check non-strict pairs.",
+  "columns": [
+   "Collection",
+   "Released",
+   "All checks %",
+   "Strict %"
+  ],
+  "rows": [
+   [
+    "RoboTwin",
+    "13,433",
+    "99.6",
+    "48.8"
+   ],
+   [
+    "RoboCasa",
+    "3,716",
+    "97.2",
+    "77.5"
+   ],
+   [
+    "robotwin",
+    "2,472",
+    "99.8",
+    "0.0"
+   ],
+   [
+    "robocasa",
+    "409",
+    "97.3",
+    "0.0"
+   ],
+   [
+    "RoboCOIN",
+    "14,487",
+    "76.5",
+    "0.0"
+   ],
+   [
+    "Table30",
+    "7,311",
+    "69.1",
+    "56.1"
+   ],
+   [
+    "RH20T",
+    "6,953",
+    "73.3",
+    "0.0"
+   ],
+   [
+    "MolmoAct2-BimanualYAM",
+    "4,080",
+    "82.6",
+    "0.0"
+   ],
+   [
+    "DROID",
+    "3,954",
+    "72.6",
+    "51.3"
+   ],
+   [
+    "OXE-Fractal",
+    "3,746",
+    "79.0",
+    "62.8"
+   ],
+   [
+    "AgiBot",
+    "3,259",
+    "81.4",
+    "0.0"
+   ],
+   [
+    "Dexora",
+    "3,127",
+    "49.1",
+    "0.0"
+   ],
+   [
+    "RealSource",
+    "2,937",
+    "69.2",
+    "57.1"
+   ],
+   [
+    "OXE-Bridge",
+    "2,847",
+    "62.7",
+    "48.8"
+   ],
+   [
+    "Galaxea",
+    "2,453",
+    "40.3",
+    "0.0"
+   ],
+   [
+    "RoboMIND 2.0",
+    "1,612",
+    "85.0",
+    "0.0"
+   ],
+   [
+    "table30",
+    "837",
+    "70.4",
+    "0.0"
+   ],
+   [
+    "rh20t",
+    "669",
+    "72.9",
+    "0.0"
+   ],
+   [
+    "droid",
+    "430",
+    "71.9",
+    "0.0"
+   ],
+   [
+    "agibot",
+    "387",
+    "80.4",
+    "0.0"
+   ],
+   [
+    "oxe_fractal",
+    "383",
+    "79.9",
+    "0.0"
+   ],
+   [
+    "realsource",
+    "381",
+    "70.3",
+    "0.0"
+   ],
+   [
+    "dexora",
+    "345",
+    "49.0",
+    "0.0"
+   ],
+   [
+    "oxe_bridge",
+    "295",
+    "64.4",
+    "0.0"
+   ],
+   [
+    "galaxea",
+    "206",
+    "42.7",
+    "0.0"
+   ],
+   [
+    "robomind2",
+    "165",
+    "87.3",
+    "0.0"
+   ],
+   [
+    "Simulated",
+    "20,030",
+    "99.1",
+    "47.1"
+   ],
+   [
+    "Real",
+    "60,864",
+    "71.7",
+    "19.0"
+   ],
+   [
+    "All",
+    "80,894",
+    "78.5",
+    "25.9"
+   ]
+  ],
+  "caption": "Released pairs per collection (simulated first). All checks / Strict: percent of the collection's released pairs with all checks scored, and additionally inside the motion check's validated domain (domain taken from the historical basic + rescue scan of the same attempt)."
+ },
+ "sources": {
+  "lead": "Every source trajectory we re-render, by collection and embodiment. Simulated sources carry exact robot and object geometry from the simulator; real sources use calibrated camera poses where the collection provides them and automatic annotation otherwise. Up to 300 trajectories per embodiment, disjoint by episode from the benchmark sources.",
+  "sim": [
+   {
+    "group": "rc",
+    "collection": "RoboCasa",
+    "embodiment": "PandaOmron",
+    "robot": "Franka Panda 7-DoF arm on an Omron mobile base with torso lift",
+    "n": 300,
+    "geometry": "simulator"
+   },
+   {
+    "group": "rt-aloha",
+    "collection": "RoboTwin 2.0",
+    "embodiment": "ALOHA-AgileX",
+    "robot": "AgileX ALOHA: two 6-DoF arms with parallel grippers",
+    "n": 300,
+    "geometry": "simulator"
+   },
+   {
+    "group": "rt-arx_arx",
+    "collection": "RoboTwin 2.0",
+    "embodiment": "ARX-X5 ×2",
+    "robot": "Two ARX-X5 6-DoF arms with parallel grippers",
+    "n": 300,
+    "geometry": "simulator"
+   },
+   {
+    "group": "rt-franka_franka",
+    "collection": "RoboTwin 2.0",
+    "embodiment": "Franka ×2",
+    "robot": "Two Franka Panda 7-DoF arms with parallel grippers",
+    "n": 300,
+    "geometry": "simulator"
+   },
+   {
+    "group": "rt-piper_piper",
+    "collection": "RoboTwin 2.0",
+    "embodiment": "Piper ×2",
+    "robot": "Two AgileX Piper 6-DoF arms with parallel grippers",
+    "n": 300,
+    "geometry": "simulator"
+   },
+   {
+    "group": "rt-ur5_ur5",
+    "collection": "RoboTwin 2.0",
+    "embodiment": "UR5-WSG ×2",
+    "robot": "Two UR5 6-DoF arms with WSG grippers",
+    "n": 300,
+    "geometry": "simulator"
+   }
+  ],
+  "real": [
+   {
+    "group": "droid",
+    "collection": "DROID",
+    "embodiment": "Franka + Robotiq",
+    "robot": "Franka Panda 7-DoF arm with Robotiq 2F-85 gripper",
+    "n": 277,
+    "geometry": "calibrated"
+   },
+   {
+    "group": "rm2",
+    "collection": "RoboMIND 2.0",
+    "embodiment": "Tianyi",
+    "robot": "Wheeled base with two 7-DoF arms and parallel grippers",
+    "n": 300,
+    "geometry": "auto-annotated"
+   },
+   {
+    "group": "agibot",
+    "collection": "AgiBot World",
+    "embodiment": "AgiBot G1",
+    "robot": "Wheeled humanoid with two 7-DoF arms and parallel grippers",
+    "n": 255,
+    "geometry": "calibrated"
+   },
+   {
+    "group": "galaxea",
+    "collection": "Galaxea Open-World",
+    "embodiment": "Galaxea R1 Lite",
+    "robot": "Wheeled robot with torso and two 6-DoF arms",
+    "n": 222,
+    "geometry": "auto-annotated"
+   },
+   {
+    "group": "rh20t",
+    "collection": "RH20T",
+    "embodiment": "Flexiv Rizon",
+    "match": "Flexiv",
+    "robot": "Flexiv Rizon 7-DoF arm, two gripper configurations",
+    "n": 252,
+    "geometry": "calibrated",
+    "configs": 2
+   },
+   {
+    "group": "rh20t",
+    "collection": "RH20T",
+    "embodiment": "UR5",
+    "match": "UR5",
+    "robot": "UR5 6-DoF arm with parallel gripper",
+    "n": 228,
+    "geometry": "calibrated"
+   },
+   {
+    "group": "rh20t-wsg",
+    "collection": "RH20T",
+    "embodiment": "UR5 + WSG-50",
+    "robot": "UR5 6-DoF arm with a WSG-50 gripper",
+    "n": 87,
+    "geometry": "auto-annotated"
+   },
+   {
+    "group": "rh20t",
+    "collection": "RH20T",
+    "embodiment": "KUKA iiwa",
+    "match": "KUKA",
+    "robot": "KUKA LBR iiwa 14 7-DoF arm with Robotiq 2F-85",
+    "n": 233,
+    "geometry": "calibrated"
+   },
+   {
+    "group": "oxe-bridge",
+    "collection": "OXE · Bridge",
+    "embodiment": "WidowX 250",
+    "robot": "Trossen WidowX 250 6-DoF arm with parallel gripper",
+    "n": 291,
+    "geometry": "auto-annotated"
+   },
+   {
+    "group": "oxe-fractal",
+    "collection": "OXE · Fractal",
+    "embodiment": "Google Robot",
+    "robot": "Everyday Robots 7-DoF mobile manipulator",
+    "n": 295,
+    "geometry": "auto-annotated"
+   },
+   {
+    "group": "t30",
+    "collection": "RoboChallenge Table30",
+    "embodiment": "ARX5",
+    "match": "ARX",
+    "robot": "ARX5 6-DoF arm with parallel gripper",
+    "n": 298,
+    "geometry": "auto-annotated"
+   },
+   {
+    "group": "t30",
+    "collection": "RoboChallenge Table30",
+    "embodiment": "ALOHA",
+    "match": "ALOHA",
+    "robot": "ALOHA bimanual 6-DoF arms with parallel grippers",
+    "n": 299,
+    "geometry": "auto-annotated"
+   },
+   {
+    "group": "rsw",
+    "collection": "RealSource-World",
+    "embodiment": "RealMan RS-02",
+    "robot": "Dual 7-DoF arms with lift and parallel grippers",
+    "n": 273,
+    "geometry": "auto-annotated"
+   },
+   {
+    "group": "dexora",
+    "collection": "Dexora",
+    "embodiment": "AIRBOT + dexterous hands",
+    "robot": "Dual 6-DoF arms with 12-DoF dexterous hands",
+    "n": 300,
+    "geometry": "auto-annotated"
+   },
+   {
+    "group": "coin-g1",
+    "collection": "RoboCOIN",
+    "embodiment": "Unitree G1 humanoid",
+    "robot": "Humanoid with Dex3 three-finger hands",
+    "n": 278,
+    "geometry": "auto-annotated"
+   },
+   {
+    "group": "coin-galbot",
+    "collection": "RoboCOIN",
+    "embodiment": "Galbot G1 wheeled humanoid",
+    "robot": "Wheeled dual-arm robot with parallel grippers",
+    "n": 275,
+    "geometry": "auto-annotated"
+   },
+   {
+    "group": "coin-kuavo",
+    "collection": "RoboCOIN",
+    "embodiment": "Leju Kuavo 4 humanoid",
+    "robot": "Humanoid with dexterous hands",
+    "n": 262,
+    "geometry": "auto-annotated"
+   },
+   {
+    "group": "coin-mmk2",
+    "collection": "RoboCOIN",
+    "embodiment": "AIRBOT MMK2 mobile bimanual",
+    "robot": "Mobile dual-arm robot with multi-finger hands",
+    "n": 272,
+    "geometry": "auto-annotated"
+   },
+   {
+    "group": "molmo-yam",
+    "collection": "MolmoAct2",
+    "embodiment": "YAM ×2",
+    "robot": "Two YAM 6-DoF arms on a table",
+    "n": 280,
+    "geometry": "auto-annotated"
+   }
+  ]
+ },
+ "bibtex": "@inproceedings{manyworlds2027,\n  title     = {One Trajectory, Many Worlds: Scaling Robot Video-Action Data with Quality-Controlled Generative Re-Rendering},\n  author    = {Anonymous},\n  booktitle = {Under review},\n  year      = {2026}\n}",
+ "audit": {
+  "lead": "The rule was built in two rounds, each tested once on 300 fresh units disjoint by source trajectory from every earlier label. The pre-start-state rule was chosen on a 400-unit development audit and tested on fresh test 1, where the main residual failure was goal-state leakage (the render starts with the object at its goal). The start-state check was added, its bar set on the development audit, and the frozen full screening was tested on fresh test 2 under a pre-registered adoption rule, which it met. Both fresh samples cover accepted and rejected units in strata of known size, so every rule, including no screening, is estimated over all scored units. Claude Opus 5.5 judges all 300 units, GPT-5.6 a stratified 100. The audits sample the {{nFrame}} requests of the first strength drawn per family (the ones with seed retries), so their estimates and coverage refer to this frame; an audit sample over the whole dataset is planned at release.",
+  "columns": [
+   "Screening (fresh test 2)",
+   "Coverage %",
+   "Unusable, Opus %",
+   "Unusable, GPT %",
+   "Action-invalid, Opus %",
+   "Action-invalid, GPT %"
+  ],
+  "rows": [
+   [
+    "No screening",
+    "99.0",
+    "34.3 [28, 41]",
+    "26.5 [17, 38]",
+    "25.0 [20, 31]",
+    "12.4 [6, 22]"
+   ],
+   [
+    "Basic + motion rescue",
+    "75.3",
+    "24.3 [19, 31]",
+    "21.6 [13, 33]",
+    "13.7 [10, 19]",
+    "6.1 [2, 15]"
+   ],
+   [
+    "Extended checks",
+    "71.3",
+    "21.5 [16, 28]",
+    "20.6 [13, 32]",
+    "12.8 [9, 18]",
+    "6.8 [3, 16]"
+   ],
+   [
+    "Pre-start-state",
+    "65.4",
+    "19.3 [14, 25]",
+    "22.5 [14, 34]",
+    "10.2 [7, 15]",
+    "7.4 [3, 16]"
+   ],
+   [
+    "Full screening (released)",
+    "61.5",
+    "15.8 [11, 22]",
+    "19.8 [11, 32]",
+    "7.0 [4, 12]",
+    "4.8 [2, 14]"
+   ]
+  ],
+  "note": "Weighted % of released pairs with 95% sampling intervals; the Opus–GPT gap is judge disagreement, which the intervals do not cover. Paired full screening − no screening: action-invalid −18.0 points [−22.3, −13.3] (Opus), −7.6 [−15.8, −0.2] (GPT). Pre-registered full screening − pre-start-state: −3.2 [−3.9, −2.5] (Opus), −2.6 [−3.9, −1.3] (GPT), for 6% of the release. On the 99 units both judged, pairs both judges flag and pairs either flags bound the rates: 6.4–33.8% unusable, 2.7–16.4% action-invalid; the judges agree on 70 (κ = 0.38). No-screening rates are optimistic (17–19% of their weight is scored on a retry). Action-invalid covers action/state and camera (observation) mismatches; the rest is appearance or edit mismatch. Labels for this held-out audit come from model judges; the independent human audit is reported above."
+ }
+}

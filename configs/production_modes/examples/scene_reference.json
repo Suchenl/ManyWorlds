@@ -1,0 +1,25 @@
+{
+  "mode": "scene_rebirth",
+  "embodiment_id": "aloha-agilex",
+  "source_action": "<source_action_id>",
+  "visual_action": "<robot_rgb_dir>",
+  "camera": {
+    "id": "head_camera"
+  },
+  "task_text": "pick up the target object",
+  "action_text": "approach, grasp, lift",
+  "scene_spec": {
+    "description": "photoreal kitchen tabletop, simple compatible clutter"
+  },
+  "references": [
+    {
+      "path": "<scene_reference.png>",
+      "role": "scene",
+      "media_type": "image",
+      "description": "target scene appearance"
+    }
+  ],
+  "metadata": {
+    "source_trajectory": "<trajectory_id>"
+  }
+}

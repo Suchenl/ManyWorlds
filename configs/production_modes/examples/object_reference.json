@@ -1,0 +1,31 @@
+{
+  "mode": "object_rebirth",
+  "embodiment_id": "aloha-agilex",
+  "source_action": "<source_action_id>",
+  "visual_action": "<robot_rgb_dir>",
+  "camera": {
+    "id": "head_camera"
+  },
+  "task_text": "pick up the target object",
+  "action_text": "approach, grasp, lift",
+  "measured_aperture_m": [
+    "<per-frame metric aperture sequence>"
+  ],
+  "references": [
+    {
+      "path": "<object_reference.png>",
+      "role": "object",
+      "media_type": "image",
+      "description": "fixed target object",
+      "metadata": {
+        "metric_dimensions_m": null
+      }
+    }
+  ],
+  "scene_spec": {
+    "description": "simple wooden tabletop"
+  },
+  "metadata": {
+    "source_trajectory": "<trajectory_id>"
+  }
+}

@@ -1,0 +1,6 @@
+ManyWorlds
+Copyright 2026 The ManyWorlds Authors
+
+The code in this repository is licensed under the Apache License, Version 2.0 (see LICENSE).
+Re-rendered videos derived from public robot datasets keep the terms of their source collections;
+see docs/DATA_LICENSES.md. No common Apache-2.0 data license is implied.

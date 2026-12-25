@@ -1,0 +1,12 @@
+{
+  "name": "wanqing_deepseek_v41_flash",
+  "kind": "openai_chat",
+  "model": "ep-6n8py3-1789868131691206117",
+  "base_url": "http://wanqing.internal/api/gateway/v1/endpoints",
+  "base_url_env": "WQ_BASE_URL",
+  "api_key_env": "WQ_API_KEY",
+  "image_detail": "original",
+  "reasoning_effort": "high",
+  "top_p": 0.95,
+  "max_output_tokens": 8192
+}
