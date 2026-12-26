@@ -37,6 +37,8 @@ Run `python -m manyworlds.verify.timing output_source.mp4 output.mp4 --center -1
 on an H3 input and its render. The flags help prioritize manual review. They leave the
 frozen release decisions and recorded action labels unchanged.
 
+If you have the measured source gripper opening, the [gripper timing diagnostic](docs/TIMING.md#when-the-fingers-move-at-the-wrong-time) can also flag early or late finger motion. It has been evaluated on controlled simulator replays.
+
 ## A final check: policies trained on the data
 
 As a downstream check, policies trained on verified data from the same candidate pool beat unverified data: 38.3% vs.

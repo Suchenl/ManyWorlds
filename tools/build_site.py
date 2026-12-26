@@ -66,7 +66,10 @@ def authors_html(cfg: dict) -> str:
         names.append(f'<a href="{html.escape(a["url"])}">{label}</a>' if a.get("url") else label)
     affils = " · ".join(f"<sup>{i}</sup>{html.escape(n)}" for i, n in enumerate(cfg["affiliations"], 1))
     notes = " · ".join(html.escape(n) for n in cfg.get("notes", []))
-    return f'<div class="authors">{", ".join(names)}<br>{affils}' + (f"<br>{notes}" if notes else "") + "</div>"
+    links = ", ".join(f'<span>{n}</span>' for n in names)
+    return (f'<div class="authors no-i18n">{links}</div>'
+            '<details class="credits"><summary class="local" data-zh-copy="单位与作者贡献">Affiliations and contributions</summary>'
+            f'<div>{affils}<br>{notes}</div></details>')
 
 
 def bibtex(cfg: dict, kind: str) -> str:
@@ -88,17 +91,16 @@ def paper_buttons(cfg: dict) -> str:
 
 
 def video_button(src: str | None) -> str:
-    return f'<a class="btn" href="#overview">{PLAY_ICON}Overview video</a>' if src else ""
+    return f'<a class="btn" href="#overview">{PLAY_ICON}<span class="local" data-zh-copy="观看短片">Watch film</span></a>' if src else ""
 
 
 def video_section(src: str | None) -> str:
     if not src:
         return ""
-    return ('<section class="s" id="overview">\n  <div class="wrap">\n    <div class="kicker">Overview video · about 2.5 minutes</div>\n'
-            '    <h2>ManyWorlds in under three minutes</h2>\n'
-            f'    <div class="ovw"><video controls playsinline preload="metadata" poster="assets/video/manyworlds_promo.jpg" src="{src}"></video></div>\n'
-            '    <p class="note">English narration with subtitles; turn the sound on. The sections below give every number and clip in full.</p>\n'
-            '  </div>\n</section>\n')
+    return ('<figure id="overview"><div class="ovw">'
+            f'<video controls playsinline preload="none" poster="assets/video/manyworlds_promo.jpg" src="{src}"></video></div>'
+            '<figcaption class="local" data-zh-copy="项目短片 · 约两分半钟 · 英语解说与字幕">'
+            'Project film · 2½ min · English narration and subtitles</figcaption></figure>')
 
 
 def media_refs(x, acc: set) -> set:

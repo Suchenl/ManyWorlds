@@ -65,3 +65,64 @@ This reproduces the simpler display check. For hero, gallery and combination cli
 compares the motion energy of each edit with the first panel. It searches ±0.6 seconds
 and marks absolute offsets of four frames or more, as well as unmeasurable signals,
 for inspection. It does not modify the site or filter the dataset.
+
+## When the fingers move at the wrong time
+
+The arm can stay on its path while the fingers close too early. If the source
+records **measured gripper opening**, you can test that finer timing separately.
+This experimental diagnostic runs on CPU with NumPy and OpenCV (the `verify` extra).
+It uses no generated joint states, masks or target annotations.
+
+```bash
+python -m manyworlds.verify.gripper_timing source.mp4 render.mp4 aperture.json
+```
+
+Use aligned, equal-length, equal-size videos from the same camera. Supply one
+measured opening per source frame as a JSON array of numbers, or rows of openings
+for multiple arms in common units. Apply the same frame mapping to the source video
+and aperture before calling. Preserve the timing of the render. Commands can lead
+the physical fingers, so command times alone can give a misleading lag.
+
+1. At 320 × 240 grayscale resolution, subtract a blurred version of each frame.
+   Compare local contrast between videos in 8 × 8 pixel tiles. Remove each tile's
+   median discrepancy over time and average the eight strongest residuals per frame.
+2. For each nonzero lag within ±16 frames, shift the aperture trace with edge
+   hold. Take the largest absolute change across arms at each frame. Correlate
+   this predicted disagreement with the observed visual residual over time.
+3. A positive `lag` suggests late motion. A negative value suggests early motion.
+   The best correlation is a ranking score. Even a correctly timed edit can have
+   a nonzero best lag. A null lag means the test abstained. Inspect search
+   boundaries manually. At the default radius the test needs at least 33 frames.
+
+Pass `--threshold` to request a three-way `review` field. True means a score
+strictly above your cutoff, false means below or equal, and null means insufficient
+evidence. To reproduce the reference operating point, reserve entire trajectories
+for calibration. On intact edited controls use the higher empirical 99th percentile
+of scores, ranking abstentions below all scores. The reference cutoff was
+0.6839750514944833. Recalibrate for the camera, frame rate and generator in use.
+
+### Controlled replay check
+
+The calibration and evaluation sets each contain 26 source trajectories from
+RoboCasa and RoboTwin. Sort the source IDs within each simulator by the SHA-256
+of their UTF-8 bytes, alternating from calibration to evaluation. Group all views
+and edits from one source together. Apply the fixed cutoff once on the second set.
+The denominators include abstentions.
+
+| Evaluation set | Short-window flags | Aperture-based flags |
+| --- | ---: | ---: |
+| Gripper shifted by ±3, ±6 or ±12 frames | 1 / 468 | 186 / 468 |
+| Of these, also visually edited | 0 / 156 | 43 / 156 |
+| Intact visual edits | 0 / 780 | 18 / 780 |
+
+Of the 186 flagged shifts, 183 had the correct direction and 127 were within
+two frames of the imposed shift. The aperture test abstained on 29 shifted
+and 296 intact pairs. The visual check has no access to measured aperture.
+The two tests have different inputs and false-alarm rates. The reference
+examples include 312 shifts without a visual edit, which are easier to detect.
+
+This diagnostic assumes a common shift across arms and relies on visible
+motion. Occlusion, camera motion, unrelated edits during a grasp, or an arm
+moving out of view can invalidate the estimate. These controlled simulator
+results do not measure performance on real robot videos or the H3 release.
+The frozen v11 rule, clips, actions and frame indices are unchanged.

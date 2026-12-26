@@ -197,8 +197,8 @@
   {
    "key": "keypoints",
    "name": "Robot motion",
-   "how": "CoWTracker tracks the same query points at the robot keypoints through both the source and the render; the two tracks are compared, which cancels tracker errors shared by both. Outside the validated domain (few tracks, multi-finger hands, robot-appearance edits) a motion-only rejection also needs a side-by-side VLM to judge the motions different.",
-   "rule": "symmetric PCK₀.₀₃ ≥ 0.67 (a reject stands outside the validated domain too)",
+   "how": "CoWTracker follows the same points in both videos. With insufficient coverage, the check falls back to one-way PCK. The v11 rule keeps motion rejections without a second VLM vote.",
+   "rule": "symmetric PCK₀.₀₃ ≥ 0.6701 at coverage ≥ 0.3",
    "ref": "0.99",
    "vis": "0.88",
    "catches": "arms that drift, lag, bend wrongly or turn into another robot"
@@ -297,7 +297,7 @@
  "blind_spots": [
   "End-effector offsets of 4 cm or less (only 10% rejected by the motion check).",
   "Extra or early-entering arms: the motion check scores only points visible in the source.",
-  "Gripper transitions shifted in time (AUROC ≤ 0.65 for every check, including dedicated gripper readers).",
+  "The original checks struggle with mistimed finger motion. The separate aperture diagnostic needs a measured opening trace.",
   "Agreement drops to 0.62 on other generators, whose failures the checks were not calibrated for — so the dataset is rendered only with the calibrated generator."
  ],
  "reported_not_gated": [

@@ -21,6 +21,8 @@
 
 发布规则比较对应时刻的关键点，并用光流检查时序伪影。动作看起来平滑，仍可能整体提前或滞后。[时序复核工具](docs/TIMING.md) 比较运动量与空间运动图，同时检查整段偏移和局部变速。对 H3 的实际输入和生成视频运行 `python -m manyworlds.verify.timing output_source.mp4 output.mp4 --center -1`。标记用于筛选需要人工复核的片段，保留原始发布决策和动作标签。
 
+有源视频逐帧实测的夹爪开度时，还可用[夹爪时机复核工具](docs/TIMING.md#when-the-fingers-move-at-the-wrong-time)检查手指动作提前或滞后。该方法目前只在受控仿真回放上验证过。
+
 ## 最后的补充验证：用这些数据训练策略
 
 作为下游验证，用同一候选池里已验证数据训练的策略好于未验证数据：RoboTwin 六种设置平均 38.3% 对 29.2%（2D 增强 29.8%）；真实 Franka FR3 在新光照、干扰物和新背景下 45.0% 对 35.6%。完整表格见[项目主页](https://suchenl.github.io/ManyWorlds/#policy)。

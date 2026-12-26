@@ -5,124 +5,111 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--PUBLIC--><title>One Trajectory, Many Worlds: Scaling Robot Video-Action Data with Quality-Aware Generative Re-Rendering</title><!--/PUBLIC-->
 <!--ANON--><title>ManyWorlds — Anonymous CVPR 2027 Submission</title><!--/ANON-->
+<!--PUBLIC-->
+<meta property="og:title" content="One Trajectory, Many Worlds">
+<meta property="og:description" content="Explore six visual edits of the same robot motion, the checks that screen them, and 80,894 verified video–action pairs.">
+<meta property="og:image" content="https://suchenl.github.io/ManyWorlds/assets/img/teaser.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!--/PUBLIC-->
 <meta name="description" content="ManyWorlds re-renders robot demonstrations into new visual worlds with a frozen video model and releases a re-rendering only if a Verifier finds it action compatible with its source and edit complete.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0b1020">
+<meta name="theme-color" content="#faf9f6">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
 <div class="nostyle-warning" style="padding:10px;background:#fff7ed;border-bottom:1px solid #fed7aa;font:14px sans-serif">Styles did not load. Open this page through a web server, or use the single-file build <code>dist/index.html</code>.</div>
 
-<nav class="nav">
+<a class="skip" href="#worlds">Skip to comparison</a>
+<nav class="nav" aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="#top"><img class="logo" src="assets/favicon.svg" alt="" width="26" height="26">ManyWorlds</a>
-    <div class="nav-links">
-      <a href="#overview">Video</a>
-      <a href="#sources">Sources</a>
-      <a href="#method">Method</a>
-      <a href="#ch-results">Gallery</a>
-      <a href="#ch-trust">Verifier</a>
-      <a href="#ch-design">Design choices</a>
-      <a href="#ch-dataset">Dataset</a>
-      <a href="#ch-policy">Policy check</a>
-      <a href="#bibtex">BibTeX</a>
+    <a class="brand no-i18n" href="#top"><img class="logo" src="assets/favicon.svg" alt="" width="36" height="36">ManyWorlds</a>
+    <div class="nav-links" id="nav-links">
+      <a href="#gallery">Gallery</a><a href="#method">Method</a><a href="#verifier">Verifier</a>
+      <a href="#benchmark" class="local" data-zh-copy="模型">Models</a><a href="#dataset">Dataset</a><a href="#policy" class="local" data-zh-copy="实验结果">Results</a>
     </div>
-    <span class="spacer"></span>
-    <button class="lang-btn no-i18n" id="lang-btn" title="Switch language / 切换语言">中文</button>
+    <div class="nav-tools">
+      <button class="lang-btn no-i18n" id="lang-btn" title="Switch language / 切换语言">中文</button>
+      <a class="cite-link" href="#bibtex"><span data-icon="quote"></span><span class="local" data-zh-copy="引用">Cite</span></a>
+      <button id="mw-menu" aria-controls="nav-links" aria-label="Menu" data-label-en="Menu" data-label-zh="导航菜单" aria-expanded="false" data-icon="menu"></button>
+    </div>
   </div>
+  <div id="read-progress"></div>
 </nav>
-
+<main>
 <header class="hero" id="top">
-  <div class="wrap">
-    <!--PUBLIC--><span class="eyebrow"><b>ManyWorlds</b>robot learning · video generation · data</span><!--/PUBLIC-->
-    <!--ANON--><span class="eyebrow"><b>CVPR 2027</b>submission · under review</span><!--/ANON-->
-    <h1>One Trajectory, <span class="grad">Many Worlds</span></h1>
-    <p class="sub">Scaling Robot Video-Action Data with Quality-Aware Generative Re-Rendering</p>
-    <p class="pitch">A recorded trajectory fixes <b>what the robot does</b>, not what the scene looks like. ManyWorlds re-renders existing simulated and real demonstrations into new visual worlds with a <b>frozen general video model</b> and reuses the recorded actions unchanged. But plausible is not usable: a re-rendering can move the camera, alter the motion, draw robot parts that do not exist or leave the edit undone while every frame looks real. A <b>Verifier</b> checks each one against its source and releases it only if it is <b>action compatible and the edit is done</b>. In an independent human audit, verification lowers the action-incompatible rate from 23.9% to 3.3%.</p>
-    <!--PUBLIC-->@@AUTHORS@@<!--/PUBLIC-->
-    <!--ANON--><div class="authors">Anonymous authors · affiliations withheld for review</div><!--/ANON-->
-    <div class="btns">
-      <!--PUBLIC-->@@PAPER_BUTTONS@@
-      <a class="btn" href="https://github.com/Suchenl/ManyWorlds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>Code</a>
-      <a class="btn" href="https://huggingface.co/datasets/Suchenl/ManyWorlds-81K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Dataset (HF)</a>
-      <a class="btn" href="https://modelscope.cn/datasets/suchenl/ManyWorlds-81K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/></svg>Dataset (ModelScope)</a><!--/PUBLIC-->
-      <!--ANON--><a class="btn primary" href="appendix.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Supplementary appendix</a><!--/ANON-->
-      @@VIDEO_BUTTON@@
-      <a class="btn" href="#gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m10 8 6 4-6 4z"/><circle cx="12" cy="12" r="10"/></svg>Video gallery</a>
-      <a class="btn" href="#bibtex">BibTeX</a>
+  <div class="wrap opening">
+    <div class="intro">
+      <div class="eyeline"><i></i><span class="local" data-zh-copy="机器人学习　/　视频生成">Robot learning　 /　 Video generation</span></div>
+      <h1 class="no-i18n">One Trajectory,<br><em>Many Worlds</em></h1>
+      <p class="sub local" data-zh-copy="用生成式重渲染扩展机器人视频与动作数据">Scaling Robot Video-Action Data with Quality-Aware Generative Re-Rendering</p>
+      <p class="pitch local" data-zh-copy="机械臂只需演示一次。改变场景、光照或物体，再逐条检查画面里的动作能否与原始记录对上。">Record a robot once. Change the room, the lighting or the object. Check each new video against the actions the robot actually took.</p>
+      <div class="btns">
+        @@VIDEO_BUTTON@@
+<!--PUBLIC-->
+        <a class="btn" href="https://github.com/Suchenl/ManyWorlds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>Code</a>
+        <details class="downloads">
+          <summary class="btn"><span data-icon="data"></span><span class="local" data-zh-copy="数据集">Dataset</span><span data-icon="down"></span></summary>
+          <div><a class="btn" href="https://huggingface.co/datasets/Suchenl/ManyWorlds-81K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Hugging Face</a><a class="btn" href="https://modelscope.cn/datasets/suchenl/ManyWorlds-81K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/></svg>ModelScope</a></div>
+        </details>
+<!--/PUBLIC-->
+        <!--ANON--><a class="btn primary" href="appendix.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>Supplementary appendix</a><!--/ANON-->
+      </div>
+      <div class="byline">
+        <!--PUBLIC-->@@AUTHORS@@<!--/PUBLIC-->
+        <!--ANON--><div class="authors">Anonymous authors · affiliations withheld for review</div><!--/ANON-->
+      </div>
     </div>
-
-    <div class="fig hero-teaser" id="teaser"><img src="assets/img/teaser.jpg" alt="ManyWorlds-Dataset-81K: accepted re-renderings from many source datasets, rejected renders and policy success" width="2400" height="1260"><div class="figcap"><b>Plausible is not usable.</b> Globe: accepted re-renderings. Ring: source datasets (more than shown); each deck is one demonstration with some of its accepted worlds, and icons give their edit families. Bottom right: realistic renders that fail a Verifier check. Bottom left: RoboTwin policy success averaged over six test settings (see the final check below). <span class="muted">(Paper Fig. 1.)</span></div></div>
-
-    <div class="worlds" id="worlds">
-      <div class="worlds-tabs" id="worlds-tabs"></div>
-      <div class="wstage" id="wstage"></div>
-      <div class="wlegend" id="wlegend"></div>
-      <div class="wcap" id="wcap">Every panel replays the <b>same recorded actions</b>; ✓ / ✗: the Verifier releases / rejects the world.</div>
+    <div class="worlds no-i18n" id="worlds" tabindex="-1">
+      <div class="tray">
+        <div class="tray-top">
+          <div class="choose"><span data-icon="robot"></span><select id="robot-choice" aria-label="Robot" data-label-en="Robot" data-label-zh="选择机器人"></select><span data-icon="down"></span></div>
+          <span id="counter"></span>
+          <button id="prev" data-icon="prev" aria-label="Previous robot" data-label-en="Previous robot" data-label-zh="上一个机器人"></button>
+          <button id="next" data-icon="next" aria-label="Next robot" data-label-en="Next robot" data-label-zh="下一个机器人"></button>
+        </div>
+        <div id="display">
+          <video id="stream" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+          <div id="paired">
+            <div><canvas></canvas><b id="original"></b></div>
+            <div><canvas></canvas><b id="variant"></b></div>
+          </div>
+          <div id="grid-labels" hidden></div>
+          <span id="unavailable" hidden></span>
+        </div>
+        <div class="controls">
+          <button id="play" data-icon="pause" aria-label="Pause"></button>
+          <input id="timeline" type="range" aria-label="Seek video" data-label-en="Seek video" data-label-zh="调整视频进度" min="0" max="1000" value="0">
+          <span id="clock"></span>
+          <button id="layout" data-icon="grid" aria-pressed="false" aria-label="All worlds"></button>
+          <button id="focus-view" data-icon="expand" aria-label="Enlarge" data-label-en="Enlarge" data-label-zh="放大"></button>
+        </div>
+        <div id="edits"></div>
+      </div>
+      <details id="world-info"><summary><span data-icon="info"></span><span id="task"></span><span data-icon="down"></span></summary><div id="prompt"></div></details>
     </div>
-
-    <div class="stats" id="stats"></div>
   </div>
+  <div class="wrap"><div id="stats"></div></div>
 </header>
 
-@@VIDEO_SECTION@@
 <section class="s alt" id="tldr">
   <div class="wrap">
-    <div class="kicker">TL;DR</div>
-    <h2>Per-sample verification, not a better-looking generator, lets generated robot data scale</h2>
+    <div class="story">
+      <div>
+        <div class="kicker local" data-zh-copy="核心问题">The question</div>
+        <h2 class="local" data-zh-copy="换了环境，动作还对得上吗？">Does the same action still fit?</h2>
+        <p class="lead local" data-zh-copy="一段抓取视频看起来很真实，夹爪却可能晚了几帧才合上。我们逐段对照原视频，检查编辑是否完成，动作、物体和相机是否仍然一致。">A grasp can look convincing even when the fingers close several frames late. We check each edit against its source for changes in motion, object path and camera pose.</p>
+        <a href="#verifier" class="jump"><span class="local" data-zh-copy="查看筛选过程">See what the verifier catches</span><span data-icon="arrow"></span></a>
+      </div>
+      @@VIDEO_SECTION@@
+    </div>
+    <details class="fold"><summary class="local" data-zh-copy="论文概览图与研究动机">Paper overview and motivation</summary>
+    <div class="fig hero-teaser" id="teaser"><img loading="lazy" src="assets/img/teaser.jpg" alt="ManyWorlds-Dataset-81K: accepted re-renderings from many source datasets, rejected renders and policy success" width="2400" height="1260"><div class="figcap"><b>Plausible is not usable.</b> Globe: accepted re-renderings. Ring: source datasets (more than shown); each deck is one demonstration with some of its accepted worlds, and icons give their edit families. Bottom right: realistic renders that fail a Verifier check. Bottom left: RoboTwin policy success averaged over six test settings (see the final check below). <span class="muted">(Paper Fig. 1.)</span></div></div>
     <div class="tldr">
       <div class="card"><h3><span class="dot" style="background:var(--f-scene)"></span>The opportunity</h3><p>Robot policies need visual and embodiment diversity, but every teleoperated trajectory is recorded in one scene under one appearance. The same actions remain correct labels in many worlds that differ in background, lighting, materials, distractors, robot look and object appearance.</p></div>
       <div class="card"><h3><span class="dot" style="background:var(--bad)"></span>The catch</h3><p>Frozen video models preserve the robot and perform the edit in most cases, but fail often enough — swapped robots, drifting arms, floating objects, re-framed views, edits that never happen — that no generator can be trusted blindly. Similarity to the source rewards copies; holistic VLM judges are at chance; and the generator whose videos look the most real passes the fewest checks.</p></div>
       <div class="card"><h3><span class="dot" style="background:var(--ok)"></span>What we do</h3><p>ManyWorlds checks every render against its source with a <b>Verifier</b> whose bars are set on <b>known-answer reference videos</b> and tested once on fresh held-out samples. In an independent human audit, verification lowers the action-incompatible rate from <b>23.9% to 3.3%</b> and overall unusability from 21.3% to 7.2%. It releases {{nRel}} verified pairs from {{nSrcRel}} demonstrations over {{nEmb}} embodiments.</p></div>
     </div>
-  </div>
-</section>
-
-<section class="s" id="sources">
-  <div class="wrap">
-    <div class="kicker">Sources</div>
-    <h2>Source datasets, simulated and real</h2>
-    <p class="lead" id="src-lead"></p>
-    <h3 class="src-h">Simulated <span class="muted" id="src-sim-n"></span></h3>
-    <div class="src-grid" id="src-sim"></div>
-    <h3 class="src-h">Real <span class="muted" id="src-real-n"></span></h3>
-    <div class="src-grid" id="src-real"></div>
-  </div>
-</section>
-
-<section class="s alt" id="method">
-  <div class="wrap">
-    <div class="kicker">Method</div>
-    <h2>A training-free pipeline with a verifier at its core</h2>
-    <p class="lead">Four modules shared by every source, family and generator: an <b>Evidence Extractor</b>, a <b>Proposer</b>, a frozen <b>Generator</b> and a <b>Verifier</b>. Robot-specific information enters only through the Proposer and the Verifier, so the Generator can be exchanged. No generator is trained on robot data; adding an embodiment needs only a source adapter.</p>
-    <div class="fig"><img src="assets/img/pipeline.jpg" alt="ManyWorlds pipeline: Evidence Extractor, Proposer, frozen Generator and Verifier on one real Google Robot demonstration" loading="lazy" width="2400" height="1149">
-      <div class="figcap"><b>ManyWorlds releases a re-rendering only if every applicable check against its source passes.</b> One real Google Robot demonstration. (a) The Evidence Extractor segments the robot and object and tracks keypoints in the source video; this evidence conditions the Proposer and is the Verifier's reference. (b) The Proposer writes edit requests (one example per family) that keep camera, motion, timing and contacts. (c) The frozen Generator renders a candidate from the source video and the request; the recorded actions bypass generation unchanged. (d) The Verifier compares each candidate with its source using the preservation checks and the edit check. Four candidates pass all eight checks (blue: source gripper path); the scene render moved the camera and the lighting render changed nothing visible. A rejected candidate gets bounded new-seed retries and is otherwise discarded; missing evidence never counts as a pass. <span class="muted">(Paper Fig. 2.)</span></div>
-    </div>
-    <div class="grid g4 steps">
-      <div class="card"><span class="num" style="background:var(--f-scene)">1</span><h3>Evidence Extractor</h3><p>Runs once per demonstration and keeps the RGB video, recorded actions, frame indices and robot/object state. Calibrated recordings and simulators supply projections; otherwise SAM 3.1 segments the robot and the manipulated object (SAM 2.1 propagation as fallback) and CoWTracker tracks robot keypoints. Every signal carries its visibility, so real and simulated sources share one release interface.</p></div>
-      <div class="card"><span class="num" style="background:var(--f-material)">2</span><h3>Proposer</h3><p>Six families × three strengths (mild, moderate, strong) that change <i>different things</i>, plus compositions of two or three families ({{nCombo}} requests, {{nRelCombo}} released). Each request states the edit, what must stay (camera, motion, timing, contacts) and the yes/no question the edit makes true, and describes only robot structure visible in the source camera. Appearance requests come from 180 audited library texts; Qwen3.8-27B rewrites a hash-selected 30% for the visible scene. Width-changing object swaps are filtered.</p></div>
-      <div class="card"><span class="num" style="background:var(--f-lighting)">3</span><h3>Generator</h3><p>A frozen, four-step distilled <b>MiniMax-H3-turbo</b> reads the source RGB video and the edit text; the recorded actions bypass generation and remain the labels. No robot-specific fine-tuning. The Verifier chose this backbone, its source-video input and its step count. A rejected candidate gets up to two new seeds.</p></div>
-      <div class="card"><span class="num" style="background:var(--ok)">4</span><h3>Verifier</h3><p>Camera, robot-motion, object, ghost-part, start-state, temporal and exposure checks test preservation against the source; a side-by-side VLM checks that the edit was done. A candidate is released only if every applicable check passes, and missing evidence never counts as a pass. Robot-mask IoU, contact, background drift and a real-vs-sim style score are stored with every pair.</p></div>
-    </div>
-    <h3 style="margin-top:34px">Six world families, three strengths each</h3>
-    <p class="muted" style="margin:0 0 10px">The strengths change different things, not only the same thing by different amounts. Edits that would change the valid action (e.g. a grasped object of another width) are excluded.</p>
-    <div class="tbl-wrap"><table class="ftable" id="families"></table></div>
-    <h3 style="margin-top:28px">Compositional edits</h3>
-    <p class="muted">A request can change two or three families at once. {{nCombo}} such requests were rendered and {{nRelCombo}} released under the same checks. They are not a seventh family.</p>
-    <div class="ggrid" id="combo-grid"></div>
-  </div>
-</section>
-
-<section class="s fp-sec" id="fampipe">
-  <div class="wrap">
-    <div class="kicker">Families</div>
-    <h2>Six families, one pipeline</h2>
-    <p class="lead" id="fp-lead"></p>
-    <div class="fp-flow" id="fp-flow"></div>
-    <div class="fp-roles" id="fp-roles"></div>
-    <div class="fp-tabs" id="fp-tabs" role="tablist" aria-label="Edit family"></div>
-    <div id="fp-panels"></div>
-    <p class="note" id="fp-note"></p>
+    </details>
   </div>
 </section>
 
@@ -130,9 +117,9 @@
   <div class="wrap">
     <span class="ch-num">1</span>
     <div>
-      <p class="ch-q">What comes out</p>
+      <p class="ch-q local" data-zh-copy="视频里什么变了？">What changed in the video?</p>
       <p class="ch-a">Released pairs replay the recorded actions in a new world; rejected renders often look just as good.</p>
-      <div class="ch-toc"><a href="#gallery">Released samples</a><a href="#rejects">Rejected samples</a><a href="#ghost">Ghost arm</a></div>
+      <div class="ch-toc"><a href="#gallery">Released samples</a><a href="#rejects">Rejected samples</a><a href="#ghost">Ghost arm</a><a href="#method">Method</a><a href="#fampipe" class="local" data-zh-copy="六类编辑">Edit families</a></div>
     </div>
   </div>
 </div>
@@ -140,8 +127,8 @@
 <section class="s alt" id="gallery">
   <div class="wrap">
     <div class="kicker">Video gallery</div>
-    <h2>Released samples across embodiments and families</h2>
-    <p class="lead">Left: the source (frame-aligned). Right: the re-rendered world released with the <b>same recorded actions</b>. All samples are from the production run (H3-turbo, source-video track) and passed every Verifier check. Picked for variety from {{nRel}} released units.</p>
+    <h2 class="local" data-zh-copy="同一个动作，两段视频">One motion, two videos</h2>
+    <p class="lead local" data-zh-copy="左侧是原视频，右侧是通过检查的编辑版。这里的 70 个样例都沿用原始动作。">Compare the source on the left with a verified edit on the right. These 70 examples use the original actions.</p>
     <div class="filters" id="filters"></div>
     <div class="gcount" id="gcount"></div>
     <div class="ggrid" id="ggrid"></div>
@@ -152,7 +139,7 @@
 <section class="s" id="rejects">
   <div class="wrap">
     <div class="kicker">What the verifier rejects</div>
-    <h2>Failures are frequent, varied, and often subtle</h2>
+    <h2 class="local" data-zh-copy="哪些编辑会出错">Where the edit goes wrong</h2>
     <p class="lead">Among the {{nRej}} units the Verifier rejected, {{pRejMot}}% let the robot motion drift, {{pRejCam}}% change the camera view, {{pRejTemp}}% flicker or jitter, {{pRejEdit}}% miss the requested edit, {{pRejStart}}% start with the task partly done, {{pRejGhost}}% add or lose an arm part and {{pRejObj}}% move the manipulated object off its path. These are real rejected renders from the same run.</p>
     <div class="ggrid" id="rgrid" style="margin-top:26px"></div>
   </div>
@@ -160,13 +147,57 @@
 
 <section class="s alt" id="ghost">
   <div class="wrap">
-    <div class="kicker">Finding · the prompt must match what the camera sees</div>
-    <h2>Describing an arm the camera never sees makes the generator draw it</h2>
-    <p class="lead">RoboTwin head cameras see only one arm of a two-arm robot in <b>981 of 1,500</b> sources. With both arms in the robot description, H3 adds the missing arm — often a smeared ghost at the image border that follows no recorded action. Such renders are wrong labels, yet they <b>pass every preservation check</b>, because keypoint checks score only points visible in the source. ManyWorlds derives the description from per-arm keypoint visibility; with the same seed and edit the ghost disappears.</p>
+    <div class="kicker local" data-zh-copy="可见性">Visibility</div>
+    <h2 class="local" data-zh-copy="为什么画面里多了一条手臂？">An extra arm appears in the frame</h2>
+    <details class="fold"><summary class="local" data-zh-copy="查看多余机械臂案例">Inspect the extra-arm failure</summary><p class="lead">RoboTwin head cameras see only one arm of a two-arm robot in <b>981 of 1,500</b> sources. With both arms in the robot description, H3 adds the missing arm — often a smeared ghost at the image border that follows no recorded action. Such renders are wrong labels, yet they <b>pass every preservation check</b>, because keypoint checks score only points visible in the source. ManyWorlds derives the description from per-arm keypoint visibility; with the same seed and edit the ghost disappears.</p>
     <div class="ghost">
       <div class="fig" style="margin-top:0"><img src="assets/img/ghost_arm.jpg" alt="Ghost arm: source, both arms described, visible arm only" loading="lazy" width="860" height="657"><div class="figcap">Figure from the paper. Top: source; middle: both arms described; bottom: visible arm only (same seed and edit).</div></div>
       <div class="gvids" id="gvids"></div>
     </div>
+</details>
+  </div>
+</section>
+
+<section class="s alt" id="method">
+  <div class="wrap">
+    <div class="kicker">Method</div>
+    <h2 class="local" data-zh-copy="如何保留动作标签">How we keep the action labels</h2>
+    <p class="lead local" data-zh-copy="视频生成模型只接收原视频和文字请求。每一帧的动作标签都取自对应的原始帧。">The video model sees the original footage and a text request. It never sees the actions. Each generated frame inherits its label from the corresponding source frame.</p>
+    <div class="fig"><img src="assets/img/pipeline.jpg" alt="ManyWorlds pipeline: Evidence Extractor, Proposer, frozen Generator and Verifier on one real Google Robot demonstration" loading="lazy" width="2400" height="1149">
+      <div class="figcap"><b>ManyWorlds releases a re-rendering only if every applicable check against its source passes.</b> One real Google Robot demonstration. (a) The Evidence Extractor segments the robot and object and tracks keypoints in the source video; this evidence conditions the Proposer and is the Verifier's reference. (b) The Proposer writes edit requests (one example per family) that keep camera, motion, timing and contacts. (c) The frozen Generator renders a candidate from the source video and the request; the recorded actions bypass generation unchanged. (d) The Verifier compares each candidate with its source using the preservation checks and the edit check. Four candidates pass all eight checks (blue: source gripper path); the scene render moved the camera and the lighting render changed nothing visible. A rejected candidate gets bounded new-seed retries and is otherwise discarded; missing evidence never counts as a pass. <span class="muted">(Paper Fig. 2.)</span></div>
+    </div>
+    <details class="fold"><summary class="local" data-zh-copy="四个模块如何工作">Inside the four modules</summary>
+    <div class="grid g4 steps">
+      <div class="card"><span class="num" style="background:var(--f-scene)">1</span><h3>Evidence Extractor</h3><p>Runs once per demonstration and keeps the RGB video, recorded actions, frame indices and robot/object state. Calibrated recordings and simulators supply projections; otherwise SAM 3.1 segments the robot and the manipulated object (SAM 2.1 propagation as fallback) and CoWTracker tracks robot keypoints. Every signal carries its visibility, so real and simulated sources share one release interface.</p></div>
+      <div class="card"><span class="num" style="background:var(--f-material)">2</span><h3>Proposer</h3><p>Six families × three strengths (mild, moderate, strong) that change <i>different things</i>, plus compositions of two or three families ({{nCombo}} requests, {{nRelCombo}} released). Each request states the edit, what must stay (camera, motion, timing, contacts) and the yes/no question the edit makes true, and describes only robot structure visible in the source camera. Appearance requests come from 180 audited library texts; Qwen3.8-27B rewrites a hash-selected 30% for the visible scene. Width-changing object swaps are filtered.</p></div>
+      <div class="card"><span class="num" style="background:var(--f-lighting)">3</span><h3>Generator</h3><p>A frozen, four-step distilled <b>MiniMax-H3-turbo</b> reads the source RGB video and the edit text; the recorded actions bypass generation and remain the labels. No robot-specific fine-tuning. The Verifier chose this backbone, its source-video input and its step count. A rejected candidate gets up to two new seeds.</p></div>
+      <div class="card"><span class="num" style="background:var(--ok)">4</span><h3>Verifier</h3><p>Camera, robot-motion, object, ghost-part, start-state, temporal and exposure checks test preservation against the source; a side-by-side VLM checks that the edit was done. A candidate is released only if every applicable check passes, and missing evidence never counts as a pass. Robot-mask IoU, contact, background drift and a real-vs-sim style score are stored with every pair.</p></div>
+    </div>
+    </details>
+    <details class="fold"><summary class="local" data-zh-copy="编辑强度与组合">Edit strengths and combinations</summary>
+    <h3 style="margin-top:34px">Six world families, three strengths each</h3>
+    <p class="muted" style="margin:0 0 10px">The strengths change different things, not only the same thing by different amounts. Edits that would change the valid action (e.g. a grasped object of another width) are excluded.</p>
+    <div class="tbl-wrap"><table class="ftable" id="families"></table></div>
+    <h3 style="margin-top:28px">Compositional edits</h3>
+    <p class="muted">A request can change two or three families at once. {{nCombo}} such requests were rendered and {{nRelCombo}} released under the same checks. They are not a seventh family.</p>
+    <div class="ggrid" id="combo-grid"></div>
+
+    </details>
+  </div>
+</section>
+
+<section class="s fp-sec" id="fampipe">
+  <div class="wrap">
+    <div class="kicker">Families</div>
+    <h2>Six families, one pipeline</h2>
+    <p class="lead" id="fp-lead"></p>
+    <details class="fold"><summary class="local" data-zh-copy="生成流程和各模型的分工">Pipeline and model roles</summary>
+    <div class="fp-flow" id="fp-flow"></div>
+    <div class="fp-roles" id="fp-roles"></div>
+    </details>
+    <div class="fp-tabs" id="fp-tabs" role="tablist" aria-label="Edit family"></div>
+    <div id="fp-panels"></div>
+    <p class="note" id="fp-note"></p>
   </div>
 </section>
 
@@ -174,7 +205,7 @@
   <div class="wrap">
     <span class="ch-num">2</span>
     <div>
-      <p class="ch-q">Why trust the Verifier</p>
+      <p class="ch-q local" data-zh-copy="筛选效果如何？">How well does screening work?</p>
       <p class="ch-a">Human review finds 23.9% of unverified candidates action-incompatible, and 3.3% of verified ones.</p>
       <div class="ch-toc"><a href="#verifier">Eight checks</a><a href="#v-ref">Reference videos</a><a href="#v-human">Human audit</a><a href="#v-agree">Judge agreement</a><a href="#v-checks">Check ablations</a><a href="#v-audit">Model audit</a></div>
     </div>
@@ -184,11 +215,12 @@
 <section class="s" id="verifier">
   <div class="wrap">
     <div class="kicker">Verifier</div>
-    <h2>Eight gated checks, each validated before it is trusted</h2>
-    <p class="lead">Preservation requires the geometry of the camera, robot and object to match the source; transformation requires a change inside the region the family should edit. A copy of the source satisfies the first and fails the second, so <b>no similarity score can verify a sample</b>. Every check is measured on geometry and accepted only after it gives the right answer on reference videos whose answer is known.</p>
+    <h2 class="local" data-zh-copy="发布前的八项检查">Eight checks before release</h2>
+    <p class="lead local" data-zh-copy="原封不动地复制视频也能保持动作一致，却没有完成编辑。验证器同时检查该变的部分和应保持不变的部分。">A near-copy can preserve motion perfectly while ignoring the request. The verifier checks both what must change and what must stay fixed.</p>
     <div class="checks" id="checks"></div>
     <p class="note" id="checks-note"></p>
 
+    <details class="fold"><summary class="local" data-zh-copy="校准视频、局限与其他指标">Calibration videos, limitations and additional metrics</summary>
     <div class="contrast" id="v-ref">
       <div class="card">
         <h3>Known-answer reference videos</h3>
@@ -205,9 +237,20 @@
       </div>
     </div>
 
+
+    </details>
+<aside class="timing">
+      <span data-icon="clock"></span>
+      <div><h3 class="local" data-zh-copy="动作的时机也要对">Timing matters, too</h3>
+      <p class="local" data-zh-copy="一段视频可以很流畅，机械臂却整体慢了几帧。在已发布的 80,894 对视频中，整段检查标出 3,726 对，短窗口又标出 5,998 对。这些样本需要复核，不能据此推算错误率。复核没有改变原有发布结果。">A smooth lift can still start late. A separate timing audit flagged 3,726 of 80,894 released pairs across the whole clip and 5,998 more in short windows. These are review candidates. The audit leaves the release unchanged.</p>
+<!--PUBLIC-->
+      <p class="local" data-zh-copy="若有逐帧实测的夹爪开度，还可以专门检查手指开合。独立的仿真回放测试中，这项检查在 468 个错时样本中检出 186 个，也误标了 780 个正常编辑中的 18 个。真机视频上的表现仍待验证。">With measured finger opening, we can also look for mistimed grasps. In held-out simulator replays, this check flagged 186 of 468 imposed shifts and 18 of 780 intact edits. Its accuracy on real videos remains unknown.</p>
+      <a class="jump" href="https://github.com/Suchenl/ManyWorlds/blob/main/docs/TIMING.md"><span class="local" data-zh-copy="运行两种时序复核">Run both timing checks</span><span data-icon="arrow"></span></a><!--/PUBLIC--></div>
+    </aside>
     <h3 id="v-human" style="margin-top:40px">Human audit</h3>
     <p class="tk">Verification lowers the human-judged action-incompatible rate from 23.9% to 3.3%, and overall unusability from 21.3% to 7.2%.</p>
     <p>On sources disjoint from development, reviewers answer four fixed questions per video: action compatibility, start-state leakage, edit completion and overall usability. A primary reviewer labels 100 stratified videos, 60 of them verified, and a second reviewer independently labels 40. With design weights, the action-incompatible rate falls from <b>23.9%</b> for unverified candidates to <b>3.3%</b> for verified ones, and overall unusability from 21.3% to 7.2%. Reviewers agree closely on action compatibility (κ = 0.92) but not on edit completion or overall usability (κ = 0.26); 10.6% of verified videos remain strictly incomplete edits.</p>
+    <details class="fold"><summary class="local" data-zh-copy="评审一致性、逐项消融与模型审核">Reviewer agreement, individual checks and model audit</summary>
     <h3 id="v-agree" style="margin-top:40px">How well do the judges agree?</h3>
     <p class="tk">Verifier–reviewer agreement on overall usability (κ 0.39) is on par with the best model judge (0.42) and above the agreement between two reviewers (0.26).</p>
     <div class="tbl-wrap"><table class="t" id="agree" data-keep="5">
@@ -265,6 +308,8 @@
     <p id="audit-lead"></p>
     <p class="note" id="audit-note"></p>
     </details>
+
+    </details>
   </div>
 </section>
 
@@ -272,8 +317,8 @@
   <div class="wrap">
     <span class="ch-num">3</span>
     <div>
-      <p class="ch-q">Why this generator and these settings</p>
-      <p class="ch-a">The generator is chosen by what passes, not by looks: MiniMax-H3 passes both the motion and the edit checks on 63.0% of units, the most realistic-looking generator on 13.0%.</p>
+      <p class="ch-q local" data-zh-copy="选择视频生成模型">Choosing a video model</p>
+      <p class="ch-a local" data-zh-copy="MiniMax-H3 同时通过动作和编辑检查的比例为 63%，视觉效果最逼真的 RoboTransfer 为 13%。">MiniMax-H3 passed both the motion and edit checks on 63% of requests. RoboTransfer looked the most realistic and passed on 13%.</p>
       <div class="ch-toc"><a href="#benchmark">Generator comparison</a><a href="#ablations">Component ablations</a><a href="#design">Design choices</a></div>
     </div>
   </div>
@@ -282,8 +327,8 @@
 <section class="s dark" id="benchmark">
   <div class="wrap">
     <div class="kicker">Which generator?</div>
-    <h2>The most realistic-looking generator is among the least usable</h2>
-    <p class="lead">The Generator is exchangeable, so the Verifier chooses it rather than the eye. Four systems render the same 200 RoboCasa source/request units from their native inputs: the robot-trained RoboTransfer looks the most like real footage but passes only 13.0%; Cosmos-Transfer2.5 keeps the motion most often (85.0%) but often ignores the edit; only MiniMax-H3 does both (63.0%). The videos fix one unit and compare systems. Top row: the source-video track (the model sees the source video or controls derived from it). Bottom row: the action track (the model sees only the robot motion rendered from recorded joint states). All panels are frame-aligned to the source; the verdicts in the table come from the scored RoboCasa pilot, not from these examples.</p>
+    <h2 class="local" data-zh-copy="哪个模型既能保留运动，又能完成编辑？">Which model preserves the motion and makes the edit?</h2>
+    <p class="lead local" data-zh-copy="四个系统处理同样的 200 个 RoboCasa 请求，MiniMax-H3 在其中 63% 同时通过动作和编辑检查。上排从原视频出发，下排用记录的关节状态渲染机器人运动。">Four systems, 200 RoboCasa requests. The top row uses source video inputs. The bottom row starts with robot motion rendered from joint states.</p>
     <div class="btabs" id="btabs"></div>
     <div class="bstage" id="bstage"></div>
     <div class="bcap" id="bcap"></div>
@@ -292,6 +337,7 @@
     <div class="tbl-wrap"><table class="t" id="bench-main"></table></div>
     <p class="note" id="bench-main-cap"></p>
 
+    <details class="fold"><summary class="local" data-zh-copy="生成器训练和吞吐量">Generator training and throughput</summary>
     <div class="findings" id="findings"></div>
 
     <div class="grid g2" style="margin-top:34px">
@@ -308,14 +354,16 @@
     </details>
       </div>
     </div>
+
+    </details>
   </div>
 </section>
 
 <section class="s" id="ablations">
   <div class="wrap">
     <div class="kicker">Ablations</div>
-    <h2>What each component of the pipeline contributes</h2>
-    <p class="lead" id="abl-lead"></p>
+    <h2 class="local" data-zh-copy="去掉一个环节，结果会怎样？">What changes when we remove a step?</h2>
+    <details class="fold"><summary class="local" data-zh-copy="查看消融研究">Explore the ablations</summary><p class="lead" id="abl-lead"></p>
     <div class="abl-list" id="abl-cards"></div>
     <div class="abl-pending" id="abl-pending"></div>
     <p class="note" id="abl-note"></p>
@@ -325,6 +373,7 @@
     <p class="note" id="ablation-cap"></p>
     <div class="callout" id="edit-gate-note"></div>
     <div class="fig abl-fig" id="abl-thr-fig"><img src="assets/img/abl_thresholds.png" alt="Threshold sensitivity of the camera, motion, object and edit bars" loading="lazy" width="1444" height="412"><div class="figcap"><b>Threshold sensitivity.</b> Each release bar is moved with the others fixed (vertical line: released bar). Reference positives pass and negatives rejected, usable kept and unusable rejected on the 120 model labels (Claude Opus 5.5), and production release.</div></div>
+</details>
   </div>
 </section>
 
@@ -332,7 +381,7 @@
   <div class="wrap">
     <span class="ch-num">4</span>
     <div>
-      <p class="ch-q">What is released</p>
+      <p class="ch-q local" data-zh-copy="数据集内容">Inside the dataset</p>
       <p class="ch-a">{{nRel}} verified video–action pairs from {{nSrcRel}} source trajectories over {{nEmb}} embodiments, in LeRobot v2.1 format.</p>
       <div class="ch-toc"><a href="#release">Release statistics</a><a href="#dataset-format">Format and comparison</a><a href="#coverage-card">Check coverage</a></div>
     </div>
@@ -361,9 +410,12 @@
         </details>
       </div>
     </div>
+    <details class="fold"><summary class="local" data-zh-copy="候选视频被拒的原因">Why candidates were rejected</summary>
     <div class="tbl-wrap"><table class="t" id="failmodes"></table></div>
     <p class="note" id="failmodes-cap"></p>
-    <div class="grid g2" id="dataset-format" style="margin-top:26px">
+
+    </details>
+<div class="grid g2" id="dataset-format" style="margin-top:26px">
       <div class="card">
         <h3>Format: LeRobot v2.1</h3>
         <p>One dataset per action space, one episode per pair, plus a converter to robomimic-style HDF5. Each generated frame maps to its source frame; the episode stores the recorded actions and states at that frame with the original timestamp (for state-only sources — RoboTwin, ARX5, RH20T — the action is the next state).</p>
@@ -382,12 +434,30 @@ meta/     source trajectory id · request (family, strength, text, yes/no questi
         <p class="note" id="dcompare-cap"></p>
       </div>
     </div>
+    <details class="fold"><summary class="local" data-zh-copy="检测覆盖率和发布分层">Check coverage and release tiers</summary>
     <div class="card" id="coverage-card" style="margin-top:22px">
       <h3>Check coverage and release tiers</h3>
       <p id="coverage-lead"></p>
       <div class="tbl-wrap"><table class="t" id="coverage" data-keep="-3"></table></div>
       <p class="note" id="coverage-cap"></p>
     </div>
+
+    </details>
+  </div>
+</section>
+
+<section class="s" id="sources">
+  <div class="wrap">
+    <div class="kicker">Sources</div>
+    <h2 class="local" data-zh-copy="演示数据来自哪里">Where the demonstrations came from</h2>
+    <p class="lead" id="src-lead"></p>
+    <details class="fold"><summary class="local" data-zh-copy="浏览 26 个来源数据集">Browse the 26 source collections</summary>
+    <h3 class="src-h">Simulated <span class="muted" id="src-sim-n"></span></h3>
+    <div class="src-grid" id="src-sim"></div>
+    <h3 class="src-h">Real <span class="muted" id="src-real-n"></span></h3>
+    <div class="src-grid" id="src-real"></div>
+
+    </details>
   </div>
 </section>
 
@@ -395,7 +465,7 @@ meta/     source trajectory id · request (family, strength, text, yes/no questi
   <div class="wrap">
     <span class="ch-num">5</span>
     <div>
-      <p class="ch-q">Does the data train better policies</p>
+      <p class="ch-q local" data-zh-copy="这些编辑能提高策略成功率吗？">Do the edits help policies learn?</p>
       <p class="ch-a">With the recorded actions held fixed, Verified data beat same-pool Unverified data in simulation (38.3% vs. 29.2% on average) and on a real robot (45.0% vs. 35.6% under unseen shifts).</p>
       <div class="ch-toc"><a href="#p-sim">Simulation</a><a href="#p-simvids">Sim rollouts</a><a href="#p-real">Real robot</a><a href="#p-rollouts">Real rollouts</a></div>
     </div>
@@ -404,9 +474,10 @@ meta/     source trajectory id · request (family, strength, text, yes/no questi
 
 <section class="s" id="policy">
   <div class="wrap">
-    <div class="kicker">A final check · policies trained on the data</div>
-    <h2>Verified data also train better policies</h2>
-    <p class="lead">As a last, downstream check we train policies on the data, in simulation and on a real robot, with the recorded actions held fixed. These results complement the audits above.</p>
+    <div class="kicker local" data-zh-copy="下游策略评估">Policy evaluation</div>
+    <h2 class="local" data-zh-copy="机器人能完成多少次任务？">How often does the robot succeed?</h2>
+    <p class="lead local" data-zh-copy="对比训练数据经过筛选和未经筛选的策略。切换仿真与真机试验，或在下方查看完整结果。">Compare policies trained on verified and unverified videos. Switch between simulator episodes and physical trials, or inspect the full results below.</p>
+    <div id="policy-plot" class="no-i18n"></div>
     <div class="card pcard" style="margin-top:22px">
         <h3 id="p-sim">Simulation: RoboTwin 2.0</h3>
         <p class="tk">Over six evaluation settings Verified averages 38.3%, same-pool Unverified 29.2% and 2D augmentation 29.8%.</p>
@@ -431,11 +502,11 @@ meta/     source trajectory id · request (family, strength, text, yes/no questi
         <h4 class="rt-h" id="p-simvids">RoboTwin rollouts: same test episode, three training sets</h4>
         <div class="rvids rt2">
           <!--RT_CLIPS-->
-          <figure><div class="sv"><video controls muted loop playsinline preload="none" poster="assets/media/robotwin/clean_pick_dual_bottles.jpg" src="assets/media/robotwin/clean_pick_dual_bottles.mp4"></video><span class="sl p3-0">Source · ✗ fail</span><span class="sl p3-1">Unverified · ✗ fail</span><span class="sl p3-2">Verified · ✓ success</span></div><figcaption><b>Clean</b> · pick up both bottles</figcaption></figure>
-          <figure><div class="sv"><video controls muted loop playsinline preload="none" poster="assets/media/robotwin/light_beat_block_hammer.jpg" src="assets/media/robotwin/light_beat_block_hammer.mp4"></video><span class="sl p3-0">Source · ✗ fail</span><span class="sl p3-1">Unverified · ✗ fail</span><span class="sl p3-2">Verified · ✓ success</span></div><figcaption><b>Lighting</b> · beat the block with the hammer</figcaption></figure>
-          <figure><div class="sv"><video controls muted loop playsinline preload="none" poster="assets/media/robotwin/e5bg_beat_block_hammer.jpg" src="assets/media/robotwin/e5bg_beat_block_hammer.mp4"></video><span class="sl p3-0">Source · ✗ fail</span><span class="sl p3-1">Unverified · ✓ success</span><span class="sl p3-2">Verified · ✓ success</span></div><figcaption><b>New background</b> · beat the block with the hammer</figcaption></figure>
-          <figure><div class="sv"><video controls muted loop playsinline preload="none" poster="assets/media/robotwin/e5app_lift_pot.jpg" src="assets/media/robotwin/e5app_lift_pot.mp4"></video><span class="sl p3-0">Source · ✗ fail</span><span class="sl p3-1">Unverified · ✓ success</span><span class="sl p3-2">Verified · ✓ success</span></div><figcaption><b>New robot look</b> · lift the pot</figcaption></figure>
-          <figure><div class="sv"><video controls muted loop playsinline preload="none" poster="assets/media/robotwin/randomized_click_bell.jpg" src="assets/media/robotwin/randomized_click_bell.mp4"></video><span class="sl p3-0">Source · ✗ fail</span><span class="sl p3-1">Unverified · ✓ success</span><span class="sl p3-2">Verified · ✓ success</span></div><figcaption><b>Mixed</b> · click the bell</figcaption></figure>
+          <figure><div class="sv"><video controls muted loop playsinline preload="none" data-manual="1" data-poster="assets/media/robotwin/clean_pick_dual_bottles.jpg" src="assets/media/robotwin/clean_pick_dual_bottles.mp4"></video><span class="sl p3-0">Source · ✗ fail</span><span class="sl p3-1">Unverified · ✗ fail</span><span class="sl p3-2">Verified · ✓ success</span></div><figcaption><b>Clean</b> · pick up both bottles</figcaption></figure>
+          <figure><div class="sv"><video controls muted loop playsinline preload="none" data-manual="1" data-poster="assets/media/robotwin/light_beat_block_hammer.jpg" src="assets/media/robotwin/light_beat_block_hammer.mp4"></video><span class="sl p3-0">Source · ✗ fail</span><span class="sl p3-1">Unverified · ✗ fail</span><span class="sl p3-2">Verified · ✓ success</span></div><figcaption><b>Lighting</b> · beat the block with the hammer</figcaption></figure>
+          <figure><div class="sv"><video controls muted loop playsinline preload="none" data-manual="1" data-poster="assets/media/robotwin/e5bg_beat_block_hammer.jpg" src="assets/media/robotwin/e5bg_beat_block_hammer.mp4"></video><span class="sl p3-0">Source · ✗ fail</span><span class="sl p3-1">Unverified · ✓ success</span><span class="sl p3-2">Verified · ✓ success</span></div><figcaption><b>New background</b> · beat the block with the hammer</figcaption></figure>
+          <figure><div class="sv"><video controls muted loop playsinline preload="none" data-manual="1" data-poster="assets/media/robotwin/e5app_lift_pot.jpg" src="assets/media/robotwin/e5app_lift_pot.mp4"></video><span class="sl p3-0">Source · ✗ fail</span><span class="sl p3-1">Unverified · ✓ success</span><span class="sl p3-2">Verified · ✓ success</span></div><figcaption><b>New robot look</b> · lift the pot</figcaption></figure>
+          <figure><div class="sv"><video controls muted loop playsinline preload="none" data-manual="1" data-poster="assets/media/robotwin/randomized_click_bell.jpg" src="assets/media/robotwin/randomized_click_bell.mp4"></video><span class="sl p3-0">Source · ✗ fail</span><span class="sl p3-1">Unverified · ✓ success</span><span class="sl p3-2">Verified · ✓ success</span></div><figcaption><b>Mixed</b> · click the bell</figcaption></figure>
           <!--/RT_CLIPS-->
         </div>
         <p class="note">Diffusion Policy, training seed 0, head camera (the policy input), real time. Each clip replays one test episode of the paper evaluation (same scene seed) for the policies trained on Source data, on Unverified data and on Verified data (Unverified and Verified are drawn from the same candidate pool); a failed rollout runs to the 400-step limit. We show episodes where Source fails and Verified succeeds and the outcome is visible from the head camera; success rates over all episodes are in the table above. Strong light is not shown because that setting redraws the light at every step, so its clips flicker.</p>
@@ -455,10 +526,10 @@ meta/     source trajectory id · request (family, strength, text, yes/no questi
         <p class="note">Success (%), 60 trials per cell (2 tasks × 10 trials × 3 policies).</p>
         <h4 class="rt-h" id="p-rollouts">Real rollouts: π0.5 trained on 2D Aug + Verified data</h4>
         <div class="rvids">
-          <figure><video controls muted loop playsinline preload="none" poster="assets/media/real/clean_stack.jpg" src="assets/media/real/clean_stack.mp4"></video><figcaption>Clean scene, as in the demonstrations; one grasp per block.</figcaption></figure>
-          <figure><video controls muted loop playsinline preload="none" poster="assets/media/real/flashlight_cups.jpg" src="assets/media/real/flashlight_cups.mp4"></video><figcaption>Phone flashlight and two paper cups; one grasp per block.</figcaption></figure>
-          <figure><video controls muted loop playsinline preload="none" poster="assets/media/real/flashlight_regrasp.jpg" src="assets/media/real/flashlight_regrasp.mp4"></video><figcaption>Phone flashlight beside the blocks; two missed grasps, then recovery.</figcaption></figure>
-          <figure><video controls muted loop playsinline preload="none" poster="assets/media/real/black_table.jpg" src="assets/media/real/black_table.mp4"></video><figcaption>New background: black table instead of the blue cloth; one grasp per block.</figcaption></figure>
+          <figure><video controls muted loop playsinline preload="none" data-manual="1" data-poster="assets/media/real/clean_stack.jpg" src="assets/media/real/clean_stack.mp4"></video><figcaption>Clean scene, as in the demonstrations; one grasp per block.</figcaption></figure>
+          <figure><video controls muted loop playsinline preload="none" data-manual="1" data-poster="assets/media/real/flashlight_cups.jpg" src="assets/media/real/flashlight_cups.mp4"></video><figcaption>Phone flashlight and two paper cups; one grasp per block.</figcaption></figure>
+          <figure><video controls muted loop playsinline preload="none" data-manual="1" data-poster="assets/media/real/flashlight_regrasp.jpg" src="assets/media/real/flashlight_regrasp.mp4"></video><figcaption>Phone flashlight beside the blocks; two missed grasps, then recovery.</figcaption></figure>
+          <figure><video controls muted loop playsinline preload="none" data-manual="1" data-poster="assets/media/real/black_table.jpg" src="assets/media/real/black_table.mp4"></video><figcaption>New background: black table instead of the blue cloth; one grasp per block.</figcaption></figure>
         </div>
         <p class="note">Rollouts: π0.5 trained on 2D Aug + Verified data stacking blocks, first in a clean scene, then next to a phone flashlight (a point light) and paper cups absent from the demonstrations, and finally on a black table instead of the blue cloth. Left: base camera; right: wrist camera; 4× speed.</p>
     </div>
@@ -468,16 +539,19 @@ meta/     source trajectory id · request (family, strength, text, yes/no questi
 <section class="s alt" id="bibtex">
   <div class="wrap">
     <div class="kicker">Citation</div>
+    <!--PUBLIC--><div class="paper-link">@@PAPER_BUTTONS@@</div><!--/PUBLIC-->
     <h2>BibTeX</h2>
     <div class="bib"><button class="copy" data-copy="#bibtext">Copy</button><pre class="code" id="bibtext"></pre></div>
   </div>
 </section>
 
+</main>
+<dialog id="viewer" class="no-i18n" aria-label="Media viewer"><button id="close-view" aria-label="Close" data-label-en="Close" data-label-zh="关闭" data-icon="close"></button><div class="content"></div></dialog>
 <footer>
   <div class="wrap">
     <!--PUBLIC--><span>ManyWorlds · <a href="https://github.com/Suchenl/ManyWorlds">GitHub</a> · <a href="https://huggingface.co/datasets/Suchenl/ManyWorlds-81K">Hugging Face</a> · <a href="https://modelscope.cn/datasets/suchenl/ManyWorlds-81K">ModelScope</a></span><!--/PUBLIC-->
     <!--ANON--><span>Anonymous CVPR 2027 supplementary material. All numbers follow the submitted paper.</span><!--/ANON-->
-    <span id="built"></span>
+    <a href="#top" class="jump"><span class="local" data-zh-copy="返回顶部">Back to top</span><span data-icon="up"></span></a><span id="built" hidden></span>
   </div>
 </footer>
 
