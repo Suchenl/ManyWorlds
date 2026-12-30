@@ -1,0 +1,1416 @@
+{
+  "version": 1,
+  "dataset": "agibot",
+  "source_set": "w4b_extra",
+  "tier": "broad",
+  "module": "manyworlds.bench.sources_extra.agibot",
+  "description": "AgiBot World Beta real-robot sources (gt_kind = calibrated), AgiBot G1 with parallel grippers.",
+  "strata": {},
+  "episodes": [
+    {
+      "task_id": "602",
+      "episode": 824285,
+      "tar": "${MANYWORLDS_DATA}/agibot_world/AgiBotWorld-Beta/observations/602/818382-828401.tar",
+      "task_name": "Restock the hanging basket area",
+      "slice_has_video_for_task": false,
+      "members": {
+        "824285/videos/head_color.mp4": [
+          47739903488,
+          37192850
+        ],
+        "824285/videos/head_right_fisheye_color.mp4": [
+          47777097216,
+          2692595
+        ],
+        "824285/videos/hand_left_color.mp4": [
+          47779790336,
+          24390585
+        ],
+        "824285/videos/hand_right_color.mp4": [
+          47804181504,
+          21895193
+        ],
+        "824285/videos/back_left_fisheye_color.mp4": [
+          47826077696,
+          1155675
+        ],
+        "824285/videos/back_right_fisheye_color.mp4": [
+          47827234304,
+          1408093
+        ],
+        "824285/videos/head_left_fisheye_color.mp4": [
+          47828643328,
+          2079435
+        ],
+        "824285/videos/head_center_fisheye_color.mp4": [
+          47830723584,
+          2170140
+        ]
+      },
+      "cameras": [
+        "back_left_fisheye_color",
+        "back_right_fisheye_color",
+        "hand_left_color",
+        "hand_right_color",
+        "head_center_fisheye_color",
+        "head_color",
+        "head_left_fisheye_color",
+        "head_right_fisheye_color"
+      ],
+      "domain": "agibot",
+      "rank": 0,
+      "source_id": "agibot-t602-ep824285-head",
+      "episode_key": "602/824285"
+    },
+    {
+      "task_id": "596",
+      "episode": 824306,
+      "tar": "${MANYWORLDS_DATA}/agibot_world/AgiBotWorld-Beta/observations/596/818214-843026.tar",
+      "task_name": "Place the inner pot with rice into the rice cooker to cook.",
+      "slice_has_video_for_task": false,
+      "members": {
+        "824306/videos/head_color.mp4": [
+          42238199808,
+          22216533
+        ],
+        "824306/videos/head_right_fisheye_color.mp4": [
+          42260417024,
+          2271420
+        ],
+        "824306/videos/hand_left_color.mp4": [
+          42262689280,
+          18291305
+        ],
+        "824306/videos/hand_right_color.mp4": [
+          42280981504,
+          15137410
+        ],
+        "824306/videos/back_left_fisheye_color.mp4": [
+          42296119808,
+          2859305
+        ],
+        "824306/videos/back_right_fisheye_color.mp4": [
+          42298979840,
+          2779798
+        ],
+        "824306/videos/head_left_fisheye_color.mp4": [
+          42301760512,
+          2278375
+        ],
+        "824306/videos/head_center_fisheye_color.mp4": [
+          42304039424,
+          2212510
+        ]
+      },
+      "cameras": [
+        "back_left_fisheye_color",
+        "back_right_fisheye_color",
+        "hand_left_color",
+        "hand_right_color",
+        "head_center_fisheye_color",
+        "head_color",
+        "head_left_fisheye_color",
+        "head_right_fisheye_color"
+      ],
+      "domain": "agibot",
+      "rank": 1,
+      "source_id": "agibot-t596-ep824306-head",
+      "episode_key": "596/824306"
+    },
+    {
+      "task_id": "695",
+      "episode": 861102,
+      "tar": "${MANYWORLDS_DATA}/agibot_world/AgiBotWorld-Beta/observations/695/857968-865360.tar",
+      "task_name": "Turn on the fan",
+      "slice_has_video_for_task": false,
+      "members": {
+        "861102/videos/head_right_fisheye_color.mp4": [
+          1825210880,
+          1175675
+        ],
+        "861102/videos/head_center_fisheye_color.mp4": [
+          1826387456,
+          1181604
+        ],
+        "861102/videos/back_left_fisheye_color.mp4": [
+          1827569664,
+          971081
+        ],
+        "861102/videos/hand_left_color.mp4": [
+          1828541440,
+          10554142
+        ],
+        "861102/videos/head_left_fisheye_color.mp4": [
+          1839096320,
+          1501933
+        ],
+        "861102/videos/hand_right_color.mp4": [
+          1840599040,
+          16334817
+        ],
+        "861102/videos/head_color.mp4": [
+          1856934400,
+          19906320
+        ],
+        "861102/videos/back_right_fisheye_color.mp4": [
+          1876841472,
+          1421150
+        ]
+      },
+      "cameras": [
+        "back_left_fisheye_color",
+        "back_right_fisheye_color",
+        "hand_left_color",
+        "hand_right_color",
+        "head_center_fisheye_color",
+        "head_color",
+        "head_left_fisheye_color",
+        "head_right_fisheye_color"
+      ],
+      "domain": "agibot",
+      "rank": 2,
+      "source_id": "agibot-t695-ep861102-head",
+      "episode_key": "695/861102"
+    },
+    {
+      "task_id": "547",
+      "episode": 842199,
+      "tar": "${MANYWORLDS_DATA}/agibot_world/AgiBotWorld-Beta/observations/547/841003-845406.tar",
+      "task_name": "Sort light and dark clothes",
+      "slice_has_video_for_task": false,
+      "members": {
+        "842199/videos/head_right_fisheye_color.mp4": [
+          22414946816,
+          2128045
+        ],
+        "842199/videos/head_center_fisheye_color.mp4": [
+          22417075712,
+          2171102
+        ],
+        "842199/videos/back_left_fisheye_color.mp4": [
+          22419247616,
+          2309259
+        ],
+        "842199/videos/hand_left_color.mp4": [
+          22421557760,
+          27171826
+        ],
+        "842199/videos/head_left_fisheye_color.mp4": [
+          22448730112,
+          2720191
+        ],
+        "842199/videos/hand_right_color.mp4": [
+          22451450880,
+          29327756
+        ],
+        "842199/videos/head_color.mp4": [
+          22480779264,
+          47394386
+        ],
+        "842199/videos/back_right_fisheye_color.mp4": [
+          22528174592,
+          2350990
+        ]
+      },
+      "cameras": [
+        "back_left_fisheye_color",
+        "back_right_fisheye_color",
+        "hand_left_color",
+        "hand_right_color",
+        "head_center_fisheye_color",
+        "head_color",
+        "head_left_fisheye_color",
+        "head_right_fisheye_color"
+      ],
+      "domain": "agibot",
+      "rank": 3,
+      "source_id": "agibot-t547-ep842199-head",
+      "episode_key": "547/842199"
+    },
+    {
+      "task_id": "616",
+      "episode": 843232,
+      "tar": "${MANYWORLDS_DATA}/agibot_world/AgiBotWorld-Beta/observations/616/840984-852386.tar",
+      "task_name": "Fold T-shirts",
+      "slice_has_video_for_task": false,
+      "members": {
+        "843232/videos/back_right_fisheye_color.mp4": [
+          23498101248,
+          2006876
+        ],
+        "843232/videos/head_color.mp4": [
+          23500108800,
+          27138197
+        ],
+        "843232/videos/back_left_fisheye_color.mp4": [
+          23527247872,
+          2004748
+        ],
+        "843232/videos/head_right_fisheye_color.mp4": [
+          23529253376,
+          2691091
+        ],
+        "843232/videos/hand_left_color.mp4": [
+          23531945472,
+          21998976
+        ],
+        "843232/videos/head_center_fisheye_color.mp4": [
+          23553945088,
+          2371480
+        ],
+        "843232/videos/hand_right_color.mp4": [
+          23556317184,
+          18004115
+        ],
+        "843232/videos/head_left_fisheye_color.mp4": [
+          23574322176,
+          2221606
+        ]
+      },
+      "cameras": [
+        "back_left_fisheye_color",
+        "back_right_fisheye_color",
+        "hand_left_color",
+        "hand_right_color",
+        "head_center_fisheye_color",
+        "head_color",
+        "head_left_fisheye_color",
+        "head_right_fisheye_color"
+      ],
+      "domain": "agibot",
+      "rank": 4,
+      "source_id": "agibot-t616-ep843232-head",
+      "episode_key": "616/843232"
+    },
+    {
+      "task_id": "607",
+      "episode": 826122,
+      "tar": "${MANYWORLDS_DATA}/agibot_world/AgiBotWorld-Beta/observations/607/824936-834735.tar",
+      "task_name": "Scan and package the goods",
+      "slice_has_video_for_task": false,
+      "members": {
+        "826122/videos/head_right_fisheye_color.mp4": [
+          14321571328,
+          2954730
+        ],
+        "826122/videos/head_center_fisheye_color.mp4": [
+          14324526592,
+          2876955
+        ],
+        "826122/videos/back_left_fisheye_color.mp4": [
+          14327404544,
+          2111694
+        ],
+        "826122/videos/hand_left_color.mp4": [
+          14329517056,
+          25339348
+        ],
+        "826122/videos/head_left_fisheye_color.mp4": [
+          14354856960,
+          2415973
+        ],
+        "826122/videos/hand_right_color.mp4": [
+          14357273600,
+          27459705
+        ],
+        "826122/videos/head_color.mp4": [
+          14384734208,
+          30884957
+        ],
+        "826122/videos/back_right_fisheye_color.mp4": [
+          14415620096,
+          3064851
+        ]
+      },
+      "cameras": [
+        "back_left_fisheye_color",
+        "back_right_fisheye_color",
+        "hand_left_color",
+        "hand_right_color",
+        "head_center_fisheye_color",
+        "head_color",
+        "head_left_fisheye_color",
+        "head_right_fisheye_color"
+      ],
+      "domain": "agibot",
+      "rank": 5,
+      "source_id": "agibot-t607-ep826122-head",
+      "episode_key": "607/826122"
+    },
+    {
+      "task_id": "373",
+      "episode": 758471,
+      "tar": "${MANYWORLDS_DATA}/agibot_world/AgiBotWorld-Beta/observations/373/750062-794332.tar",
+      "task_name": "Sweep the floor",
+      "slice_has_video_for_task": false,
+      "members": {
+        "758471/videos/hand_right_color.mp4": [
+          21593985536,
+          14546330
+        ],
+        "758471/videos/head_right_fisheye_color.mp4": [
+          21608532480,
+          3107400
+        ],
+        "758471/videos/head_color.mp4": [
+          21611640832,
+          20148945
+        ],
+        "758471/videos/head_left_fisheye_color.mp4": [
+          21631790592,
+          1717701
+        ],
+        "758471/videos/back_left_fisheye_color.mp4": [
+          21633508864,
+          2626271
+        ],
+        "758471/videos/back_right_fisheye_color.mp4": [
+          21636135936,
+          1856496
+        ],
+        "758471/videos/head_center_fisheye_color.mp4": [
+          21637992960,
+          2483953
+        ],
+        "758471/videos/hand_left_color.mp4": [
+          21640477696,
+          15222915
+        ]
+      },
+      "cameras": [
+        "back_left_fisheye_color",
+        "back_right_fisheye_color",
+        "hand_left_color",
+        "hand_right_color",
+        "head_center_fisheye_color",
+        "head_color",
+        "head_left_fisheye_color",
+        "head_right_fisheye_color"
+      ],
+      "domain": "agibot",
+      "rank": 6,
+      "source_id": "agibot-t373-ep758471-head",
+      "episode_key": "373/758471"
+    },
+    {
+      "task_id": "453",
+      "episode": 707333,
+      "tar": "${MANYWORLDS_DATA}/agibot_world/AgiBotWorld-Beta/observations/453/706755-717752.tar",
+      "task_name": "Make a sandwich",
+      "slice_has_video_for_task": false,
+      "members": {
+        "707333/videos/hand_right_color.mp4": [
+          7974368768,
+          33404390
+        ],
+        "707333/videos/head_right_fisheye_color.mp4": [
+          8007773696,
+          7767462
+        ],
+        "707333/videos/head_color.mp4": [
+          8015541760,
+          40443828
+        ],
+        "707333/videos/head_left_fisheye_color.mp4": [
+          8055986176,
+          7166640
+        ],
+        "707333/videos/back_left_fisheye_color.mp4": [
+          8063153664,
+          3545068
+        ],
+        "707333/videos/back_right_fisheye_color.mp4": [
+          8066699264,
+          5724696
+        ],
+        "707333/videos/head_center_fisheye_color.mp4": [
+          8072424960,
+          6978393
+        ],
+        "707333/videos/hand_left_color.mp4": [
+          8079404032,
+          44091688
+        ]
+      },
+      "cameras": [
+        "back_left_fisheye_color",
+        "back_right_fisheye_color",
+        "hand_left_color",
+        "hand_right_color",
+        "head_center_fisheye_color",
+        "head_color",
+        "head_left_fisheye_color",
+        "head_right_fisheye_color"
+      ],
+      "domain": "agibot",
+      "rank": 7,
+      "source_id": "agibot-t453-ep707333-head",
+      "episode_key": "453/707333"
+    },
+    {
+      "task_id": "598",
+      "episode": 854217,
+      "tar": "${MANYWORLDS_DATA}/agibot_world/AgiBotWorld-Beta/observations/598/822602-873340.tar",
+      "task_name": "Pour the tea",
+      "slice_has_video_for_task": false,
+      "members": {
+        "854217/videos/hand_right_color.mp4": [
+          5705602048,
+          44776743
+        ],
+        "854217/videos/head_right_fisheye_color.mp4": [
+          5750379520,
+          5554045
+        ],
+        "854217/videos/head_color.mp4": [
+          5755934208,
+          42208164
+        ],
+        "854217/videos/head_left_fisheye_color.mp4": [
+          5798142976,
+          6159415
+        ],
+        "854217/videos/back_left_fisheye_color.mp4": [
+          5804303360,
+          5510577
+        ],
+        "854217/videos/back_right_fisheye_color.mp4": [
+          5809814528,
+          4996693
+        ],
+        "854217/videos/head_center_fisheye_color.mp4": [
+          5814812160,
+          5364494
+        ],
+        "854217/videos/hand_left_color.mp4": [
+          5820177408,
+          36558071
+        ]
+      },
+      "cameras": [
+        "back_left_fisheye_color",
+        "back_right_fisheye_color",
+        "hand_left_color",
+        "hand_right_color",
+        "head_center_fisheye_color",
+        "head_color",
+        "head_left_fisheye_color",
+        "head_right_fisheye_color"
+      ],
+      "domain": "agibot",
+      "rank": 8,
+      "source_id": "agibot-t598-ep854217-head",
+      "episode_key": "598/854217"
+    },
+    {
+      "task_id": "528",
+      "episode": 758405,
+      "tar": "${MANYWORLDS_DATA}/agibot_world/AgiBotWorld-Beta/observations/528/749999-764443.tar",
+      "task_name": "Boil water in the kettle",
+      "slice_has_video_for_task": false,
+      "members": {
+        "758405/videos/head_color.mp4": [
+          2411608576,
+          41194592
+        ],
+        "758405/videos/head_right_fisheye_color.mp4": [
+          2452804096,
+          3503857
+        ],
+        "758405/videos/hand_left_color.mp4": [
+          2456308736,
+          29534454
+        ],
+        "758405/videos/hand_right_color.mp4": [
+          2485843968,
+          35776902
+        ],
+        "758405/videos/back_left_fisheye_color.mp4": [
+          2521621504,
+          3640626
+        ],
+        "758405/videos/back_right_fisheye_color.mp4": [
+          2525262848,
+          2527769
+        ],
+        "758405/videos/head_left_fisheye_color.mp4": [
+          2527791616,
+          3233611
+        ],
+        "758405/videos/head_center_fisheye_color.mp4": [
+          2531025920,
+          2899217
+        ]
+      },
+      "cameras": [
+        "back_left_fisheye_color",
+        "back_right_fisheye_color",
+        "hand_left_color",
+        "hand_right_color",
+        "head_center_fisheye_color",
+        "head_color",
+        "head_left_fisheye_color",
+        "head_right_fisheye_color"
+      ],
+      "domain": "agibot",
+      "rank": 9,
+      "source_id": "agibot-t528-ep758405-head",
+      "episode_key": "528/758405"
+    },
+    {
+      "task_id": "465",
+      "episode": 759401,
+      "tar": "${MANYWORLDS_DATA}/agibot_world/AgiBotWorld-Beta/observations/465/731310-780147.tar",
+      "task_name": "Wash clothes in the washing machine.",
+      "slice_has_video_for_task": false,
+      "members": {
+        "759401/videos/head_right_fisheye_color.mp4": [
+          10967312896,
+          2030004
+        ],
+        "759401/videos/head_center_fisheye_color.mp4": [
+          10969343488,
+          1651629
+        ],
+        "759401/videos/back_left_fisheye_color.mp4": [
+          10970995712,
+          946291
+        ],
+        "759401/videos/hand_left_color.mp4": [
+          10971942912,
+          21790269
+        ],
+        "759401/videos/head_left_fisheye_color.mp4": [
+          10993734144,
+          1580534
+        ],
+        "759401/videos/hand_right_color.mp4": [
+          10995315200,
+          22708343
+        ],
+        "759401/videos/head_color.mp4": [
+          11018024448,
+          35288101
+        ],
+        "759401/videos/back_right_fisheye_color.mp4": [
+          11053313536,
+          1967345
+        ]
+      },
+      "cameras": [
+        "back_left_fisheye_color",
+        "back_right_fisheye_color",
+        "hand_left_color",
+        "hand_right_color",
+        "head_center_fisheye_color",
+        "head_color",
+        "head_left_fisheye_color",
+        "head_right_fisheye_color"
+      ],
+      "domain": "agibot",
+      "rank": 10,
+      "source_id": "agibot-t465-ep759401-head",
+      "episode_key": "465/759401"
+    },
+    {
+      "task_id": "483",
+      "episode": 757999,
+      "tar": "${MANYWORLDS_DATA}/agibot_world/AgiBotWorld-Beta/observations/483/731533-763149.tar",
+      "task_name": "Place items from the meeting room table into the storage box.",
+      "slice_has_video_for_task": false,
+      "members": {
+        "757999/videos/head_right_fisheye_color.mp4": [
+          44863622656,
+          3181613
+        ],
+        "757999/videos/head_center_fisheye_color.mp4": [
+          44866805248,
+          3302961
+        ],
+        "757999/videos/back_left_fisheye_color.mp4": [
+          44870109184,
+          1096700
+        ],
+        "757999/videos/hand_left_color.mp4": [
+          44871206400,
+          26559576
+        ],
+        "757999/videos/head_left_fisheye_color.mp4": [
+          44897766912,
+          2278427
+        ],
+        "757999/videos/hand_right_color.mp4": [
+          44900046336,
+          24895636
+        ],
+        "757999/videos/head_color.mp4": [
+          44924942848,
+          24989806
+        ],
+        "757999/videos/back_right_fisheye_color.mp4": [
+          44949933568,
+          1989370
+        ]
+      },
+      "cameras": [
+        "back_left_fisheye_color",
+        "back_right_fisheye_color",
+        "hand_left_color",
+        "hand_right_color",
+        "head_center_fisheye_color",
+        "head_color",
+        "head_left_fisheye_color",
+        "head_right_fisheye_color"
+      ],
+      "domain": "agibot",
+      "rank": 11,
+      "source_id": "agibot-t483-ep757999-head",
+      "episode_key": "483/757999"
+    },
+    {
+      "task_id": "540",
+      "episode": 841622,
+      "tar": "${MANYWORLDS_DATA}/agibot_world/AgiBotWorld-Beta/observations/540/841200-843221.tar",
+      "task_name": "Turn the TV on and off with the remote control",
+      "slice_has_video_for_task": false,
+      "members": {
+        "841622/videos/hand_right_color.mp4": [
+          13456499712,
+          12310359
+        ],
+        "841622/videos/head_right_fisheye_color.mp4": [
+          13468810752,
+          654323
+        ],
+        "841622/videos/head_color.mp4": [
+          13469465600,
+          14227046
+        ],
+        "841622/videos/head_left_fisheye_color.mp4": [
+          13483693568,
+          1125029
+        ],
+        "841622/videos/back_left_fisheye_color.mp4": [
+          13484819456,
+          1109684
+        ],
+        "841622/videos/back_right_fisheye_color.mp4": [
+          13485929984,
+          329427
+        ],
+        "841622/videos/head_center_fisheye_color.mp4": [
+          13486260224,
+          888525
+        ],
+        "841622/videos/hand_left_color.mp4": [
+          13487149568,
+          9045131
+        ]
+      },
+      "cameras": [
+        "back_left_fisheye_color",
+        "back_right_fisheye_color",
+        "hand_left_color",
+        "hand_right_color",
+        "head_center_fisheye_color",
+        "head_color",
+        "head_left_fisheye_color",
+        "head_right_fisheye_color"
+      ],
+      "domain": "agibot",
+      "rank": 12,
+      "source_id": "agibot-t540-ep841622-head",
+      "episode_key": "540/841622"
+    },
+    {
+      "task_id": "470",
+      "episode": 706965,
+      "tar": "${MANYWORLDS_DATA}/agibot_world/AgiBotWorld-Beta/observations/470/705284-717226.tar",
+      "task_name": "Tidy the tables at the milk tea shop.",
+      "slice_has_video_for_task": false,
+      "members": {
+        "706965/videos/hand_right_color.mp4": [
+          22679691776,
+          20877251
+        ],
+        "706965/videos/head_right_fisheye_color.mp4": [
+          22700569600,
+          4318820
+        ],
+        "706965/videos/head_color.mp4": [
+          22704889344,
+          16819600
+        ],
+        "706965/videos/head_left_fisheye_color.mp4": [
+          22721709568,
+          3211479
+        ],
+        "706965/videos/back_left_fisheye_color.mp4": [
+          22724921856,
+          3038239
+        ],
+        "706965/videos/back_right_fisheye_color.mp4": [
+          22727961088,
+          4953432
+        ],
+        "706965/videos/head_center_fisheye_color.mp4": [
+          22732915200,
+          3485961
+        ],
+        "706965/videos/hand_left_color.mp4": [
+          22736401920,
+          18360114
+        ]
+      },
+      "cameras": [
+        "back_left_fisheye_color",
+        "back_right_fisheye_color",
+        "hand_left_color",
+        "hand_right_color",
+        "head_center_fisheye_color",
+        "head_color",
+        "head_left_fisheye_color",
+        "head_right_fisheye_color"
+      ],
+      "domain": "agibot",
+      "rank": 13,
+      "source_id": "agibot-t470-ep706965-head",
+      "episode_key": "470/706965"
+    },
+    {
+      "task_id": "533",
+      "episode": 861733,
+      "tar": "${MANYWORLDS_DATA}/agibot_world/AgiBotWorld-Beta/observations/533/861654-877379.tar",
+      "task_name": "Open the curtains.",
+      "slice_has_video_for_task": false,
+      "members": {
+        "861733/videos/back_right_fisheye_color.mp4": [
+          8583011328,
+          366622
+        ],
+        "861733/videos/head_color.mp4": [
+          8583378944,
+          9137390
+        ],
+        "861733/videos/back_left_fisheye_color.mp4": [
+          8592517120,
+          258309
+        ],
+        "861733/videos/head_right_fisheye_color.mp4": [
+          8592776192,
+          639014
+        ],
+        "861733/videos/hand_left_color.mp4": [
+          8593416192,
+          7875609
+        ],
+        "861733/videos/head_center_fisheye_color.mp4": [
+          8601292800,
+          700330
+        ],
+        "861733/videos/hand_right_color.mp4": [
+          8601993728,
+          7699186
+        ],
+        "861733/videos/head_left_fisheye_color.mp4": [
+          8609693696,
+          617985
+        ]
+      },
+      "cameras": [
+        "back_left_fisheye_color",
+        "back_right_fisheye_color",
+        "hand_left_color",
+        "hand_right_color",
+        "head_center_fisheye_color",
+        "head_color",
+        "head_left_fisheye_color",
+        "head_right_fisheye_color"
+      ],
+      "domain": "agibot",
+      "rank": 14,
+      "source_id": "agibot-t533-ep861733-head",
+      "episode_key": "533/861733"
+    },
+    {
+      "task_id": "561",
+      "episode": 843316,
+      "tar": "${MANYWORLDS_DATA}/agibot_world/AgiBotWorld-Beta/observations/561/822983-844095.tar",
+      "task_name": "Flatten and fold shorts",
+      "slice_has_video_for_task": false,
+      "members": {
+        "843316/videos/head_right_fisheye_color.mp4": [
+          13061245952,
+          1060463
+        ],
+        "843316/videos/head_center_fisheye_color.mp4": [
+          13062307328,
+          908670
+        ],
+        "843316/videos/back_left_fisheye_color.mp4": [
+          13063216640,
+          1313351
+        ],
+        "843316/videos/hand_left_color.mp4": [
+          13064530944,
+          9133546
+        ],
+        "843316/videos/head_left_fisheye_color.mp4": [
+          13073665024,
+          918667
+        ],
+        "843316/videos/hand_right_color.mp4": [
+          13074584576,
+          9679598
+        ],
+        "843316/videos/head_color.mp4": [
+          13084264960,
+          9949565
+        ],
+        "843316/videos/back_right_fisheye_color.mp4": [
+          13094215168,
+          702072
+        ]
+      },
+      "cameras": [
+        "back_left_fisheye_color",
+        "back_right_fisheye_color",
+        "hand_left_color",
+        "hand_right_color",
+        "head_center_fisheye_color",
+        "head_color",
+        "head_left_fisheye_color",
+        "head_right_fisheye_color"
+      ],
+      "domain": "agibot",
+      "rank": 15,
+      "source_id": "agibot-t561-ep843316-head",
+      "episode_key": "561/843316"
+    },
+    {
+      "task_id": "471",
+      "episode": 703122,
+      "tar": "${MANYWORLDS_DATA}/agibot_world/AgiBotWorld-Beta/observations/471/698443-710378.tar",
+      "task_name": "Organize the condiments on the stove.",
+      "slice_has_video_for_task": false,
+      "members": {
+        "703122/videos/hand_right_color.mp4": [
+          10385601024,
+          22059593
+        ],
+        "703122/videos/head_right_fisheye_color.mp4": [
+          10407661568,
+          2520407
+        ],
+        "703122/videos/head_color.mp4": [
+          10410182656,
+          26861695
+        ],
+        "703122/videos/head_left_fisheye_color.mp4": [
+          10437045248,
+          2298923
+        ],
+        "703122/videos/back_left_fisheye_color.mp4": [
+          10439345152,
+          2179708
+        ],
+        "703122/videos/back_right_fisheye_color.mp4": [
+          10441525760,
+          2151906
+        ],
+        "703122/videos/head_center_fisheye_color.mp4": [
+          10443678208,
+          2718141
+        ],
+        "703122/videos/hand_left_color.mp4": [
+          10446396928,
+          25321302
+        ]
+      },
+      "cameras": [
+        "back_left_fisheye_color",
+        "back_right_fisheye_color",
+        "hand_left_color",
+        "hand_right_color",
+        "head_center_fisheye_color",
+        "head_color",
+        "head_left_fisheye_color",
+        "head_right_fisheye_color"
+      ],
+      "domain": "agibot",
+      "rank": 16,
+      "source_id": "agibot-t471-ep703122-head",
+      "episode_key": "471/703122"
+    },
+    {
+      "task_id": "524",
+      "episode": 861354,
+      "tar": "${MANYWORLDS_DATA}/agibot_world/AgiBotWorld-Beta/observations/524/852756-865000.tar",
+      "task_name": "Dispose of the takeout box",
+      "slice_has_video_for_task": false,
+      "members": {
+        "861354/videos/head_right_fisheye_color.mp4": [
+          29982865920,
+          2452334
+        ],
+        "861354/videos/head_center_fisheye_color.mp4": [
+          29985318912,
+          2613526
+        ],
+        "861354/videos/back_left_fisheye_color.mp4": [
+          29987933184,
+          1941094
+        ],
+        "861354/videos/hand_left_color.mp4": [
+          29989875200,
+          18085076
+        ],
+        "861354/videos/head_left_fisheye_color.mp4": [
+          30007961088,
+          2665545
+        ],
+        "861354/videos/hand_right_color.mp4": [
+          30010627584,
+          24557518
+        ],
+        "861354/videos/head_color.mp4": [
+          30035185664,
+          19802238
+        ],
+        "861354/videos/back_right_fisheye_color.mp4": [
+          30054988800,
+          2459576
+        ]
+      },
+      "cameras": [
+        "back_left_fisheye_color",
+        "back_right_fisheye_color",
+        "hand_left_color",
+        "hand_right_color",
+        "head_center_fisheye_color",
+        "head_color",
+        "head_left_fisheye_color",
+        "head_right_fisheye_color"
+      ],
+      "domain": "agibot",
+      "rank": 17,
+      "source_id": "agibot-t524-ep861354-head",
+      "episode_key": "524/861354"
+    },
+    {
+      "task_id": "688",
+      "episode": 861630,
+      "tar": "${MANYWORLDS_DATA}/agibot_world/AgiBotWorld-Beta/observations/688/861599-895290.tar",
+      "task_name": "Close the curtains",
+      "slice_has_video_for_task": false,
+      "members": {
+        "861630/videos/head_right_fisheye_color.mp4": [
+          11225309184,
+          674587
+        ],
+        "861630/videos/head_center_fisheye_color.mp4": [
+          11225984512,
+          591081
+        ],
+        "861630/videos/back_left_fisheye_color.mp4": [
+          11226576384,
+          786495
+        ],
+        "861630/videos/hand_left_color.mp4": [
+          11227363840,
+          6290426
+        ],
+        "861630/videos/head_left_fisheye_color.mp4": [
+          11233654784,
+          634051
+        ],
+        "861630/videos/hand_right_color.mp4": [
+          11234289664,
+          5435227
+        ],
+        "861630/videos/head_color.mp4": [
+          11239725568,
+          6244568
+        ],
+        "861630/videos/back_right_fisheye_color.mp4": [
+          11245970944,
+          452938
+        ]
+      },
+      "cameras": [
+        "back_left_fisheye_color",
+        "back_right_fisheye_color",
+        "hand_left_color",
+        "hand_right_color",
+        "head_center_fisheye_color",
+        "head_color",
+        "head_left_fisheye_color",
+        "head_right_fisheye_color"
+      ],
+      "domain": "agibot",
+      "rank": 18,
+      "source_id": "agibot-t688-ep861630-head",
+      "episode_key": "688/861630"
+    },
+    {
+      "task_id": "491",
+      "episode": 759141,
+      "tar": "${MANYWORLDS_DATA}/agibot_world/AgiBotWorld-Beta/observations/491/729144-761508.tar",
+      "task_name": "Iron clothes",
+      "slice_has_video_for_task": false,
+      "members": {
+        "759141/videos/head_color.mp4": [
+          28091228672,
+          16669737
+        ],
+        "759141/videos/head_right_fisheye_color.mp4": [
+          28107899392,
+          1424644
+        ],
+        "759141/videos/hand_left_color.mp4": [
+          28109324800,
+          13446598
+        ],
+        "759141/videos/hand_right_color.mp4": [
+          28122771968,
+          15838936
+        ],
+        "759141/videos/back_left_fisheye_color.mp4": [
+          28138611712,
+          1935490
+        ],
+        "759141/videos/back_right_fisheye_color.mp4": [
+          28140548096,
+          2238249
+        ],
+        "759141/videos/head_left_fisheye_color.mp4": [
+          28142787072,
+          1468523
+        ],
+        "759141/videos/head_center_fisheye_color.mp4": [
+          28144256512,
+          888469
+        ]
+      },
+      "cameras": [
+        "back_left_fisheye_color",
+        "back_right_fisheye_color",
+        "hand_left_color",
+        "hand_right_color",
+        "head_center_fisheye_color",
+        "head_color",
+        "head_left_fisheye_color",
+        "head_right_fisheye_color"
+      ],
+      "domain": "agibot",
+      "rank": 19,
+      "source_id": "agibot-t491-ep759141-head",
+      "episode_key": "491/759141"
+    },
+    {
+      "task_id": "512",
+      "episode": 790479,
+      "tar": "${MANYWORLDS_DATA}/agibot_world/AgiBotWorld-Beta/observations/512/746883-798589.tar",
+      "task_name": "Wipe the whiteboard",
+      "slice_has_video_for_task": false,
+      "members": {
+        "790479/videos/head_color.mp4": [
+          18060846592,
+          9129780
+        ],
+        "790479/videos/head_right_fisheye_color.mp4": [
+          18069977088,
+          1157207
+        ],
+        "790479/videos/hand_left_color.mp4": [
+          18071135232,
+          14150273
+        ],
+        "790479/videos/hand_right_color.mp4": [
+          18085286400,
+          8098619
+        ],
+        "790479/videos/back_left_fisheye_color.mp4": [
+          18093385728,
+          1734083
+        ],
+        "790479/videos/back_right_fisheye_color.mp4": [
+          18095120384,
+          2092813
+        ],
+        "790479/videos/head_left_fisheye_color.mp4": [
+          18097213952,
+          1674674
+        ],
+        "790479/videos/head_center_fisheye_color.mp4": [
+          18098889216,
+          925721
+        ]
+      },
+      "cameras": [
+        "back_left_fisheye_color",
+        "back_right_fisheye_color",
+        "hand_left_color",
+        "hand_right_color",
+        "head_center_fisheye_color",
+        "head_color",
+        "head_left_fisheye_color",
+        "head_right_fisheye_color"
+      ],
+      "domain": "agibot",
+      "rank": 20,
+      "source_id": "agibot-t512-ep790479-head",
+      "episode_key": "512/790479"
+    },
+    {
+      "task_id": "621",
+      "episode": 862430,
+      "tar": "${MANYWORLDS_DATA}/agibot_world/AgiBotWorld-Beta/observations/621/861521-893462.tar",
+      "task_name": "Add the seasoning to the pot.",
+      "slice_has_video_for_task": false,
+      "members": {
+        "862430/videos/head_color.mp4": [
+          11746503168,
+          101126066
+        ],
+        "862430/videos/head_right_fisheye_color.mp4": [
+          11847629824,
+          5532703
+        ],
+        "862430/videos/hand_left_color.mp4": [
+          11853163520,
+          74500602
+        ],
+        "862430/videos/hand_right_color.mp4": [
+          11927664640,
+          53539928
+        ],
+        "862430/videos/back_left_fisheye_color.mp4": [
+          11981205504,
+          4004242
+        ],
+        "862430/videos/back_right_fisheye_color.mp4": [
+          11985210368,
+          5649566
+        ],
+        "862430/videos/head_left_fisheye_color.mp4": [
+          11990860800,
+          4796198
+        ],
+        "862430/videos/head_center_fisheye_color.mp4": [
+          11995657728,
+          4723277
+        ]
+      },
+      "cameras": [
+        "back_left_fisheye_color",
+        "back_right_fisheye_color",
+        "hand_left_color",
+        "hand_right_color",
+        "head_center_fisheye_color",
+        "head_color",
+        "head_left_fisheye_color",
+        "head_right_fisheye_color"
+      ],
+      "domain": "agibot",
+      "rank": 21,
+      "source_id": "agibot-t621-ep862430-head",
+      "episode_key": "621/862430"
+    },
+    {
+      "task_id": "544",
+      "episode": 824974,
+      "tar": "${MANYWORLDS_DATA}/agibot_world/AgiBotWorld-Beta/observations/544/817353-835653.tar",
+      "task_name": "Wash the pot and spatula",
+      "slice_has_video_for_task": false,
+      "members": {
+        "824974/videos/head_right_fisheye_color.mp4": [
+          47296460288,
+          2268061
+        ],
+        "824974/videos/head_center_fisheye_color.mp4": [
+          47298728960,
+          2399638
+        ],
+        "824974/videos/back_left_fisheye_color.mp4": [
+          47301129216,
+          3045332
+        ],
+        "824974/videos/hand_left_color.mp4": [
+          47304175104,
+          34198039
+        ],
+        "824974/videos/head_left_fisheye_color.mp4": [
+          47338374144,
+          3520906
+        ],
+        "824974/videos/hand_right_color.mp4": [
+          47341895680,
+          29322280
+        ],
+        "824974/videos/head_color.mp4": [
+          47371218944,
+          44155140
+        ],
+        "824974/videos/back_right_fisheye_color.mp4": [
+          47415374848,
+          2336548
+        ]
+      },
+      "cameras": [
+        "back_left_fisheye_color",
+        "back_right_fisheye_color",
+        "hand_left_color",
+        "hand_right_color",
+        "head_center_fisheye_color",
+        "head_color",
+        "head_left_fisheye_color",
+        "head_right_fisheye_color"
+      ],
+      "domain": "agibot",
+      "rank": 22,
+      "source_id": "agibot-t544-ep824974-head",
+      "episode_key": "544/824974"
+    },
+    {
+      "task_id": "584",
+      "episode": 820370,
+      "tar": "${MANYWORLDS_DATA}/agibot_world/AgiBotWorld-Beta/observations/584/809999-854618.tar",
+      "task_name": "Pack permanent magnet ingots",
+      "slice_has_video_for_task": false,
+      "members": {
+        "820370/videos/head_color.mp4": [
+          9075159040,
+          18846825
+        ],
+        "820370/videos/head_right_fisheye_color.mp4": [
+          9094006784,
+          2837794
+        ],
+        "820370/videos/hand_left_color.mp4": [
+          9096845312,
+          25589667
+        ],
+        "820370/videos/hand_right_color.mp4": [
+          9122435584,
+          14285857
+        ],
+        "820370/videos/back_left_fisheye_color.mp4": [
+          9136722432,
+          2281089
+        ],
+        "820370/videos/back_right_fisheye_color.mp4": [
+          9139004416,
+          2308595
+        ],
+        "820370/videos/head_left_fisheye_color.mp4": [
+          9141313536,
+          2556655
+        ],
+        "820370/videos/head_center_fisheye_color.mp4": [
+          9143870976,
+          3612722
+        ]
+      },
+      "cameras": [
+        "back_left_fisheye_color",
+        "back_right_fisheye_color",
+        "hand_left_color",
+        "hand_right_color",
+        "head_center_fisheye_color",
+        "head_color",
+        "head_left_fisheye_color",
+        "head_right_fisheye_color"
+      ],
+      "domain": "agibot",
+      "rank": 23,
+      "source_id": "agibot-t584-ep820370-head",
+      "episode_key": "584/820370"
+    },
+    {
+      "task_id": "428",
+      "episode": 707660,
+      "tar": "${MANYWORLDS_DATA}/agibot_world/AgiBotWorld-Beta/observations/428/690226-707660.tar",
+      "task_name": "Open drawer and store items",
+      "slice_has_video_for_task": false,
+      "members": {
+        "707660/videos/back_right_fisheye_color.mp4": [
+          47529538048,
+          1477815
+        ],
+        "707660/videos/head_color.mp4": [
+          47531016704,
+          30021676
+        ],
+        "707660/videos/back_left_fisheye_color.mp4": [
+          47561039360,
+          2403120
+        ],
+        "707660/videos/head_right_fisheye_color.mp4": [
+          47563443200,
+          3571262
+        ],
+        "707660/videos/hand_left_color.mp4": [
+          47567015424,
+          24092969
+        ],
+        "707660/videos/head_center_fisheye_color.mp4": [
+          47591109120,
+          2213460
+        ],
+        "707660/videos/hand_right_color.mp4": [
+          47593323520,
+          23581101
+        ],
+        "707660/videos/head_left_fisheye_color.mp4": [
+          47616905216,
+          2573465
+        ]
+      },
+      "cameras": [
+        "back_left_fisheye_color",
+        "back_right_fisheye_color",
+        "hand_left_color",
+        "hand_right_color",
+        "head_center_fisheye_color",
+        "head_color",
+        "head_left_fisheye_color",
+        "head_right_fisheye_color"
+      ],
+      "domain": "agibot",
+      "rank": 24,
+      "source_id": "agibot-t428-ep707660-head",
+      "episode_key": "428/707660"
+    }
+  ],
+  "final": {
+    "sources": [
+      "agibot-t602-ep824285-head",
+      "agibot-t596-ep824306-head",
+      "agibot-t695-ep861102-head",
+      "agibot-t547-ep842199-head",
+      "agibot-t616-ep843232-head",
+      "agibot-t607-ep826122-head",
+      "agibot-t373-ep758471-head",
+      "agibot-t453-ep707333-head",
+      "agibot-t598-ep854217-head",
+      "agibot-t528-ep758405-head",
+      "agibot-t465-ep759401-head",
+      "agibot-t483-ep757999-head",
+      "agibot-t540-ep841622-head",
+      "agibot-t470-ep706965-head",
+      "agibot-t533-ep861733-head",
+      "agibot-t561-ep843316-head",
+      "agibot-t471-ep703122-head",
+      "agibot-t524-ep861354-head",
+      "agibot-t688-ep861630-head",
+      "agibot-t491-ep759141-head",
+      "agibot-t512-ep790479-head",
+      "agibot-t621-ep862430-head",
+      "agibot-t544-ep824974-head",
+      "agibot-t584-ep820370-head",
+      "agibot-t428-ep707660-head"
+    ],
+    "missing": []
+  }
+}

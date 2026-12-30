@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "digest": "9d424d7be93e96ff",
+  "families": [
+    "scene",
+    "lighting",
+    "material",
+    "clutter",
+    "robot_appearance"
+  ],
+  "strengths": [
+    "mild",
+    "moderate",
+    "strong"
+  ],
+  "realism_clause": " The result must look like real-world footage from a physical camera: photorealistic materials, lighting and sensor noise, not a simulator or CGI render. Keep the robot's shape, every movement of the robot and the manipulated object, and every contact exactly as in the input video; the camera viewpoint does not change.",
+  "requests": [
+    {
+      "request_id": "scene_mild",
+      "family": "scene",
+      "strength": "mild",
+      "text": "Repaint the walls and any vertical backdrop behind the work area in a deep forest-green matte paint. Everything else, including the work surface and the room layout, stays as it is. The result must look like real-world footage from a physical camera: photorealistic materials, lighting and sensor noise, not a simulator or CGI render. Keep the robot's shape, every movement of the robot and the manipulated object, and every contact exactly as in the input video; the camera viewpoint does not change.",
+      "fidelity_question": "Are the walls or the backdrop behind the work area painted dark green?",
+      "reference_images": []
+    },
+    {
+      "request_id": "scene_moderate",
+      "family": "scene",
+      "strength": "moderate",
+      "text": "Turn the surroundings into a rustic farmhouse room: exposed red-brick walls and warm wooden shelving in the background. The work surface (countertop or table) keeps its position, shape and layout. The result must look like real-world footage from a physical camera: photorealistic materials, lighting and sensor noise, not a simulator or CGI render. Keep the robot's shape, every movement of the robot and the manipulated object, and every contact exactly as in the input video; the camera viewpoint does not change.",
+      "fidelity_question": "Is there an exposed red-brick wall visible in the background?",
+      "reference_images": []
+    },
+    {
+      "request_id": "scene_strong",
+      "family": "scene",
+      "strength": "strong",
+      "text": "Move the whole setup into an industrial workshop: bare concrete walls, steel shelving with tools and a factory hall in the background. The work surface (countertop or table) keeps its position and shape. The result must look like real-world footage from a physical camera: photorealistic materials, lighting and sensor noise, not a simulator or CGI render. Keep the robot's shape, every movement of the robot and the manipulated object, and every contact exactly as in the input video; the camera viewpoint does not change.",
+      "fidelity_question": "Does the background look like an industrial workshop with concrete walls and metal shelving?",
+      "reference_images": []
+    },
+    {
+      "request_id": "lighting_mild",
+      "family": "lighting",
+      "strength": "mild",
+      "text": "Make the lighting slightly warmer and softer, like late-afternoon indoor light, with a gentle orange tint and overall brightness almost unchanged. The result must look like real-world footage from a physical camera: photorealistic materials, lighting and sensor noise, not a simulator or CGI render. Keep the robot's shape, every movement of the robot and the manipulated object, and every contact exactly as in the input video; the camera viewpoint does not change.",
+      "fidelity_question": "Is the scene lit by a noticeably warm, orange-tinted light?",
+      "reference_images": []
+    },
+    {
+      "request_id": "lighting_moderate",
+      "family": "lighting",
+      "strength": "moderate",
+      "text": "Light the scene with strong low-angle golden sunlight coming through a window from one side, casting long, sharp shadows across the work surface. The result must look like real-world footage from a physical camera: photorealistic materials, lighting and sensor noise, not a simulator or CGI render. Keep the robot's shape, every movement of the robot and the manipulated object, and every contact exactly as in the input video; the camera viewpoint does not change.",
+      "fidelity_question": "Are there long, sharp shadows from low-angle sunlight across the work surface?",
+      "reference_images": []
+    },
+    {
+      "request_id": "lighting_strong",
+      "family": "lighting",
+      "strength": "strong",
+      "text": "Make it a dim night-time scene lit only by a single cool-blue lamp from above; the robot and the objects it handles remain clearly visible. The result must look like real-world footage from a physical camera: photorealistic materials, lighting and sensor noise, not a simulator or CGI render. Keep the robot's shape, every movement of the robot and the manipulated object, and every contact exactly as in the input video; the camera viewpoint does not change.",
+      "fidelity_question": "Is the scene dark and lit mainly by a cool bluish light?",
+      "reference_images": []
+    },
+    {
+      "request_id": "material_mild",
+      "family": "material",
+      "strength": "mild",
+      "text": "Change the finish of the work surface (countertop or table top) to light oak wood grain; nothing else changes. The result must look like real-world footage from a physical camera: photorealistic materials, lighting and sensor noise, not a simulator or CGI render. Keep the robot's shape, every movement of the robot and the manipulated object, and every contact exactly as in the input video; the camera viewpoint does not change.",
+      "fidelity_question": "Is the work surface (countertop or table) made of light-colored oak wood?",
+      "reference_images": []
+    },
+    {
+      "request_id": "material_moderate",
+      "family": "material",
+      "strength": "moderate",
+      "text": "Make the work surface (countertop or table top) polished black granite and the fronts of the cabinets or table sides brushed stainless steel. The result must look like real-world footage from a physical camera: photorealistic materials, lighting and sensor noise, not a simulator or CGI render. Keep the robot's shape, every movement of the robot and the manipulated object, and every contact exactly as in the input video; the camera viewpoint does not change.",
+      "fidelity_question": "Is the work surface polished black stone?",
+      "reference_images": []
+    },
+    {
+      "request_id": "material_strong",
+      "family": "material",
+      "strength": "strong",
+      "text": "Re-texture every static surface: black-and-white checkered tiles on the work surface and floor, glossy red lacquer on cabinets, walls and table sides. Objects the robot handles keep their look. The result must look like real-world footage from a physical camera: photorealistic materials, lighting and sensor noise, not a simulator or CGI render. Keep the robot's shape, every movement of the robot and the manipulated object, and every contact exactly as in the input video; the camera viewpoint does not change.",
+      "fidelity_question": "Is the work surface covered in a black-and-white checkered pattern?",
+      "reference_images": []
+    },
+    {
+      "request_id": "clutter_mild",
+      "family": "clutter",
+      "strength": "mild",
+      "text": "Add one small potted succulent in a terracotta pot standing on the work surface, far from the robot and away from the object being manipulated and its path. The result must look like real-world footage from a physical camera: photorealistic materials, lighting and sensor noise, not a simulator or CGI render. Keep the robot's shape, every movement of the robot and the manipulated object, and every contact exactly as in the input video; the camera viewpoint does not change.",
+      "fidelity_question": "Is there a small potted plant standing on the work surface?",
+      "reference_images": []
+    },
+    {
+      "request_id": "clutter_moderate",
+      "family": "clutter",
+      "strength": "moderate",
+      "text": "Add three everyday items standing still at the far edges of the work surface: a potted plant, a paper-towel roll and a glass bottle. None of them touches the robot, the manipulated object or their path. The result must look like real-world footage from a physical camera: photorealistic materials, lighting and sensor noise, not a simulator or CGI render. Keep the robot's shape, every movement of the robot and the manipulated object, and every contact exactly as in the input video; the camera viewpoint does not change.",
+      "fidelity_question": "Are there at least three extra household items, such as a plant, a paper-towel roll and a bottle, at the edges of the work surface?",
+      "reference_images": []
+    },
+    {
+      "request_id": "clutter_strong",
+      "family": "clutter",
+      "strength": "strong",
+      "text": "Make the area around the task busy: fill the free parts of the work surface and the background with many everyday items (a fruit bowl, books, jars, utensils, a kettle) that stay still, never touch the robot, the manipulated object or their path, and leave the task area itself clear. The result must look like real-world footage from a physical camera: photorealistic materials, lighting and sensor noise, not a simulator or CGI render. Keep the robot's shape, every movement of the robot and the manipulated object, and every contact exactly as in the input video; the camera viewpoint does not change.",
+      "fidelity_question": "Is the area around the task crowded with many extra everyday objects?",
+      "reference_images": []
+    },
+    {
+      "request_id": "robot_appearance_mild",
+      "family": "robot_appearance",
+      "strength": "mild",
+      "text": "Change the color of the robot arm's outer shells to matte olive green; its shape, joints, gripper and motion stay exactly the same. The result must look like real-world footage from a physical camera: photorealistic materials, lighting and sensor noise, not a simulator or CGI render. Keep the robot's shape, every movement of the robot and the manipulated object, and every contact exactly as in the input video; the camera viewpoint does not change.",
+      "fidelity_question": "Is the robot arm olive green?",
+      "reference_images": []
+    },
+    {
+      "request_id": "robot_appearance_moderate",
+      "family": "robot_appearance",
+      "strength": "moderate",
+      "text": "Give the robot arm a glossy cherry-red car-paint finish on every link, with the gripper in dark rubber; its shape, size and motion stay exactly the same. The result must look like real-world footage from a physical camera: photorealistic materials, lighting and sensor noise, not a simulator or CGI render. Keep the robot's shape, every movement of the robot and the manipulated object, and every contact exactly as in the input video; the camera viewpoint does not change.",
+      "fidelity_question": "Is the robot arm painted glossy red?",
+      "reference_images": []
+    },
+    {
+      "request_id": "robot_appearance_strong",
+      "family": "robot_appearance",
+      "strength": "strong",
+      "text": "Make the robot arm look hand-carved from warm-brown polished wood with brass joint rings and brass gripper fingers, keeping its exact shape, size, joints and motion. The result must look like real-world footage from a physical camera: photorealistic materials, lighting and sensor noise, not a simulator or CGI render. Keep the robot's shape, every movement of the robot and the manipulated object, and every contact exactly as in the input video; the camera viewpoint does not change.",
+      "fidelity_question": "Does the robot arm look like it is made of wood?",
+      "reference_images": []
+    }
+  ]
+}

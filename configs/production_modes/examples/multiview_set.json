@@ -1,0 +1,27 @@
+{
+  "mode": "multiview_set",
+  "embodiment_id": "aloha-agilex",
+  "source_action": "<source_action_id>",
+  "visual_action": "<one_target_camera_robot_rgb_dir>",
+  "camera": {
+    "id": "canonical_camera"
+  },
+  "target_camera": {
+    "id": "<this_target_camera>",
+    "K": "<K>",
+    "T_world_to_camera": "<T>"
+  },
+  "references": [
+    {
+      "path": "<same_canonical_anchor.mp4>",
+      "role": "anchor_video",
+      "media_type": "video",
+      "description": "shared anchor for every target view"
+    }
+  ],
+  "task_text": "generate one synchronized target view",
+  "metadata": {
+    "multiview_group_id": "<episode_group>",
+    "target_index": 0
+  }
+}

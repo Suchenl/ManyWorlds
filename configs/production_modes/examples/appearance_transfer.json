@@ -1,0 +1,22 @@
+{
+  "mode": "appearance_transfer",
+  "embodiment_id": "aloha-agilex",
+  "source_action": "<source_action_id>",
+  "visual_action": "<appearance_modified_robot_rgb_dir>",
+  "camera": {
+    "id": "head_camera"
+  },
+  "scene_spec": {
+    "appearance_spec": {
+      "base_color": "<rgb or named swatch>",
+      "roughness": "<0..1>",
+      "metallic": "<0..1>",
+      "texture": "<optional>"
+    }
+  },
+  "references": [],
+  "task_text": "preserve the action and scene while changing robot surface appearance",
+  "metadata": {
+    "appearance_source": "deterministic_pbr_spec"
+  }
+}

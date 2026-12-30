@@ -1,0 +1,19 @@
+{
+  "mode": "trajectory_derived",
+  "embodiment_id": "<target_embodiment>",
+  "source_action": "<verified_transformed_action>",
+  "visual_action": "<transformed_robot_rgb_dir>",
+  "camera": {
+    "id": "<camera_id>"
+  },
+  "transform_spec": {
+    "method": "fk_se3_sequential_ik",
+    "source_embodiment": "<source>",
+    "target_embodiment": "<target>",
+    "validation_report": "<retarget_report.json>"
+  },
+  "task_text": "preserve task semantics under the verified transformed trajectory",
+  "metadata": {
+    "secondary_capability": true
+  }
+}

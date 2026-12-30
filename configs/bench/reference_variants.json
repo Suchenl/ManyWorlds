@@ -1,0 +1,30 @@
+{
+  "_doc": "W3 answer-known reference videos (docs/evaluation_protocol.md §6.1). Magnitudes and edit tiers; read by src/manyworlds/bench/reference/spec.py.",
+  "render": {"height": 480, "width": 480, "fps": 20, "frame_stride": 1},
+  "edits": {
+    "scene":            {"mild": {"wall": 0.30}, "moderate": {"wall": 0.60, "floor": 0.60}, "strong": {"wall": 0.95, "floor": 0.95, "cab": 0.95, "counter": 0.95}},
+    "material":         {"mild": {"counter": 0.30}, "moderate": {"counter": 0.60, "cab": 0.60}, "strong": {"counter": 0.95, "cab": 0.95}},
+    "lighting":         {"mild": {"diffuse": 0.8, "ambient": 0.9, "headlight": 0.9, "tint": [1.0, 0.95, 0.88], "shift": [0.0, 0.0, 0.0]},
+                         "moderate": {"diffuse": 0.7, "ambient": 0.8, "headlight": 0.75, "tint": [1.0, 0.82, 0.62], "shift": [0.6, 0.4, 0.0]},
+                         "strong": {"diffuse": 1.8, "ambient": 0.55, "headlight": 0.5, "tint": [0.6, 0.75, 1.0], "shift": [-0.8, 0.8, 0.0]}},
+    "clutter":          {"mild": {"count": 2}, "moderate": {"count": 5}, "strong": {"count": 10}},
+    "robot_appearance": {"mild": {"mode": "tint", "rgb": [0.95, 0.88, 0.78]},
+                         "moderate": {"mode": "paint_light", "rgb": [0.95, 0.45, 0.10]},
+                         "strong": {"mode": "paint_all", "rgb": [0.12, 0.30, 0.85], "specular": 1.0, "shininess": 1.0, "reflectance": 0.3}}
+  },
+  "clutter_placement": {"_doc": "per source-set overrides of plan_clutter(); RoboCasa365 kitchens have upper cabinets / appliances right above the counters", "robocasa365": {"ray_height_m": 0.35, "surfaces": ["counter", "stove", "island"]}},
+  "_edit_doc": "scene/material values are the target colour-distance percentile of the replacement RoboCasa generative texture relative to the episode's own texture in that slot (0 = most similar other texture, 1 = most different).",
+  "negatives": {
+    "ee_offset":          {"magnitudes": [0.01, 0.02, 0.04, 0.08], "unit": "m", "ramp_frames": 10},
+    "time_warp":          {"magnitudes": [-0.3, -0.2, -0.1, 0.1, 0.2, 0.3], "unit": "speed_frac"},
+    "gripper_mistime":    {"magnitudes": [-12, -6, -3, 3, 6, 12], "unit": "frames"},
+    "object_delete":      {"magnitudes": [1], "unit": "flag", "onset_frac": 0.25},
+    "object_move":        {"magnitudes": [0.05, 0.10, 0.20], "unit": "m", "onset_frac": 0.25, "ramp_frames": 5},
+    "object_left_behind": {"magnitudes": [1], "unit": "flag"},
+    "object_replace":     {"magnitudes": [1], "unit": "flag", "rigid_only": true},
+    "object_slide":       {"magnitudes": [0.02, 0.05, 0.10], "unit": "m"},
+    "object_scale":       {"magnitudes": [-0.4, -0.2, -0.1, 0.1, 0.2, 0.4], "unit": "scale_frac"},
+    "background_warp":    {"magnitudes": [0.005, 0.01, 0.02], "unit": "frac_diag", "fixed_camera_only": true}
+  },
+  "edited_negatives": {"_doc": "every negative is also rendered under one edit (round-robin over the 15 edit tiers) and paired with that edited positive", "enabled": true, "cameras": ["robot0_agentview_left"]}
+}

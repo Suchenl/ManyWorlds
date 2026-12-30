@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "dataset": "oxe_toto",
+  "source_set": "w4b_extra",
+  "tier": "broad",
+  "module": "manyworlds.bench.sources_extra.oxe",
+  "description": "Open X-Embodiment subsets (gt_kind = tracker_pseudo; no calibration in any of them).",
+  "strata": {
+    "camera": {
+      "image": 12
+    }
+  },
+  "episodes": [
+    {
+      "source_id": "oxe-toto-4bde863e1b",
+      "episode_key": "toto-test.tfrecord-00011-of-00052#0",
+      "T": 457,
+      "instruction": "pour",
+      "has_gripper": true,
+      "height": 480,
+      "width": 640,
+      "domain": "oxe_toto",
+      "rank": 0,
+      "camera": "image"
+    },
+    {
+      "source_id": "oxe-toto-ca5fe414fe",
+      "episode_key": "toto-test.tfrecord-00006-of-00052#0",
+      "T": 159,
+      "instruction": "pour",
+      "has_gripper": true,
+      "height": 480,
+      "width": 640,
+      "domain": "oxe_toto",
+      "rank": 1,
+      "camera": "image"
+    },
+    {
+      "source_id": "oxe-toto-54f077edf2",
+      "episode_key": "toto-test.tfrecord-00018-of-00052#1",
+      "T": 421,
+      "instruction": "pour",
+      "has_gripper": true,
+      "height": 480,
+      "width": 640,
+      "domain": "oxe_toto",
+      "rank": 2,
+      "camera": "image"
+    },
+    {
+      "source_id": "oxe-toto-dc0f30e59c",
+      "episode_key": "toto-test.tfrecord-00014-of-00052#1",
+      "T": 176,
+      "instruction": "pour",
+      "has_gripper": true,
+      "height": 480,
+      "width": 640,
+      "domain": "oxe_toto",
+      "rank": 3,
+      "camera": "image"
+    },
+    {
+      "source_id": "oxe-toto-7f1c312af5",
+      "episode_key": "toto-test.tfrecord-00009-of-00052#3",
+      "T": 261,
+      "instruction": "pour",
+      "has_gripper": true,
+      "height": 480,
+      "width": 640,
+      "domain": "oxe_toto",
+      "rank": 4,
+      "camera": "image"
+    },
+    {
+      "source_id": "oxe-toto-43e1f40597",
+      "episode_key": "toto-test.tfrecord-00018-of-00052#0",
+      "T": 330,
+      "instruction": "pour",
+      "has_gripper": true,
+      "height": 480,
+      "width": 640,
+      "domain": "oxe_toto",
+      "rank": 5,
+      "camera": "image"
+    },
+    {
+      "source_id": "oxe-toto-dfa2727872",
+      "episode_key": "toto-test.tfrecord-00011-of-00052#1",
+      "T": 669,
+      "instruction": "pour",
+      "has_gripper": true,
+      "height": 480,
+      "width": 640,
+      "domain": "oxe_toto",
+      "rank": 6,
+      "camera": "image"
+    },
+    {
+      "source_id": "oxe-toto-3e7b44cb89",
+      "episode_key": "toto-test.tfrecord-00000-of-00052#0",
+      "T": 510,
+      "instruction": "pour",
+      "has_gripper": true,
+      "height": 480,
+      "width": 640,
+      "domain": "oxe_toto",
+      "rank": 7,
+      "camera": "image"
+    },
+    {
+      "source_id": "oxe-toto-071e65f221",
+      "episode_key": "toto-test.tfrecord-00007-of-00052#0",
+      "T": 196,
+      "instruction": "pour",
+      "has_gripper": true,
+      "height": 480,
+      "width": 640,
+      "domain": "oxe_toto",
+      "rank": 8,
+      "camera": "image"
+    },
+    {
+      "source_id": "oxe-toto-e5bd8e8d25",
+      "episode_key": "toto-test.tfrecord-00013-of-00052#0",
+      "T": 228,
+      "instruction": "pour",
+      "has_gripper": true,
+      "height": 480,
+      "width": 640,
+      "domain": "oxe_toto",
+      "rank": 9,
+      "camera": "image"
+    },
+    {
+      "source_id": "oxe-toto-1854b45929",
+      "episode_key": "toto-test.tfrecord-00001-of-00052#1",
+      "T": 322,
+      "instruction": "pour",
+      "has_gripper": true,
+      "height": 480,
+      "width": 640,
+      "domain": "oxe_toto",
+      "rank": 10,
+      "camera": "image"
+    },
+    {
+      "source_id": "oxe-toto-ff4f3935b7",
+      "episode_key": "toto-test.tfrecord-00015-of-00052#0",
+      "T": 253,
+      "instruction": "pour",
+      "has_gripper": true,
+      "height": 480,
+      "width": 640,
+      "domain": "oxe_toto",
+      "rank": 11,
+      "camera": "image"
+    }
+  ],
+  "final": {
+    "sources": [
+      "oxe-toto-4bde863e1b",
+      "oxe-toto-ca5fe414fe",
+      "oxe-toto-54f077edf2",
+      "oxe-toto-dc0f30e59c",
+      "oxe-toto-7f1c312af5",
+      "oxe-toto-43e1f40597",
+      "oxe-toto-dfa2727872",
+      "oxe-toto-3e7b44cb89",
+      "oxe-toto-071e65f221",
+      "oxe-toto-e5bd8e8d25",
+      "oxe-toto-1854b45929",
+      "oxe-toto-ff4f3935b7"
+    ],
+    "missing": []
+  }
+}

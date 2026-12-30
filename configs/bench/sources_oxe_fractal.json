@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "dataset": "oxe_fractal",
+  "source_set": "w4b_extra",
+  "tier": "broad",
+  "module": "manyworlds.bench.sources_extra.oxe",
+  "description": "Open X-Embodiment subsets (gt_kind = tracker_pseudo; no calibration in any of them).",
+  "strata": {
+    "camera": {
+      "image": 15
+    }
+  },
+  "episodes": [
+    {
+      "source_id": "oxe-fractal-09acf09bc7",
+      "episode_key": "fractal20220817_data-train.tfrecord-01023-of-01024#40",
+      "T": 32,
+      "instruction": "close top drawer",
+      "has_gripper": true,
+      "height": 256,
+      "width": 320,
+      "domain": "oxe_fractal",
+      "rank": 0,
+      "camera": "image"
+    },
+    {
+      "source_id": "oxe-fractal-48368370ac",
+      "episode_key": "fractal20220817_data-train.tfrecord-01023-of-01024#11",
+      "T": 47,
+      "instruction": "open bottom drawer",
+      "has_gripper": true,
+      "height": 256,
+      "width": 320,
+      "domain": "oxe_fractal",
+      "rank": 1,
+      "camera": "image"
+    },
+    {
+      "source_id": "oxe-fractal-b947069aae",
+      "episode_key": "fractal20220817_data-train.tfrecord-01023-of-01024#6",
+      "T": 17,
+      "instruction": "knock redbull can over",
+      "has_gripper": true,
+      "height": 256,
+      "width": 320,
+      "domain": "oxe_fractal",
+      "rank": 2,
+      "camera": "image"
+    },
+    {
+      "source_id": "oxe-fractal-d0bb7a3e14",
+      "episode_key": "fractal20220817_data-train.tfrecord-01023-of-01024#43",
+      "T": 14,
+      "instruction": "pick green jalapeno chip bag",
+      "has_gripper": true,
+      "height": 256,
+      "width": 320,
+      "domain": "oxe_fractal",
+      "rank": 3,
+      "camera": "image"
+    },
+    {
+      "source_id": "oxe-fractal-337812c7fd",
+      "episode_key": "fractal20220817_data-train.tfrecord-01023-of-01024#15",
+      "T": 34,
+      "instruction": "move green can near redbull can",
+      "has_gripper": true,
+      "height": 256,
+      "width": 320,
+      "domain": "oxe_fractal",
+      "rank": 4,
+      "camera": "image"
+    },
+    {
+      "source_id": "oxe-fractal-9bd1901ec1",
+      "episode_key": "fractal20220817_data-train.tfrecord-01023-of-01024#33",
+      "T": 43,
+      "instruction": "place water bottle into bottom drawer",
+      "has_gripper": true,
+      "height": 256,
+      "width": 320,
+      "domain": "oxe_fractal",
+      "rank": 5,
+      "camera": "image"
+    },
+    {
+      "source_id": "oxe-fractal-805862f4a8",
+      "episode_key": "fractal20220817_data-train.tfrecord-01023-of-01024#32",
+      "T": 28,
+      "instruction": "close top drawer",
+      "has_gripper": true,
+      "height": 256,
+      "width": 320,
+      "domain": "oxe_fractal",
+      "rank": 6,
+      "camera": "image"
+    },
+    {
+      "source_id": "oxe-fractal-f38eaf17e9",
+      "episode_key": "fractal20220817_data-train.tfrecord-01023-of-01024#8",
+      "T": 78,
+      "instruction": "open top drawer",
+      "has_gripper": true,
+      "height": 256,
+      "width": 320,
+      "domain": "oxe_fractal",
+      "rank": 7,
+      "camera": "image"
+    },
+    {
+      "source_id": "oxe-fractal-000cf76ad8",
+      "episode_key": "fractal20220817_data-train.tfrecord-01023-of-01024#7",
+      "T": 29,
+      "instruction": "knock green can over",
+      "has_gripper": true,
+      "height": 256,
+      "width": 320,
+      "domain": "oxe_fractal",
+      "rank": 8,
+      "camera": "image"
+    },
+    {
+      "source_id": "oxe-fractal-0e21053f91",
+      "episode_key": "fractal20220817_data-train.tfrecord-01023-of-01024#35",
+      "T": 87,
+      "instruction": "pick green can from middle shelf of fridge",
+      "has_gripper": true,
+      "height": 256,
+      "width": 320,
+      "domain": "oxe_fractal",
+      "rank": 9,
+      "camera": "image"
+    },
+    {
+      "source_id": "oxe-fractal-0ed4eaa245",
+      "episode_key": "fractal20220817_data-train.tfrecord-01023-of-01024#42",
+      "T": 28,
+      "instruction": "move pepsi can near orange can",
+      "has_gripper": true,
+      "height": 256,
+      "width": 320,
+      "domain": "oxe_fractal",
+      "rank": 10,
+      "camera": "image"
+    },
+    {
+      "source_id": "oxe-fractal-50b657555d",
+      "episode_key": "fractal20220817_data-train.tfrecord-01023-of-01024#12",
+      "T": 46,
+      "instruction": "place green rice chip bag into bottom drawer",
+      "has_gripper": true,
+      "height": 256,
+      "width": 320,
+      "domain": "oxe_fractal",
+      "rank": 11,
+      "camera": "image"
+    },
+    {
+      "source_id": "oxe-fractal-5bf57cbd9d",
+      "episode_key": "fractal20220817_data-train.tfrecord-01023-of-01024#20",
+      "T": 54,
+      "instruction": "close bottom drawer",
+      "has_gripper": true,
+      "height": 256,
+      "width": 320,
+      "domain": "oxe_fractal",
+      "rank": 12,
+      "camera": "image"
+    },
+    {
+      "source_id": "oxe-fractal-9d7637bd15",
+      "episode_key": "fractal20220817_data-train.tfrecord-01023-of-01024#2",
+      "T": 88,
+      "instruction": "open middle drawer",
+      "has_gripper": true,
+      "height": 256,
+      "width": 320,
+      "domain": "oxe_fractal",
+      "rank": 13,
+      "camera": "image"
+    },
+    {
+      "source_id": "oxe-fractal-b0135e9398",
+      "episode_key": "fractal20220817_data-train.tfrecord-01023-of-01024#0",
+      "T": 37,
+      "instruction": "knock blue plastic bottle over",
+      "has_gripper": true,
+      "height": 256,
+      "width": 320,
+      "domain": "oxe_fractal",
+      "rank": 14,
+      "camera": "image"
+    }
+  ],
+  "final": {
+    "sources": [
+      "oxe-fractal-09acf09bc7",
+      "oxe-fractal-48368370ac",
+      "oxe-fractal-b947069aae",
+      "oxe-fractal-d0bb7a3e14",
+      "oxe-fractal-337812c7fd",
+      "oxe-fractal-9bd1901ec1",
+      "oxe-fractal-805862f4a8",
+      "oxe-fractal-f38eaf17e9",
+      "oxe-fractal-000cf76ad8",
+      "oxe-fractal-0e21053f91",
+      "oxe-fractal-0ed4eaa245",
+      "oxe-fractal-50b657555d",
+      "oxe-fractal-5bf57cbd9d",
+      "oxe-fractal-9d7637bd15",
+      "oxe-fractal-b0135e9398"
+    ],
+    "missing": []
+  }
+}

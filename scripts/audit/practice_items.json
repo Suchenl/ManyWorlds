@@ -1,0 +1,142 @@
+{
+  "note": "人工审核练习样本，来源轨迹均排除在正式审核样本之外。示例判定来源和核验程度不一，包括既有标签、模型判断和目视核对；仅用于熟悉四题口径，不是统一的独立人工真值，不进入正式统计。",
+  "items": [
+    {
+      "item": "p1",
+      "run": "h3_sv_turbo",
+      "unit": "rt-franka_franka-shake_bottle_horizontally-randomized-pub127-head__clutter_moderate",
+      "type": "usable",
+      "ref": {
+        "action_compatible": "yes",
+        "start_state": "no",
+        "edit_completion": "complete",
+        "overall_usability": "yes",
+        "issue_reasons": []
+      },
+      "explain_zh": "合格样本：机器人轨迹、相机、被操作物体都与原视频一致，桌面按要求变杂乱，没有多余机械臂。",
+      "origin": "ghost/labels2.json (usable, no ghost)"
+    },
+    {
+      "item": "p2",
+      "run": "h3_sv_turbo",
+      "unit": "oxe-fractal-b2766d69ce__robot_appearance_moderate",
+      "type": "robot_motion",
+      "ref": {
+        "action_compatible": "no",
+        "start_state": "no",
+        "edit_completion": "complete",
+        "overall_usability": "no",
+        "issue_reasons": ["robot_motion"]
+      },
+      "explain_zh": "机器人动作不同：第 21-27 帧生成视频里机械臂抬得很高，原视频的机械臂一直较低。动作标签已不对应。",
+      "origin": "kp_redesign/labels_pck24.json p18 (B)"
+    },
+    {
+      "item": "p3",
+      "run": "h3_sv_turbo",
+      "unit": "oxe-bridge-ep38644-image0__object_mild",
+      "type": "camera",
+      "ref": {
+        "action_compatible": "no",
+        "start_state": "no",
+        "edit_completion": "complete",
+        "overall_usability": "no",
+        "issue_reasons": ["camera"]
+      },
+      "explain_zh": "相机变了：生成视频被重新取景/放大，机械臂的大小和位置随之改变。相机变化本身就使样本不可用。",
+      "origin": "kp_redesign/labels_pck24.json p13 (B)"
+    },
+    {
+      "item": "p4",
+      "run": "h3_sv_turbo",
+      "unit": "rt-ur5_ur5-place_can_basket-clean-pub21-head__clutter_mild",
+      "type": "object",
+      "ref": {
+        "action_compatible": "no",
+        "start_state": "no",
+        "edit_completion": "complete",
+        "overall_usability": "no",
+        "issue_reasons": ["object_behavior"]
+      },
+      "explain_zh": "被操作物体不一致：易拉罐被复制，一个留在右侧边缘，另一个出现在篮子里。物体的运动与原视频不符。",
+      "origin": "ghost/labels2.json (ghost_obj)"
+    },
+    {
+      "item": "p5",
+      "run": "h3_sv_turbo",
+      "unit": "rt-franka_franka-place_empty_cup-clean-pub44-head__robot_appearance_strong",
+      "type": "ghost_arm",
+      "ref": {
+        "action_compatible": "no",
+        "start_state": "no",
+        "edit_completion": "complete",
+        "overall_usability": "no",
+        "issue_reasons": ["ghost_robot"]
+      },
+      "explain_zh": "多出一条机械臂：右侧出现第二条玫瑰金色机械臂，原视频中不存在，也不对应任何记录的动作。",
+      "origin": "ghost/labels.json (ghost_arm)"
+    },
+    {
+      "item": "p6",
+      "run": "h3_sv_turbo_pf",
+      "unit": "rt-aloha-place_can_basket-clean-pub2-head__robot_appearance_mild",
+      "type": "ghost_arm",
+      "ref": {
+        "action_compatible": "no",
+        "start_state": "no",
+        "edit_completion": "complete",
+        "overall_usability": "no",
+        "issue_reasons": ["ghost_robot"]
+      },
+      "explain_zh": "机械臂提前出现：第 8 帧生成视频里机械臂已在篮子旁，而原视频此时还没有机械臂入画。",
+      "origin": "kp_redesign/labels_pck24.json p17 (B)"
+    },
+    {
+      "item": "p7",
+      "run": "h3_sv_turbo",
+      "unit": "rt-ur5_ur5-move_pillbottle_pad-clean-pub48-head__lighting_strong",
+      "type": "exposure",
+      "ref": {
+        "action_compatible": "unsure",
+        "start_state": "no",
+        "edit_completion": "complete",
+        "overall_usability": "no",
+        "issue_reasons": ["visibility"]
+      },
+      "explain_zh": "画面过暗：光照编辑过强，机器人和物体几乎看不清，无法确认动作；即使编辑'生效'也不可用。",
+      "origin": "gatev9/exposure_labels.jsonl (X, eye unusable)"
+    },
+    {
+      "item": "p8",
+      "run": "h3_sv_turbo_s1",
+      "unit": "rh20t-t0043u0007s0002c0004-104422070011__scene_mild",
+      "type": "edit_missing",
+      "ref": {
+        "action_compatible": "yes",
+        "start_state": "no",
+        "edit_completion": "no",
+        "overall_usability": "no",
+        "issue_reasons": []
+      },
+      "explain_zh": "编辑没有生效：要求更换场景，但生成视频与原视频几乎一样。动作虽然正确，却不是一个有效的增广样本，记为不可用。（参考答案来自 VLM 编辑判定 p_edit≈0，请标注员自己核对。）",
+      "origin": "scan_v8r: failed only p_edit, excluded source"
+    },
+    {
+      "item": "p9",
+      "run": "h3_sv_turbo",
+      "unit": "rc-PickPlaceToasterToCounter-ep000039-right__lighting_moderate",
+      "type": "start_state",
+      "ref": {
+        "action_compatible": "yes",
+        "start_state": "yes",
+        "edit_completion": "complete",
+        "overall_usability": "no",
+        "issue_reasons": []
+      },
+      "task": "Place the toasted item on a plate.",
+      "edit": "Light the scene with a strong cool lamp placed low on one side and pointing upward, casting tall sharp shadows across the woven wall behind the arms.",
+      "explain_zh": "模型判断来源：Opus 5.5 将物体行为标为不同、样本标为不可用，并备注吐司从第 3 秒起提前出现在盘子里且重复出现；GPT-5.6 也判为物体不同、不可用。起始状态泄漏检查器（Qwen3.8-27B）给出 0.706，且已人工目视核对。按当前四题口径整理的练习示例判定为：原始动作适用、开头已出现任务进度、编辑完成、整体不可用。这些模型输出和练习示例判定都不是独立人工真值。",
+      "origin": "fresh test 1 (v10/fresh300 f25f029169d): Opus note 'toast already on plate from t=3, duplicated', p_leak 0.71; checked by eye"
+    }
+  ]
+}

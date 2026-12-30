@@ -1,0 +1,35 @@
+# Machine-local model paths supplied by the user or observed during the
+# successful RoboRender canary. These weights are not part of this repository.
+recorded_at: "2026-10-21"
+
+videochat_captioner:
+  user_supplied_directory: "${MANYWORLDS_MODELS}/OpenGVLab/VideoChat-Flash-Qwen2-7B_res448"
+  notes:
+    - "Not used by the RoboRender canary. Check its shard files before any future SRS/captioning run."
+
+roborender:
+  lora:
+    user_supplied_download_directory: "${MANYWORLDS_MODELS}/Robotics/RoboRender-Video/roborender_lora.safetensors/"
+    actual_file: "${MANYWORLDS_MODELS}/Robotics/RoboRender-Video/roborender_lora.safetensors/roborender_lora.safetensors"
+    observed_size_bytes: 699995040
+    run_environment_variable: ROBORENDER_LORA
+    run_command: >-
+      ROBORENDER_LORA=${MANYWORLDS_MODELS}/Robotics/RoboRender-Video/roborender_lora.safetensors/roborender_lora.safetensors
+      bash experiments/20261021_external_engine_audit/run.sh
+    notes:
+      - "The Hugging Face download location is a directory named with the .safetensors suffix; the actual weight file is nested inside it."
+      - "The successful run used the nested file via ROBORENDER_LORA; the runner created only an ignored symlink under runs/."
+
+wan2_1_fun_control:
+  control_specific_dit_directory: "${MANYWORLDS_MODELS}/Wan-AI/Wan2.1-Fun-V1.1-1.3B-Control/"
+  control_specific_dit_file: "${MANYWORLDS_MODELS}/Wan-AI/Wan2.1-Fun-V1.1-1.3B-Control/diffusion_pytorch_model.safetensors"
+  observed_dit_size_bytes: 3129305312
+  shared_components_directory: "${MANYWORLDS_MODELS}/Wan-AI/Wan2.1-Fun-V1.1-1.3B-Control-Camera/"
+  shared_components_selected_by_offline_preflight:
+    - "Wan2.1_VAE.pth"
+    - "models_t5_umt5-xxl-enc-bf16.pth"
+    - "models_clip_open-clip-xlm-roberta-large-vit-huge-14.pth"
+    - "google/umt5-xxl/"
+  notes:
+    - "Use the Control directory for the Control-specific DiT. The Camera directory supplies only the shared VAE, text/image encoders, and tokenizer."
+    - "Do not substitute the Camera DiT."

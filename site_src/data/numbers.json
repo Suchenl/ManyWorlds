@@ -1,0 +1,904 @@
+{
+ "values": {
+  "nGen": "129,272",
+  "nRel": "80,894",
+  "nRelK": "81",
+  "nRej": "47,931",
+  "nUnsc": "447",
+  "pRel": "62.6",
+  "pRelExact": "62.58",
+  "nSrc": "6,862",
+  "nSrcRel": "6,414",
+  "nEmb": "25",
+  "nColl": "26",
+  "nEmbRel": "25",
+  "nCollRel": "26",
+  "nFam": "6",
+  "nCombo": "11,689",
+  "nRelCombo": "6,396",
+  "nSrcRoboTwin": "0",
+  "nSrcRoboCasa": "0",
+  "nSrcRealColl": "4,890",
+  "nCollReal": "22",
+  "nCollSim": "4",
+  "pRelPerTraj": "12.6",
+  "nSim": "36,462",
+  "nReal": "92,810",
+  "nRelSim": "20,030",
+  "nRelReal": "60,864",
+  "nReqPerSrcMax": "26",
+  "nSrcNoObj": "504",
+  "nSrcObj": "6,358",
+  "pFirst": "61.7",
+  "pRetryOne": "2.0",
+  "nRetryTwo": "275",
+  "nSeedRetryUnits": "11,005",
+  "nSeedRetryOutsideFrame": "5,503",
+  "pRetryOneFrame": "8.3",
+  "pFirstFrame": "58.1",
+  "nGhostFixAttempts": "1,003",
+  "nRelFramesM": "14.02",
+  "nRelFrames": "14.0M",
+  "nRelHours": "162",
+  "nRelHoursExact": "162.3",
+  "nSrcHours": "202",
+  "nSrcHoursExact": "202.3",
+  "nSrcFramesM": "15.32",
+  "nAttempts": "141,525",
+  "nAttemptsExtra": "12,253",
+  "pAttPerUnit": "1.09",
+  "nSuperseded": "5,689",
+  "nRenderLogged": "141,522",
+  "nMotionLogged": "135,446",
+  "nGPUh": "4,509",
+  "nGPUhExact": "4,508.6",
+  "nGPUhRender": "2,349.9",
+  "nGPUhVerify": "2,158.7",
+  "nGPUhScore": "1,690.4",
+  "nGPUhMotion": "412.3",
+  "nGPUhTemporal": "45.4",
+  "nGPUhGhost": "9.8",
+  "nGPUhStart": "0.9",
+  "nRenderSPerAtt": "60",
+  "nVerifySPerAtt": "55",
+  "nSPerAtt": "115",
+  "nPerGPUh": "17.9",
+  "nPerGPUhExact": "17.94",
+  "nAttPerGPUh": "31",
+  "nUnitsPerGPUh": "28.7",
+  "pRejStart": "10",
+  "pRejCam": "31",
+  "pRejMot": "47",
+  "pRejObj": "1",
+  "pRejEdit": "21",
+  "pRejGhost": "7",
+  "pRejTemp": "25",
+  "pRejVis": "0",
+  "pRelReal": "66",
+  "pRelSim": "55",
+  "pRelRoboTwin": "51",
+  "pRTRejMot": "68",
+  "pRelMild": "67",
+  "pRelModerate": "64",
+  "pRelStrong": "58",
+  "pRelScene": "51",
+  "nUnitsScene": "20,177",
+  "pRelSceneMild": "72",
+  "nUnitsSceneMild": "6,782",
+  "pRelSceneModerate": "45",
+  "nUnitsSceneModerate": "6,703",
+  "pRelSceneStrong": "34",
+  "nUnitsSceneStrong": "6,692",
+  "pRelLighting": "55",
+  "nUnitsLighting": "20,306",
+  "pRelLightingMild": "40",
+  "nUnitsLightingMild": "6,796",
+  "pRelLightingModerate": "70",
+  "nUnitsLightingModerate": "6,793",
+  "pRelLightingStrong": "57",
+  "nUnitsLightingStrong": "6,717",
+  "pRelMaterial": "66",
+  "nUnitsMaterial": "20,176",
+  "pRelMaterialMild": "73",
+  "nUnitsMaterialMild": "6,734",
+  "pRelMaterialModerate": "66",
+  "nUnitsMaterialModerate": "6,726",
+  "pRelMaterialStrong": "59",
+  "nUnitsMaterialStrong": "6,716",
+  "pRelDistract": "73",
+  "nUnitsDistract": "20,204",
+  "pRelDistractMild": "73",
+  "nUnitsDistractMild": "6,738",
+  "pRelDistractModerate": "74",
+  "nUnitsDistractModerate": "6,739",
+  "pRelDistractStrong": "72",
+  "nUnitsDistractStrong": "6,727",
+  "pRelRobot": "70",
+  "nUnitsRobot": "20,070",
+  "pRelRobotMild": "72",
+  "nUnitsRobotMild": "6,690",
+  "pRelRobotModerate": "67",
+  "nUnitsRobotModerate": "6,690",
+  "pRelRobotStrong": "69",
+  "nUnitsRobotStrong": "6,690",
+  "pRelObject": "66",
+  "nUnitsObject": "16,650",
+  "pRelObjectMild": "72",
+  "nUnitsObjectMild": "6,358",
+  "pRelObjectModerate": "64",
+  "nUnitsObjectModerate": "6,358",
+  "pRelObjectStrong": "60",
+  "nUnitsObjectStrong": "3,934",
+  "pRelFourMin": "66",
+  "pRelFourMax": "73",
+  "nUnscFamMin": "31",
+  "nUnscFamMax": "175",
+  "pSceneECC": "32",
+  "pLightMildRejEdit": "84",
+  "pAllChecks": "78.5",
+  "pPartial": "21.5",
+  "pStrict": "25.9",
+  "pEvObjMissing": "16",
+  "pEvMotVseven": "2",
+  "pEvMotNone": "7",
+  "pEvCamStruct": "2",
+  "nRelGateEleven": "80,894",
+  "pRelGateEleven": "62.6",
+  "nFrame": "30,914",
+  "nFrameRel": "19,010",
+  "pFrameRel": "61.5",
+  "nFrameScored": "30,619"
+ },
+ "families": [
+  {
+   "family": "scene",
+   "units": 20177,
+   "released": 10232,
+   "rejected": 9914,
+   "unscored": 31,
+   "rate": 50.7,
+   "rate_by_strength": {
+    "mild": 72.4,
+    "moderate": 45.2,
+    "strong": 34.3
+   },
+   "units_by_strength": {
+    "mild": 6782,
+    "moderate": 6703,
+    "strong": 6692
+   },
+   "rejected_share": {
+    "Start": 6.4,
+    "Cam": 69.7,
+    "Mot": 60.8,
+    "Obj": 0.9,
+    "Edit": 4.1,
+    "Ghost": 3.0,
+    "Temp": 25.4,
+    "Vis": 0.0
+   }
+  },
+  {
+   "family": "lighting",
+   "units": 20306,
+   "released": 11253,
+   "rejected": 8878,
+   "unscored": 175,
+   "rate": 55.4,
+   "rate_by_strength": {
+    "mild": 40.0,
+    "moderate": 69.6,
+    "strong": 56.7
+   },
+   "units_by_strength": {
+    "mild": 6796,
+    "moderate": 6793,
+    "strong": 6717
+   },
+   "rejected_share": {
+    "Start": 7.3,
+    "Cam": 22.8,
+    "Mot": 34.3,
+    "Obj": 1.0,
+    "Edit": 45.4,
+    "Ghost": 2.3,
+    "Temp": 15.6,
+    "Vis": 1.9
+   }
+  },
+  {
+   "family": "material",
+   "units": 20176,
+   "released": 13290,
+   "rejected": 6847,
+   "unscored": 39,
+   "rate": 65.9,
+   "rate_by_strength": {
+    "mild": 72.9,
+    "moderate": 65.6,
+    "strong": 59.1
+   },
+   "units_by_strength": {
+    "mild": 6734,
+    "moderate": 6726,
+    "strong": 6716
+   },
+   "rejected_share": {
+    "Start": 8.8,
+    "Cam": 25.4,
+    "Mot": 37.4,
+    "Obj": 1.0,
+    "Edit": 10.3,
+    "Ghost": 2.7,
+    "Temp": 47.1,
+    "Vis": 0.0
+   }
+  },
+  {
+   "family": "clutter",
+   "units": 20204,
+   "released": 14774,
+   "rejected": 5383,
+   "unscored": 47,
+   "rate": 73.1,
+   "rate_by_strength": {
+    "mild": 73.0,
+    "moderate": 74.5,
+    "strong": 71.9
+   },
+   "units_by_strength": {
+    "mild": 6738,
+    "moderate": 6739,
+    "strong": 6727
+   },
+   "rejected_share": {
+    "Start": 11.1,
+    "Cam": 14.7,
+    "Mot": 61.3,
+    "Obj": 1.7,
+    "Edit": 6.9,
+    "Ghost": 10.5,
+    "Temp": 28.6,
+    "Vis": 0.0
+   }
+  },
+  {
+   "family": "robot_appearance",
+   "units": 20070,
+   "released": 13939,
+   "rejected": 6087,
+   "unscored": 44,
+   "rate": 69.5,
+   "rate_by_strength": {
+    "mild": 72.1,
+    "moderate": 67.0,
+    "strong": 69.3
+   },
+   "units_by_strength": {
+    "mild": 6690,
+    "moderate": 6690,
+    "strong": 6690
+   },
+   "rejected_share": {
+    "Start": 14.8,
+    "Cam": 8.2,
+    "Mot": 47.6,
+    "Obj": 1.3,
+    "Edit": 9.0,
+    "Ghost": 22.3,
+    "Temp": 18.9,
+    "Vis": 0.0
+   }
+  },
+  {
+   "family": "object",
+   "units": 16650,
+   "released": 11010,
+   "rejected": 5567,
+   "unscored": 73,
+   "rate": 66.1,
+   "rate_by_strength": {
+    "mild": 72.4,
+    "moderate": 63.7,
+    "strong": 59.9
+   },
+   "units_by_strength": {
+    "mild": 6358,
+    "moderate": 6358,
+    "strong": 3934
+   },
+   "rejected_share": {
+    "Start": 15.8,
+    "Cam": 4.3,
+    "Mot": 40.1,
+    "Obj": 3.7,
+    "Edit": 42.2,
+    "Ghost": 2.5,
+    "Temp": 15.8,
+    "Vis": 0.0
+   }
+  },
+  {
+   "family": "compositional",
+   "units": 11689,
+   "released": 6396,
+   "rejected": 5255,
+   "unscored": 38,
+   "rate": 54.7,
+   "rejected_share": {
+    "Start": 7.3,
+    "Cam": 49.1,
+    "Mot": 45.1,
+    "Obj": 0.8,
+    "Edit": 34.2,
+    "Ghost": 13.0,
+    "Temp": 23.5,
+    "Vis": 0.2
+   }
+  }
+ ],
+ "coverage": [
+  {
+   "collection": "RoboTwin",
+   "released": 13433,
+   "all_checks_pct": 99.6,
+   "strict_pct": 48.8,
+   "real": false
+  },
+  {
+   "collection": "RoboCasa",
+   "released": 3716,
+   "all_checks_pct": 97.2,
+   "strict_pct": 77.5,
+   "real": false
+  },
+  {
+   "collection": "robotwin",
+   "released": 2472,
+   "all_checks_pct": 99.8,
+   "strict_pct": 0.0,
+   "real": false
+  },
+  {
+   "collection": "robocasa",
+   "released": 409,
+   "all_checks_pct": 97.3,
+   "strict_pct": 0.0,
+   "real": false
+  },
+  {
+   "collection": "RoboCOIN",
+   "released": 14487,
+   "all_checks_pct": 76.5,
+   "strict_pct": 0.0,
+   "real": true
+  },
+  {
+   "collection": "Table30",
+   "released": 7311,
+   "all_checks_pct": 69.1,
+   "strict_pct": 56.1,
+   "real": true
+  },
+  {
+   "collection": "RH20T",
+   "released": 6953,
+   "all_checks_pct": 73.3,
+   "strict_pct": 0.0,
+   "real": true
+  },
+  {
+   "collection": "MolmoAct2-BimanualYAM",
+   "released": 4080,
+   "all_checks_pct": 82.6,
+   "strict_pct": 0.0,
+   "real": true
+  },
+  {
+   "collection": "DROID",
+   "released": 3954,
+   "all_checks_pct": 72.6,
+   "strict_pct": 51.3,
+   "real": true
+  },
+  {
+   "collection": "OXE-Fractal",
+   "released": 3746,
+   "all_checks_pct": 79.0,
+   "strict_pct": 62.8,
+   "real": true
+  },
+  {
+   "collection": "AgiBot",
+   "released": 3259,
+   "all_checks_pct": 81.4,
+   "strict_pct": 0.0,
+   "real": true
+  },
+  {
+   "collection": "Dexora",
+   "released": 3127,
+   "all_checks_pct": 49.1,
+   "strict_pct": 0.0,
+   "real": true
+  },
+  {
+   "collection": "RealSource",
+   "released": 2937,
+   "all_checks_pct": 69.2,
+   "strict_pct": 57.1,
+   "real": true
+  },
+  {
+   "collection": "OXE-Bridge",
+   "released": 2847,
+   "all_checks_pct": 62.7,
+   "strict_pct": 48.8,
+   "real": true
+  },
+  {
+   "collection": "Galaxea",
+   "released": 2453,
+   "all_checks_pct": 40.3,
+   "strict_pct": 0.0,
+   "real": true
+  },
+  {
+   "collection": "RoboMIND 2.0",
+   "released": 1612,
+   "all_checks_pct": 85.0,
+   "strict_pct": 0.0,
+   "real": true
+  },
+  {
+   "collection": "table30",
+   "released": 837,
+   "all_checks_pct": 70.4,
+   "strict_pct": 0.0,
+   "real": true
+  },
+  {
+   "collection": "rh20t",
+   "released": 669,
+   "all_checks_pct": 72.9,
+   "strict_pct": 0.0,
+   "real": true
+  },
+  {
+   "collection": "droid",
+   "released": 430,
+   "all_checks_pct": 71.9,
+   "strict_pct": 0.0,
+   "real": true
+  },
+  {
+   "collection": "agibot",
+   "released": 387,
+   "all_checks_pct": 80.4,
+   "strict_pct": 0.0,
+   "real": true
+  },
+  {
+   "collection": "oxe_fractal",
+   "released": 383,
+   "all_checks_pct": 79.9,
+   "strict_pct": 0.0,
+   "real": true
+  },
+  {
+   "collection": "realsource",
+   "released": 381,
+   "all_checks_pct": 70.3,
+   "strict_pct": 0.0,
+   "real": true
+  },
+  {
+   "collection": "dexora",
+   "released": 345,
+   "all_checks_pct": 49.0,
+   "strict_pct": 0.0,
+   "real": true
+  },
+  {
+   "collection": "oxe_bridge",
+   "released": 295,
+   "all_checks_pct": 64.4,
+   "strict_pct": 0.0,
+   "real": true
+  },
+  {
+   "collection": "galaxea",
+   "released": 206,
+   "all_checks_pct": 42.7,
+   "strict_pct": 0.0,
+   "real": true
+  },
+  {
+   "collection": "robomind2",
+   "released": 165,
+   "all_checks_pct": 87.3,
+   "strict_pct": 0.0,
+   "real": true
+  },
+  {
+   "collection": "Simulated",
+   "released": 20030,
+   "all_checks_pct": 99.1,
+   "strict_pct": 47.1,
+   "real": null
+  },
+  {
+   "collection": "Real",
+   "released": 60864,
+   "all_checks_pct": 71.7,
+   "strict_pct": 19.0,
+   "real": null
+  },
+  {
+   "collection": "All",
+   "released": 80894,
+   "all_checks_pct": 78.5,
+   "strict_pct": 25.9,
+   "real": null
+  }
+ ],
+ "collections": [
+  {
+   "collection": "RoboTwin",
+   "units": 26205,
+   "released": 13433,
+   "rate": 51.3,
+   "real": false
+  },
+  {
+   "collection": "RoboCOIN",
+   "units": 19132,
+   "released": 14487,
+   "rate": 75.7,
+   "real": true
+  },
+  {
+   "collection": "RH20T",
+   "units": 12425,
+   "released": 6953,
+   "rate": 56.0,
+   "real": true
+  },
+  {
+   "collection": "Table30",
+   "units": 10480,
+   "released": 7311,
+   "rate": 69.8,
+   "real": true
+  },
+  {
+   "collection": "RoboMIND 2.0",
+   "units": 5318,
+   "released": 1612,
+   "rate": 30.3,
+   "real": true
+  },
+  {
+   "collection": "Dexora",
+   "units": 5285,
+   "released": 3127,
+   "rate": 59.2,
+   "real": true
+  },
+  {
+   "collection": "OXE-Fractal",
+   "units": 5157,
+   "released": 3746,
+   "rate": 72.6,
+   "real": true
+  },
+  {
+   "collection": "OXE-Bridge",
+   "units": 5059,
+   "released": 2847,
+   "rate": 56.3,
+   "real": true
+  },
+  {
+   "collection": "RoboCasa",
+   "units": 4979,
+   "released": 3716,
+   "rate": 74.6,
+   "real": false
+  },
+  {
+   "collection": "MolmoAct2-BimanualYAM",
+   "units": 4975,
+   "released": 4080,
+   "rate": 82.0,
+   "real": true
+  },
+  {
+   "collection": "DROID",
+   "units": 4890,
+   "released": 3954,
+   "rate": 80.9,
+   "real": true
+  },
+  {
+   "collection": "RealSource",
+   "units": 4772,
+   "released": 2937,
+   "rate": 61.5,
+   "real": true
+  },
+  {
+   "collection": "robotwin",
+   "units": 4687,
+   "released": 2472,
+   "rate": 52.7,
+   "real": false
+  },
+  {
+   "collection": "AgiBot",
+   "units": 4457,
+   "released": 3259,
+   "rate": 73.1,
+   "real": true
+  },
+  {
+   "collection": "Galaxea",
+   "units": 3866,
+   "released": 2453,
+   "rate": 63.5,
+   "real": true
+  },
+  {
+   "collection": "rh20t",
+   "units": 1418,
+   "released": 669,
+   "rate": 47.2,
+   "real": true
+  },
+  {
+   "collection": "table30",
+   "units": 1194,
+   "released": 837,
+   "rate": 70.1,
+   "real": true
+  },
+  {
+   "collection": "robomind2",
+   "units": 600,
+   "released": 165,
+   "rate": 27.5,
+   "real": true
+  },
+  {
+   "collection": "robocasa",
+   "units": 591,
+   "released": 409,
+   "rate": 69.2,
+   "real": false
+  },
+  {
+   "collection": "oxe_fractal",
+   "units": 590,
+   "released": 383,
+   "rate": 64.9,
+   "real": true
+  },
+  {
+   "collection": "dexora",
+   "units": 584,
+   "released": 345,
+   "rate": 59.1,
+   "real": true
+  },
+  {
+   "collection": "oxe_bridge",
+   "units": 569,
+   "released": 295,
+   "rate": 51.8,
+   "real": true
+  },
+  {
+   "collection": "droid",
+   "units": 549,
+   "released": 430,
+   "rate": 78.3,
+   "real": true
+  },
+  {
+   "collection": "realsource",
+   "units": 538,
+   "released": 381,
+   "rate": 70.8,
+   "real": true
+  },
+  {
+   "collection": "agibot",
+   "units": 508,
+   "released": 387,
+   "rate": 76.2,
+   "real": true
+  },
+  {
+   "collection": "galaxea",
+   "units": 444,
+   "released": 206,
+   "rate": 46.4,
+   "real": true
+  }
+ ],
+ "embodiments": [
+  {
+   "embodiment": "aloha-agilex",
+   "units": 7541,
+   "released": 4072,
+   "rate": 54.0
+  },
+  {
+   "embodiment": "tianyi-mobile-bimanual",
+   "units": 5918,
+   "released": 1777,
+   "rate": 30.0
+  },
+  {
+   "embodiment": "dexora-airbot-dexhand",
+   "units": 5869,
+   "released": 3472,
+   "rate": 59.2
+  },
+  {
+   "embodiment": "aloha",
+   "units": 5865,
+   "released": 4147,
+   "rate": 70.7
+  },
+  {
+   "embodiment": "franka-panda+franka-panda",
+   "units": 5847,
+   "released": 2634,
+   "rate": 45.0
+  },
+  {
+   "embodiment": "ARX-X5+ARX-X5",
+   "units": 5847,
+   "released": 2830,
+   "rate": 48.4
+  },
+  {
+   "embodiment": "ur5-wsg+ur5-wsg",
+   "units": 5830,
+   "released": 2936,
+   "rate": 50.4
+  },
+  {
+   "embodiment": "piper+piper",
+   "units": 5827,
+   "released": 3433,
+   "rate": 58.9
+  },
+  {
+   "embodiment": "arx5",
+   "units": 5809,
+   "released": 4001,
+   "rate": 68.9
+  },
+  {
+   "embodiment": "google-robot",
+   "units": 5747,
+   "released": 4129,
+   "rate": 71.8
+  },
+  {
+   "embodiment": "widowx250",
+   "units": 5628,
+   "released": 3142,
+   "rate": 55.8
+  },
+  {
+   "embodiment": "pandaomron",
+   "units": 5570,
+   "released": 4125,
+   "rate": 74.1
+  },
+  {
+   "embodiment": "franka-panda+robotiq-2f85",
+   "units": 5439,
+   "released": 4384,
+   "rate": 80.6
+  },
+  {
+   "embodiment": "realman-rs02",
+   "units": 5310,
+   "released": 3318,
+   "rate": 62.5
+  },
+  {
+   "embodiment": "yam-bimanual",
+   "units": 4975,
+   "released": 4080,
+   "rate": 82.0
+  },
+  {
+   "embodiment": "agibot-g1",
+   "units": 4965,
+   "released": 3646,
+   "rate": 73.4
+  },
+  {
+   "embodiment": "unitree-g1",
+   "units": 4901,
+   "released": 4174,
+   "rate": 85.2
+  },
+  {
+   "embodiment": "flexiv+dahuan-ag-95",
+   "units": 4894,
+   "released": 2664,
+   "rate": 54.4
+  },
+  {
+   "embodiment": "galbot-g1",
+   "units": 4839,
+   "released": 3880,
+   "rate": 80.2
+  },
+  {
+   "embodiment": "airbot-mmk2",
+   "units": 4815,
+   "released": 2822,
+   "rate": 58.6
+  },
+  {
+   "embodiment": "leju-kuavo4",
+   "units": 4577,
+   "released": 3611,
+   "rate": 78.9
+  },
+  {
+   "embodiment": "kuka+robotiq-2f-85",
+   "units": 4538,
+   "released": 2561,
+   "rate": 56.4
+  },
+  {
+   "embodiment": "galaxea-r1lite",
+   "units": 4310,
+   "released": 2659,
+   "rate": 61.7
+  },
+  {
+   "embodiment": "ur5+robotiq-2f-85",
+   "units": 2725,
+   "released": 1631,
+   "rate": 59.9
+  },
+  {
+   "embodiment": "ur5+wsg-50",
+   "units": 1686,
+   "released": 766,
+   "rate": 45.4
+  }
+ ],
+ "snapshots": [
+  {
+   "gate": "v7",
+   "released": 22814,
+   "rate": 73.8,
+   "unscored": 121,
+   "units": 30914
+  },
+  {
+   "gate": "v8",
+   "released": 63098,
+   "rate": 67.9,
+   "unscored": 281,
+   "units": 92893
+  },
+  {
+   "gate": "v11",
+   "released": 80894,
+   "rate": 62.6,
+   "unscored": 447,
+   "units": 129272
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+stratum,reviewed,qualified,total_weight,qualified_weight,incompatible_weight
+kept,60,53,18452.92821068,16181.81709957,612.12121212
+start_only,25,16,1270.00000000,816.00000000,300.00000000
+other_rejections,15,5,10700.66666667,3446.00000000,6350.00000000

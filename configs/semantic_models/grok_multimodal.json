@@ -1,0 +1,9 @@
+{
+  "name": "grok_multimodal",
+  "kind": "openai_chat",
+  "model": "grok-4.20",
+  "base_url": "https://api.x.ai/v1",
+  "api_key_env": "XAI_API_KEY",
+  "image_detail": null,
+  "max_output_tokens": 8192
+}

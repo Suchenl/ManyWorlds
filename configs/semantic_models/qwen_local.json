@@ -1,0 +1,13 @@
+{
+  "name": "qwen_local",
+  "kind": "openai_chat",
+  "model": "unirobo-qwen",
+  "base_url": "http://127.0.0.1:8000/v1",
+  "api_key_optional": true,
+  "image_detail": null,
+  "reasoning_effort": "medium",
+  "temperature": 1,
+  "top_p": 0.95,
+  "top_k": 20,
+  "max_output_tokens": 8192
+}

@@ -1,0 +1,191 @@
+{
+  "version": "capabilities_v1",
+  "verified": "2026-09-28；2026-09-28 冒烟后更新 VACE 模式、Predict2 底座条件、Animate-2 观察；2026-09-29 补 Cosmos-Transfer2.5 / RoboTransfer / AnchorDream / Predict2 底座冒烟",
+  "smoke_setup": "1 条 RoboCasa 源 rc-OpenDrawer-ep000034-left（81 帧 480²，20fps）× 请求 material_redwood_smoke，B200 单卡；输出 outputs/bench/generations/_smoke/<run>/rc-OpenDrawer-ep000034-left__material_redwood_smoke/；耗时/显存为服务端单任务值（不含排队）",
+  "smoke_nv5000pro_2026_09_29": "同一冒烟单元在 RTX PRO 5000 72GB（sm_120，gpu-cluster node 2，卡上有 occupy 占位进程）：各环境均为 cu128，无需 -sm120 副本。AnchorDream 87 s / 23.2 GB，Predict2 底座 150 s / 25.6 GB，RoboTransfer 421 s / 16.1 GB，VACE 44.5 s/it（约 2.6× B200）/ 65.9 GB，Animate-2 需 offload=true（DiffSynth low-VRAM：权重放 CPU，vram_limit=空闲显存-2GB）47.5 s/it / 70.7 GB，Cosmos-Transfer 62 s/it（约 5× B200，只留 B200）",
+  "canonical_geometry": "所有模型同一规则（bench/models/canonical.py，invert-official-geometry-v1）：只反做模型官方的几何预处理。整帧输入的模型（含 RoboTransfer 640x384 拉伸、AnchorDream 128²）直接缩放回源 WxH；Cosmos-Predict2 底座官方先等比放大到覆盖 768x432 再中心裁剪，输出只对应源的居中区域（480² 源为 y 105–375），缩放后贴回黑底源画布。结果写 output_canonical.mp4 + canonical.json（valid_box = 有效区域 x0,y0,x1,y1），指标只在 valid_box 内比较；不做时间重采样，帧对应看 generation.json 的 frame_indices",
+  "method": "逐一读官方代码/README/论文核实（代码路径见 evidence）；'public' 指公开代码+公开权重实际能用的接口，'paper' 指论文描述但公开版不一定提供的能力。",
+  "columns": {
+    "text": "接受文本编辑描述",
+    "reference_image": "接受参考图（个数/角色）",
+    "source_video": "接受完整源视频（RGB）作为条件",
+    "robot_only_video": "接受纯机器人渲染/动作视频作为条件",
+    "structure_controls": "接受的结构控制信号",
+    "trajectory": "接受数值轨迹/动作",
+    "frames_per_call": "单次前向帧数",
+    "long_video": "官方长视频机制",
+    "native_resolution": "官方分辨率",
+    "fps": "输出帧率"
+  },
+  "models": {
+    "minimax_h3": {
+      "category": "general",
+      "checkpoint": "MiniMax-H3 Ref2VA（本地 MODEL_Weights/_public_models/MiniMax-H3），full 变体 40 步",
+      "text": true,
+      "reference_image": "多张 <Picture n>，角色由 prompt 声明（场景/物体/外观）",
+      "source_video": true,
+      "robot_only_video": true,
+      "structure_controls": [],
+      "trajectory": false,
+      "reference_video": "额外参考视频 <Video 2..n>",
+      "frames_per_call": "帧数须满足 n % 17 == 5（服务端自动向上对齐）；官方未给上限，我们以往实验单次 124 帧；v1 设 243 帧上限，更长的源按 linspace 下采样",
+      "long_video": "无官方分段机制",
+      "native_resolution": "任意（我们用短边 480、32 的倍数）",
+      "fps": 24,
+      "extras": "同时输出音频（不参与评测）",
+      "evidence": [
+        "src/manyworlds/video_prior/h3_ref2va.py",
+        "scripts/h3_ref2va_server.py"
+      ]
+    },
+    "wan2_1_vace_14b": {
+      "category": "general",
+      "checkpoint": "Wan-AI/Wan2.1-VACE-14B",
+      "text": true,
+      "reference_image": "1 张或多张 vace_reference_image（主体/场景参考）",
+      "source_video": "作为 vace_video：控制视频（depth/pose/flow/gray/scribble/layout）或带 vace_video_mask 的待修补源视频",
+      "robot_only_video": "可作为控制视频，但非训练分布",
+      "structure_controls": [
+        "depth",
+        "pose",
+        "optical_flow",
+        "gray",
+        "scribble",
+        "layout",
+        "mask(inpaint/outpaint)"
+      ],
+      "trajectory": false,
+      "frames_per_call": 81,
+      "long_video": "无官方长视频机制（超过 81 帧按 linspace 下采样）",
+      "native_resolution": "480x832 / 720x1280（及竖版）",
+      "fps": 16,
+      "evidence": [
+        "DiffSynth-Studio-h3-v2/examples/wanvideo/model_inference/Wan2.1-VACE-14B.py",
+        "diffsynth/pipelines/wan_video.py (vace_*)"
+      ],
+      "bench_mode": "结构条件 V2V（depth）：vace_video=仿真真值深度（逆深度近亮），无 mask，全帧重生成；svref 加 vace_reference_image"
+    },
+    "wan2_2_animate_2_14b": {
+      "category": "general",
+      "checkpoint": "Wan-AI/Wan2.2-Animate-2-14B（wan_animate_2_bf16.safetensors，base 非蒸馏）",
+      "text": "是；官方格式为 LLM 生成的'人物外观描述 + 背景描述'，另有 prompt_ref 描述驱动视频；支持文本视角控制",
+      "reference_image": "1 张身份参考图（主体外观）；背景由 prompt/参考图生成",
+      "source_video": false,
+      "robot_only_video": "驱动视频（driving/template video）直接进 DiT，无中间姿态提取器；训练于人/动物角色，机器人主体需实测",
+      "structure_controls": [],
+      "trajectory": false,
+      "frames_per_call": 81,
+      "long_video": "官方多 clip 生成，clip_len=81、上一段末 first_num=1 帧作 refert_images 接续",
+      "native_resolution": "默认 720P（1280x720），480P 在 2xA800 测过",
+      "fps": 24,
+      "evidence": [
+        "MODEL_Weights/_public_models/Wan-AI/Wan2.2-Animate-2-14B/README.md",
+        "DiffSynth-Studio-h3-v2/examples/wanvideo/model_inference_low_vram/Wan2.2-Animate-2-14B.py"
+      ],
+      "smoke_2026_09_28": "1 条 RoboCasa（81 帧 624²）：机器人在画面内时跟随 FK 掩码（0–24 帧对齐），机器人出画后在右边缘幻觉出手臂并新增场景物体；参考图=共享 Qwen 编辑首帧。能粗粒度驱动机器人，不可靠，需 W 打分确认"
+    },
+    "cosmos_transfer2_5_2b": {
+      "category": "physical_ai",
+      "checkpoint": "nvidia/Cosmos-Transfer2.5-2B general（edge/vis/depth/seg 四个 control branch；robot-multiview-control 权重未公开）",
+      "text": true,
+      "reference_image": "1 张 image_context_path 风格参考（与 vis 控制互斥）；默认从输入视频随机取一帧作风格参考",
+      "source_video": "必需（video_path；在线控制也从它计算）",
+      "robot_only_video": false,
+      "structure_controls": [
+        "depth（缺省用 VideoDepthAnything 在线估计）",
+        "edge（缺省 Canny）",
+        "seg（缺省 GroundingDINO+SAM2）",
+        "vis/blur（缺省双边高斯模糊）",
+        "每路可加时空 mask"
+      ],
+      "trajectory": false,
+      "frames_per_call": 93,
+      "long_video": "官方分段自回归：每段 93 帧，后续段以上一段末 num_conditional_frames(0–2，默认 1) 帧为条件",
+      "native_resolution": "720（默认）/480；keep_input_resolution=True 时输出缩放回输入分辨率",
+      "fps": 16,
+      "vram_gb": 65.4,
+      "smoke_2026_09_29": "sv：528.9 s / 52.6 GB；svref：458.1 s / 50.1 GB；81 帧 480²（keep_input_resolution）。几何与源严格对齐；sv（纯文本 + vis 0.5 保留源外观）几乎不改外观，svref 按参考图换成木纹台面、白色柜门",
+      "bench_setting_2026_09_29": {
+        "main": "depth 0.6 + edge 1.0 + seg 0.4，不用 vis，guidance 3（run cosmos_transfer_sv / cosmos_transfer_svref；depth/seg 用仿真真值，edge 由官方在线 Canny 计算）",
+        "source": "NVIDIA Cosmos Cookbook『Robotics』gallery 的 robot_multicontrol 示例（机器人臂增广：depth 0.6 / edge 1.0 / seg 0.4 / vis 0，guidance 3），https://nvidia-cosmos.github.io/cosmos-cookbook/gallery/robotics_inference.html",
+        "why_no_vis": "Cookbook『Control Modalities: Core Concepts』：vis 保留原视频的背景、光照和整体外观，权重高时直接返回原视频；外观编辑要求改外观，因此主设置不用 vis。https://nvidia-cosmos.github.io/cosmos-cookbook/core_concepts/control_modalities/overview.html",
+        "appendix_ablation": "cosmos_transfer_sv_vis = 官方 assets/robot_example/multicontrol/robot_multicontrol_spec.json（depth 1.0 / edge 0.2 / seg 1.0 / vis 0.5 high blur），只跑 dense 层按 sha1(source_id__request_id) 取的 50 个单元"
+      },
+      "evidence": [
+        "thrid_party/baselines/cosmos-transfer2.5/cosmos_transfer2/config.py",
+        "docs/inference.md",
+        "assets/robot_example/multicontrol/robot_multicontrol_spec.json",
+        "https://nvidia-cosmos.github.io/cosmos-cookbook/gallery/robotics_inference.html",
+        "https://nvidia-cosmos.github.io/cosmos-cookbook/core_concepts/control_modalities/overview.html"
+      ]
+    },
+    "robotransfer": {
+      "category": "robot_specific",
+      "checkpoint": "HF HorizonRobotics/RoboTransfer（SVD 结构，trust_remote_code）",
+      "text": false,
+      "reference_image": "public：1 张参考图（CLIP 全局特征 + VAE latent）；paper：背景参考图 + 若干物体参考图（逐物体 CLIP 特征拼接）。论文用初始帧/末帧 + Grounding-SAM + IOPaint 构造干净背景参考",
+      "source_video": false,
+      "robot_only_video": false,
+      "structure_controls": [
+        "metric depth（米，裁剪到 0.1–2.0 m）",
+        "surface normal（OpenGL 相机系：x 右、y 上、z 指向相机；rgb=(n+1)/2，输入 2x-1；与官方 teaser 配色一致，桌面青色、正对面淡紫）"
+      ],
+      "trajectory": false,
+      "frames_per_call": 30,
+      "long_video": "官方 main.py 按 30 帧独立分段拼接（段间无条件接续）",
+      "bench_deviations": "官方 range(0, T-30, 30) 丢弃尾段，v1 用最后一帧补齐尾段以保持与源等长；官方未传 generator，v1 传固定 seed 以可复现；帧与源 1:1 对齐（不按 10fps 重采样），输出 fps 取源 fps；RoboCasa 远景 >2 m 按官方裁剪饱和",
+      "native_resolution": "3 视角横向拼接，每视角 384x640（总 384x1920）",
+      "multiview": "训练为 ALOHA 3 相机；单视角源需自行打包（v1 复制成 3 份取中间）",
+      "smoke_2026_09_29": "svref：163.9 s / 16.1 GB；sv_system（共享编辑后首帧作参考）：169.9 s / 16.1 GB；81 帧，输出 640x384（未缩放回源分辨率，方形源被拉伸到 5:3，与官方 640x480→640x384 同样做法）。几何（水槽、机械臂位姿）跟随，外观随参考图整体改变；sv（纯文本）按设计记 unsupported",
+      "fps": 10,
+      "evidence": [
+        "thrid_party/baselines/RoboTransfer/main.py",
+        "robotransfer/models/robotransfer_pipeline.py",
+        "arXiv 2505.23171 Sec.3.2/3.3"
+      ]
+    },
+    "anchordream_robocasa": {
+      "category": "robot_specific",
+      "checkpoint": "Jay-Ye/AnchorDream-RoboCasa model.pt（完整 DiT + LoRA r16），底座 nvidia/Cosmos-Predict2-2B-Video2World model-480p-10fps.pt",
+      "text": "是（T5-11B；训练时用 RoboCasa 任务语言）",
+      "reference_image": false,
+      "source_video": false,
+      "robot_only_video": "必需：同 episode 4 相机的纯机器人（分割掩码）视频，拼成 2x2 网格",
+      "structure_controls": [],
+      "trajectory": "必需：EEF pos3 + quat4 + gripper qpos2 + indicator1（input_dim=10），最长 512 步",
+      "frames_per_call": "189（state_t=48）；首段 0 条件帧（transfer 模式），之后 5 帧条件",
+      "long_video": "官方自回归分段",
+      "native_resolution": "256x256 网格（每视角 128 px，与 RoboCasa im128 一致）",
+      "fps": 10,
+      "domain": "只在 RoboCasa PandaMobile 上训练；输入格式依赖 RoboCasa HDF5（分割 + robot0_base_to_eef_*）",
+      "evidence": [
+        "thrid_party/baselines/AnchorDream/examples/traj_video2world_robocasa.py",
+        "cosmos_predict2/pipelines/traj_video2world.py",
+        "MODEL_Weights/_public_models/AnchorDream-RoboCasa/config.yaml"
+      ],
+      "smoke_2026_09_29": "anchordream_act：40.9 s / 24.7 GB，81 帧 128²（取 2x2 网格中对应相机，另存官方 grid 视频）。画面写实、机械臂跟随轨迹。T5 用 Cosmos-Predict2-2B-Video2World/t5_11b_encoder（T5EncoderModel 4.86B，d_model 1024）；AnchorDream 发布版 .gitignore 掉了 cosmos_predict2/datasets/，适配器把 cosmos_predict2.datasets.utils 别名到同内容的 cosmos_predict2.data.dataset_utils",
+      "bench_input": "W4 RoboCasa365 源经 bench/models/anchordream_episode.py 回放 states 导出同格式 HDF5（3 相机 128px image + class seg(robot=100, 行序 bottom-up) + base_to_eef_pos/quat + gripper_qpos + ep_meta.lang），同一批轨迹"
+    },
+    "cosmos_predict2_2b_video2world": {
+      "category": "general_base_of_anchordream",
+      "checkpoint": "nvidia/Cosmos-Predict2-2B-Video2World model-480p-10fps.pt（AnchorDream 训练配置 model_manager_config.dit_path）",
+      "text": true,
+      "reference_image": "条件帧（1 或 5 帧，作为视频开头）",
+      "source_video": "只作条件帧，不作控制",
+      "robot_only_video": "否：AnchorDream 的机器人渲染靠微调新增的通道拼接（DiT in_channels 16→32，traj_video2world_dit.py:157）和 traj_embedder 输入，底座两者皆无",
+      "structure_controls": [],
+      "trajectory": false,
+      "frames_per_call": "61（10fps checkpoint：state_t=16；16fps checkpoint 为 93）",
+      "long_video": "官方 video2world 可自回归续写",
+      "native_resolution": "480p / 720p（checkpoint 按分辨率与 fps 分文件）",
+      "fps": 10,
+      "evidence": [
+        "thrid_party/baselines/AnchorDream/examples/video2world.py",
+        "AnchorDream-RoboCasa/config.yaml"
+      ],
+      "bench_conditioning": "text_v1 + 共享编辑后首帧（1 帧条件，image2world）；无运动条件",
+      "official_quirks": "examples/video2world.setup_pipeline 写死 load_prompt_refiner=True（需 checkpoints/nvidia/Cosmos-Reason1-7B，refiner 本身已禁用）；pipeline 固定取 VIDEO_RES_SIZE_INFO['480']['9,16'] → 输出 768x432 横版，方形条件帧被中心裁剪",
+      "smoke_2026_09_29": "63.6 s / 25.6 GB，61 帧 768x432 @10fps。首帧即编辑后首帧，之后场景漂移、机器人不跟随源轨迹（符合预期：底座无运动输入）"
+    }
+  }
+}

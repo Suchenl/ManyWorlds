@@ -1,0 +1,73 @@
+task,setting,training_seed,episodes_per_arm,Source,2D Aug,2D Aug+,Unverified,Verified,Verified + 2D Aug
+Hammer,Clean,0,50,4,12,19,14,23,23
+Hammer,Clean,1,50,2,15,18,18,27,30
+Hammer,Clean,2,50,6,18,20,11,15,28
+Bell,Clean,0,50,39,40,42,47,46,43
+Bell,Clean,1,50,41,40,36,48,49,47
+Bell,Clean,2,50,37,44,43,46,49,45
+Pot,Clean,0,50,24,30,33,13,26,27
+Pot,Clean,1,50,28,37,37,4,26,18
+Pot,Clean,2,50,27,36,32,16,25,21
+Bottles,Clean,0,50,12,26,24,15,19,23
+Bottles,Clean,1,50,17,18,18,4,21,13
+Bottles,Clean,2,50,13,26,26,13,13,24
+Hammer,Lighting,0,50,1,12,17,5,7,11
+Hammer,Lighting,1,50,2,11,15,13,15,25
+Hammer,Lighting,2,50,2,18,11,8,13,15
+Bell,Lighting,0,50,25,35,34,39,39,39
+Bell,Lighting,1,50,18,31,37,40,46,36
+Bell,Lighting,2,50,18,37,36,34,45,39
+Pot,Lighting,0,50,1,25,22,6,17,25
+Pot,Lighting,1,50,3,26,28,5,19,18
+Pot,Lighting,2,50,9,29,28,6,23,18
+Bottles,Lighting,0,50,11,9,12,13,21,19
+Bottles,Lighting,1,50,10,10,11,8,18,16
+Bottles,Lighting,2,50,15,11,18,13,10,17
+Hammer,Strong light,0,50,2,7,20,3,7,13
+Hammer,Strong light,1,50,1,18,21,7,11,15
+Hammer,Strong light,2,50,1,12,16,6,6,14
+Bell,Strong light,0,50,16,31,35,37,38,36
+Bell,Strong light,1,50,13,28,35,38,43,36
+Bell,Strong light,2,50,12,24,35,35,39,38
+Pot,Strong light,0,50,0,13,12,5,6,8
+Pot,Strong light,1,50,1,13,14,1,5,8
+Pot,Strong light,2,50,4,13,12,3,7,6
+Bottles,Strong light,0,50,8,8,8,12,21,16
+Bottles,Strong light,1,50,4,1,7,11,15,12
+Bottles,Strong light,2,50,13,4,12,14,14,14
+Hammer,New background,0,50,0,1,5,7,5,7
+Hammer,New background,1,50,0,2,3,10,2,8
+Hammer,New background,2,50,0,1,7,5,6,5
+Bell,New background,0,50,0,13,11,31,29,35
+Bell,New background,1,50,0,8,16,32,42,35
+Bell,New background,2,50,0,13,10,32,42,36
+Pot,New background,0,50,0,0,4,2,6,4
+Pot,New background,1,50,0,2,4,2,9,4
+Pot,New background,2,50,0,2,6,6,5,6
+Bottles,New background,0,50,0,0,3,14,10,9
+Bottles,New background,1,50,0,0,2,8,18,12
+Bottles,New background,2,50,0,0,1,11,10,13
+Hammer,New robot look,0,50,0,0,0,5,1,1
+Hammer,New robot look,1,50,0,0,0,2,0,5
+Hammer,New robot look,2,50,0,0,0,2,0,0
+Bell,New robot look,0,50,25,35,34,45,44,39
+Bell,New robot look,1,50,36,35,32,47,48,44
+Bell,New robot look,2,50,24,37,37,46,49,44
+Pot,New robot look,0,50,6,28,31,13,25,21
+Pot,New robot look,1,50,5,33,34,14,28,20
+Pot,New robot look,2,50,3,33,34,13,32,24
+Bottles,New robot look,0,50,7,22,19,11,14,22
+Bottles,New robot look,1,50,6,16,13,6,12,14
+Bottles,New robot look,2,50,10,15,22,12,10,24
+Hammer,Mixed,0,50,0,1,0,0,1,1
+Hammer,Mixed,1,50,0,0,0,1,1,3
+Hammer,Mixed,2,50,0,1,1,1,2,4
+Bell,Mixed,0,50,0,1,5,14,16,12
+Bell,Mixed,1,50,0,2,0,15,17,14
+Bell,Mixed,2,50,0,2,4,13,18,12
+Pot,Mixed,0,50,0,0,1,1,5,6
+Pot,Mixed,1,50,0,0,0,0,6,7
+Pot,Mixed,2,50,0,0,0,2,9,7
+Bottles,Mixed,0,50,0,0,2,7,12,10
+Bottles,Mixed,1,50,0,0,0,5,12,10
+Bottles,Mixed,2,50,0,0,0,6,10,9

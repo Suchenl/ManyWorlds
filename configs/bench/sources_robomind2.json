@@ -1,0 +1,930 @@
+{
+  "version": 1,
+  "domain": "robomind2",
+  "pool_rule": "W2 realism_pool reserved_for_eval (sha256 unit hash < 0.35)",
+  "strata": {
+    "task": {
+      "grab_orange_capacitor_from_left_shelf_to_right_desk": 10,
+      "move_yellow_foam_block_to_right_shelf_middle": 10,
+      "pick_pink_block_from_left_shelf_to_tray": 10,
+      "place_circuit_breaker_on_shelf": 10,
+      "place_green_apple_on_left_shelf_middle_layer": 10,
+      "place_storage_box_into_left_shelf_container": 10,
+      "place_yellow_ikea_cup_on_middle_right_shelf": 10,
+      "stack_pink_ikea_bowl_on_shelf_middle_layer": 10,
+      "stack_pink_ikea_bowls_on_left_shelf_middle": 10,
+      "wipe_dust_from_middle_shelf_with_cloth": 10
+    },
+    "interaction_type": {
+      "pick_place": 90,
+      "other": 10
+    }
+  },
+  "episodes": [
+    {
+      "task": "grab_orange_capacitor_from_left_shelf_to_right_desk",
+      "episode_dir": "1011_133411",
+      "length": 218,
+      "interaction_type": "pick_place",
+      "rank": 0,
+      "source_id": "rm2-graborangecapacitorfromleftshelftorightd-1011133411-top"
+    },
+    {
+      "task": "grab_orange_capacitor_from_left_shelf_to_right_desk",
+      "episode_dir": "1011_094249",
+      "length": 345,
+      "interaction_type": "pick_place",
+      "rank": 1,
+      "source_id": "rm2-graborangecapacitorfromleftshelftorightd-1011094249-top"
+    },
+    {
+      "task": "grab_orange_capacitor_from_left_shelf_to_right_desk",
+      "episode_dir": "1011_140509",
+      "length": 215,
+      "interaction_type": "pick_place",
+      "rank": 2,
+      "source_id": "rm2-graborangecapacitorfromleftshelftorightd-1011140509-top"
+    },
+    {
+      "task": "grab_orange_capacitor_from_left_shelf_to_right_desk",
+      "episode_dir": "1011_141853",
+      "length": 204,
+      "interaction_type": "pick_place",
+      "rank": 3,
+      "source_id": "rm2-graborangecapacitorfromleftshelftorightd-1011141853-top"
+    },
+    {
+      "task": "grab_orange_capacitor_from_left_shelf_to_right_desk",
+      "episode_dir": "1011_142206",
+      "length": 212,
+      "interaction_type": "pick_place",
+      "rank": 4,
+      "source_id": "rm2-graborangecapacitorfromleftshelftorightd-1011142206-top"
+    },
+    {
+      "task": "grab_orange_capacitor_from_left_shelf_to_right_desk",
+      "episode_dir": "1011_133350",
+      "length": 229,
+      "interaction_type": "pick_place",
+      "rank": 5,
+      "source_id": "rm2-graborangecapacitorfromleftshelftorightd-1011133350-top"
+    },
+    {
+      "task": "grab_orange_capacitor_from_left_shelf_to_right_desk",
+      "episode_dir": "1011_111751",
+      "length": 281,
+      "interaction_type": "pick_place",
+      "rank": 6,
+      "source_id": "rm2-graborangecapacitorfromleftshelftorightd-1011111751-top"
+    },
+    {
+      "task": "grab_orange_capacitor_from_left_shelf_to_right_desk",
+      "episode_dir": "1011_100738",
+      "length": 289,
+      "interaction_type": "pick_place",
+      "rank": 7,
+      "source_id": "rm2-graborangecapacitorfromleftshelftorightd-1011100738-top"
+    },
+    {
+      "task": "grab_orange_capacitor_from_left_shelf_to_right_desk",
+      "episode_dir": "1011_100955",
+      "length": 253,
+      "interaction_type": "pick_place",
+      "rank": 8,
+      "source_id": "rm2-graborangecapacitorfromleftshelftorightd-1011100955-top"
+    },
+    {
+      "task": "grab_orange_capacitor_from_left_shelf_to_right_desk",
+      "episode_dir": "1011_142053",
+      "length": 230,
+      "interaction_type": "pick_place",
+      "rank": 9,
+      "source_id": "rm2-graborangecapacitorfromleftshelftorightd-1011142053-top"
+    },
+    {
+      "task": "move_yellow_foam_block_to_right_shelf_middle",
+      "episode_dir": "1010_152527",
+      "length": 312,
+      "interaction_type": "pick_place",
+      "rank": 10,
+      "source_id": "rm2-moveyellowfoamblocktorightshelfmiddle-1010152527-top"
+    },
+    {
+      "task": "move_yellow_foam_block_to_right_shelf_middle",
+      "episode_dir": "1010_144508",
+      "length": 278,
+      "interaction_type": "pick_place",
+      "rank": 11,
+      "source_id": "rm2-moveyellowfoamblocktorightshelfmiddle-1010144508-top"
+    },
+    {
+      "task": "move_yellow_foam_block_to_right_shelf_middle",
+      "episode_dir": "1010_161655",
+      "length": 265,
+      "interaction_type": "pick_place",
+      "rank": 12,
+      "source_id": "rm2-moveyellowfoamblocktorightshelfmiddle-1010161655-top"
+    },
+    {
+      "task": "move_yellow_foam_block_to_right_shelf_middle",
+      "episode_dir": "1010_144251",
+      "length": 238,
+      "interaction_type": "pick_place",
+      "rank": 13,
+      "source_id": "rm2-moveyellowfoamblocktorightshelfmiddle-1010144251-top"
+    },
+    {
+      "task": "move_yellow_foam_block_to_right_shelf_middle",
+      "episode_dir": "1010_152339",
+      "length": 183,
+      "interaction_type": "pick_place",
+      "rank": 14,
+      "source_id": "rm2-moveyellowfoamblocktorightshelfmiddle-1010152339-top"
+    },
+    {
+      "task": "move_yellow_foam_block_to_right_shelf_middle",
+      "episode_dir": "1010_155413",
+      "length": 184,
+      "interaction_type": "pick_place",
+      "rank": 15,
+      "source_id": "rm2-moveyellowfoamblocktorightshelfmiddle-1010155413-top"
+    },
+    {
+      "task": "move_yellow_foam_block_to_right_shelf_middle",
+      "episode_dir": "1010_165827",
+      "length": 222,
+      "interaction_type": "pick_place",
+      "rank": 16,
+      "source_id": "rm2-moveyellowfoamblocktorightshelfmiddle-1010165827-top"
+    },
+    {
+      "task": "move_yellow_foam_block_to_right_shelf_middle",
+      "episode_dir": "1010_144059",
+      "length": 214,
+      "interaction_type": "pick_place",
+      "rank": 17,
+      "source_id": "rm2-moveyellowfoamblocktorightshelfmiddle-1010144059-top"
+    },
+    {
+      "task": "move_yellow_foam_block_to_right_shelf_middle",
+      "episode_dir": "1010_155614",
+      "length": 218,
+      "interaction_type": "pick_place",
+      "rank": 18,
+      "source_id": "rm2-moveyellowfoamblocktorightshelfmiddle-1010155614-top"
+    },
+    {
+      "task": "move_yellow_foam_block_to_right_shelf_middle",
+      "episode_dir": "1010_143019",
+      "length": 276,
+      "interaction_type": "pick_place",
+      "rank": 19,
+      "source_id": "rm2-moveyellowfoamblocktorightshelfmiddle-1010143019-top"
+    },
+    {
+      "task": "pick_pink_block_from_left_shelf_to_tray",
+      "episode_dir": "0925_135005",
+      "length": 261,
+      "interaction_type": "pick_place",
+      "rank": 20,
+      "source_id": "rm2-pickpinkblockfromleftshelftotray-0925135005-top"
+    },
+    {
+      "task": "pick_pink_block_from_left_shelf_to_tray",
+      "episode_dir": "0925_101455",
+      "length": 371,
+      "interaction_type": "pick_place",
+      "rank": 21,
+      "source_id": "rm2-pickpinkblockfromleftshelftotray-0925101455-top"
+    },
+    {
+      "task": "pick_pink_block_from_left_shelf_to_tray",
+      "episode_dir": "0925_132933",
+      "length": 341,
+      "interaction_type": "pick_place",
+      "rank": 22,
+      "source_id": "rm2-pickpinkblockfromleftshelftotray-0925132933-top"
+    },
+    {
+      "task": "pick_pink_block_from_left_shelf_to_tray",
+      "episode_dir": "0924_164212",
+      "length": 301,
+      "interaction_type": "pick_place",
+      "rank": 23,
+      "source_id": "rm2-pickpinkblockfromleftshelftotray-0924164212-top"
+    },
+    {
+      "task": "pick_pink_block_from_left_shelf_to_tray",
+      "episode_dir": "0925_135854",
+      "length": 291,
+      "interaction_type": "pick_place",
+      "rank": 24,
+      "source_id": "rm2-pickpinkblockfromleftshelftotray-0925135854-top"
+    },
+    {
+      "task": "pick_pink_block_from_left_shelf_to_tray",
+      "episode_dir": "0925_131928",
+      "length": 319,
+      "interaction_type": "pick_place",
+      "rank": 25,
+      "source_id": "rm2-pickpinkblockfromleftshelftotray-0925131928-top"
+    },
+    {
+      "task": "pick_pink_block_from_left_shelf_to_tray",
+      "episode_dir": "0924_164044",
+      "length": 286,
+      "interaction_type": "pick_place",
+      "rank": 26,
+      "source_id": "rm2-pickpinkblockfromleftshelftotray-0924164044-top"
+    },
+    {
+      "task": "pick_pink_block_from_left_shelf_to_tray",
+      "episode_dir": "0924_150835",
+      "length": 376,
+      "interaction_type": "pick_place",
+      "rank": 27,
+      "source_id": "rm2-pickpinkblockfromleftshelftotray-0924150835-top"
+    },
+    {
+      "task": "pick_pink_block_from_left_shelf_to_tray",
+      "episode_dir": "0925_132623",
+      "length": 339,
+      "interaction_type": "pick_place",
+      "rank": 28,
+      "source_id": "rm2-pickpinkblockfromleftshelftotray-0925132623-top"
+    },
+    {
+      "task": "pick_pink_block_from_left_shelf_to_tray",
+      "episode_dir": "0925_094719",
+      "length": 377,
+      "interaction_type": "pick_place",
+      "rank": 29,
+      "source_id": "rm2-pickpinkblockfromleftshelftotray-0925094719-top"
+    },
+    {
+      "task": "place_circuit_breaker_on_shelf",
+      "episode_dir": "1013_142159",
+      "length": 213,
+      "interaction_type": "pick_place",
+      "rank": 30,
+      "source_id": "rm2-placecircuitbreakeronshelf-1013142159-top"
+    },
+    {
+      "task": "place_circuit_breaker_on_shelf",
+      "episode_dir": "1013_133959",
+      "length": 283,
+      "interaction_type": "pick_place",
+      "rank": 31,
+      "source_id": "rm2-placecircuitbreakeronshelf-1013133959-top"
+    },
+    {
+      "task": "place_circuit_breaker_on_shelf",
+      "episode_dir": "1013_154017",
+      "length": 171,
+      "interaction_type": "pick_place",
+      "rank": 32,
+      "source_id": "rm2-placecircuitbreakeronshelf-1013154017-top"
+    },
+    {
+      "task": "place_circuit_breaker_on_shelf",
+      "episode_dir": "1013_134503",
+      "length": 177,
+      "interaction_type": "pick_place",
+      "rank": 33,
+      "source_id": "rm2-placecircuitbreakeronshelf-1013134503-top"
+    },
+    {
+      "task": "place_circuit_breaker_on_shelf",
+      "episode_dir": "1013_145554",
+      "length": 230,
+      "interaction_type": "pick_place",
+      "rank": 34,
+      "source_id": "rm2-placecircuitbreakeronshelf-1013145554-top"
+    },
+    {
+      "task": "place_circuit_breaker_on_shelf",
+      "episode_dir": "1013_134152",
+      "length": 249,
+      "interaction_type": "pick_place",
+      "rank": 35,
+      "source_id": "rm2-placecircuitbreakeronshelf-1013134152-top"
+    },
+    {
+      "task": "place_circuit_breaker_on_shelf",
+      "episode_dir": "1013_153303",
+      "length": 144,
+      "interaction_type": "pick_place",
+      "rank": 36,
+      "source_id": "rm2-placecircuitbreakeronshelf-1013153303-top"
+    },
+    {
+      "task": "place_circuit_breaker_on_shelf",
+      "episode_dir": "1013_142121",
+      "length": 222,
+      "interaction_type": "pick_place",
+      "rank": 37,
+      "source_id": "rm2-placecircuitbreakeronshelf-1013142121-top"
+    },
+    {
+      "task": "place_circuit_breaker_on_shelf",
+      "episode_dir": "1013_145144",
+      "length": 189,
+      "interaction_type": "pick_place",
+      "rank": 38,
+      "source_id": "rm2-placecircuitbreakeronshelf-1013145144-top"
+    },
+    {
+      "task": "place_circuit_breaker_on_shelf",
+      "episode_dir": "1013_143543",
+      "length": 224,
+      "interaction_type": "pick_place",
+      "rank": 39,
+      "source_id": "rm2-placecircuitbreakeronshelf-1013143543-top"
+    },
+    {
+      "task": "place_green_apple_on_left_shelf_middle_layer",
+      "episode_dir": "0926_131651",
+      "length": 299,
+      "interaction_type": "pick_place",
+      "rank": 40,
+      "source_id": "rm2-placegreenappleonleftshelfmiddlelayer-0926131651-top"
+    },
+    {
+      "task": "place_green_apple_on_left_shelf_middle_layer",
+      "episode_dir": "0926_132354",
+      "length": 276,
+      "interaction_type": "pick_place",
+      "rank": 41,
+      "source_id": "rm2-placegreenappleonleftshelfmiddlelayer-0926132354-top"
+    },
+    {
+      "task": "place_green_apple_on_left_shelf_middle_layer",
+      "episode_dir": "0926_102117",
+      "length": 300,
+      "interaction_type": "pick_place",
+      "rank": 42,
+      "source_id": "rm2-placegreenappleonleftshelfmiddlelayer-0926102117-top"
+    },
+    {
+      "task": "place_green_apple_on_left_shelf_middle_layer",
+      "episode_dir": "0927_173036",
+      "length": 249,
+      "interaction_type": "pick_place",
+      "rank": 43,
+      "source_id": "rm2-placegreenappleonleftshelfmiddlelayer-0927173036-top"
+    },
+    {
+      "task": "place_green_apple_on_left_shelf_middle_layer",
+      "episode_dir": "0926_101626",
+      "length": 276,
+      "interaction_type": "pick_place",
+      "rank": 44,
+      "source_id": "rm2-placegreenappleonleftshelfmiddlelayer-0926101626-top"
+    },
+    {
+      "task": "place_green_apple_on_left_shelf_middle_layer",
+      "episode_dir": "0927_165441",
+      "length": 273,
+      "interaction_type": "pick_place",
+      "rank": 45,
+      "source_id": "rm2-placegreenappleonleftshelfmiddlelayer-0927165441-top"
+    },
+    {
+      "task": "place_green_apple_on_left_shelf_middle_layer",
+      "episode_dir": "0927_173431",
+      "length": 174,
+      "interaction_type": "pick_place",
+      "rank": 46,
+      "source_id": "rm2-placegreenappleonleftshelfmiddlelayer-0927173431-top"
+    },
+    {
+      "task": "place_green_apple_on_left_shelf_middle_layer",
+      "episode_dir": "0926_091758",
+      "length": 315,
+      "interaction_type": "pick_place",
+      "rank": 47,
+      "source_id": "rm2-placegreenappleonleftshelfmiddlelayer-0926091758-top"
+    },
+    {
+      "task": "place_green_apple_on_left_shelf_middle_layer",
+      "episode_dir": "0926_101149",
+      "length": 256,
+      "interaction_type": "pick_place",
+      "rank": 48,
+      "source_id": "rm2-placegreenappleonleftshelfmiddlelayer-0926101149-top"
+    },
+    {
+      "task": "place_green_apple_on_left_shelf_middle_layer",
+      "episode_dir": "0926_134210",
+      "length": 313,
+      "interaction_type": "pick_place",
+      "rank": 49,
+      "source_id": "rm2-placegreenappleonleftshelfmiddlelayer-0926134210-top"
+    },
+    {
+      "task": "place_storage_box_into_left_shelf_container",
+      "episode_dir": "1013_194243",
+      "length": 238,
+      "interaction_type": "pick_place",
+      "rank": 50,
+      "source_id": "rm2-placestorageboxintoleftshelfcontainer-1013194243-top"
+    },
+    {
+      "task": "place_storage_box_into_left_shelf_container",
+      "episode_dir": "1013_190330",
+      "length": 224,
+      "interaction_type": "pick_place",
+      "rank": 51,
+      "source_id": "rm2-placestorageboxintoleftshelfcontainer-1013190330-top"
+    },
+    {
+      "task": "place_storage_box_into_left_shelf_container",
+      "episode_dir": "1013_202629",
+      "length": 222,
+      "interaction_type": "pick_place",
+      "rank": 52,
+      "source_id": "rm2-placestorageboxintoleftshelfcontainer-1013202629-top"
+    },
+    {
+      "task": "place_storage_box_into_left_shelf_container",
+      "episode_dir": "1013_204002",
+      "length": 224,
+      "interaction_type": "pick_place",
+      "rank": 53,
+      "source_id": "rm2-placestorageboxintoleftshelfcontainer-1013204002-top"
+    },
+    {
+      "task": "place_storage_box_into_left_shelf_container",
+      "episode_dir": "1013_202610",
+      "length": 200,
+      "interaction_type": "pick_place",
+      "rank": 54,
+      "source_id": "rm2-placestorageboxintoleftshelfcontainer-1013202610-top"
+    },
+    {
+      "task": "place_storage_box_into_left_shelf_container",
+      "episode_dir": "1013_201617",
+      "length": 219,
+      "interaction_type": "pick_place",
+      "rank": 55,
+      "source_id": "rm2-placestorageboxintoleftshelfcontainer-1013201617-top"
+    },
+    {
+      "task": "place_storage_box_into_left_shelf_container",
+      "episode_dir": "1013_185758",
+      "length": 247,
+      "interaction_type": "pick_place",
+      "rank": 56,
+      "source_id": "rm2-placestorageboxintoleftshelfcontainer-1013185758-top"
+    },
+    {
+      "task": "place_storage_box_into_left_shelf_container",
+      "episode_dir": "1013_184325",
+      "length": 229,
+      "interaction_type": "pick_place",
+      "rank": 57,
+      "source_id": "rm2-placestorageboxintoleftshelfcontainer-1013184325-top"
+    },
+    {
+      "task": "place_storage_box_into_left_shelf_container",
+      "episode_dir": "1013_190123",
+      "length": 204,
+      "interaction_type": "pick_place",
+      "rank": 58,
+      "source_id": "rm2-placestorageboxintoleftshelfcontainer-1013190123-top"
+    },
+    {
+      "task": "place_storage_box_into_left_shelf_container",
+      "episode_dir": "1013_192739",
+      "length": 304,
+      "interaction_type": "pick_place",
+      "rank": 59,
+      "source_id": "rm2-placestorageboxintoleftshelfcontainer-1013192739-top"
+    },
+    {
+      "task": "place_yellow_ikea_cup_on_middle_right_shelf",
+      "episode_dir": "1009_153317",
+      "length": 287,
+      "interaction_type": "pick_place",
+      "rank": 60,
+      "source_id": "rm2-placeyellowikeacuponmiddlerightshelf-1009153317-top"
+    },
+    {
+      "task": "place_yellow_ikea_cup_on_middle_right_shelf",
+      "episode_dir": "1009_142445",
+      "length": 298,
+      "interaction_type": "pick_place",
+      "rank": 61,
+      "source_id": "rm2-placeyellowikeacuponmiddlerightshelf-1009142445-top"
+    },
+    {
+      "task": "place_yellow_ikea_cup_on_middle_right_shelf",
+      "episode_dir": "1009_154356",
+      "length": 300,
+      "interaction_type": "pick_place",
+      "rank": 62,
+      "source_id": "rm2-placeyellowikeacuponmiddlerightshelf-1009154356-top"
+    },
+    {
+      "task": "place_yellow_ikea_cup_on_middle_right_shelf",
+      "episode_dir": "1009_143309",
+      "length": 286,
+      "interaction_type": "pick_place",
+      "rank": 63,
+      "source_id": "rm2-placeyellowikeacuponmiddlerightshelf-1009143309-top"
+    },
+    {
+      "task": "place_yellow_ikea_cup_on_middle_right_shelf",
+      "episode_dir": "1009_152257",
+      "length": 269,
+      "interaction_type": "pick_place",
+      "rank": 64,
+      "source_id": "rm2-placeyellowikeacuponmiddlerightshelf-1009152257-top"
+    },
+    {
+      "task": "place_yellow_ikea_cup_on_middle_right_shelf",
+      "episode_dir": "1009_102344",
+      "length": 384,
+      "interaction_type": "pick_place",
+      "rank": 65,
+      "source_id": "rm2-placeyellowikeacuponmiddlerightshelf-1009102344-top"
+    },
+    {
+      "task": "place_yellow_ikea_cup_on_middle_right_shelf",
+      "episode_dir": "1009_142716",
+      "length": 284,
+      "interaction_type": "pick_place",
+      "rank": 66,
+      "source_id": "rm2-placeyellowikeacuponmiddlerightshelf-1009142716-top"
+    },
+    {
+      "task": "place_yellow_ikea_cup_on_middle_right_shelf",
+      "episode_dir": "1009_141342",
+      "length": 357,
+      "interaction_type": "pick_place",
+      "rank": 67,
+      "source_id": "rm2-placeyellowikeacuponmiddlerightshelf-1009141342-top"
+    },
+    {
+      "task": "place_yellow_ikea_cup_on_middle_right_shelf",
+      "episode_dir": "1009_145539",
+      "length": 249,
+      "interaction_type": "pick_place",
+      "rank": 68,
+      "source_id": "rm2-placeyellowikeacuponmiddlerightshelf-1009145539-top"
+    },
+    {
+      "task": "place_yellow_ikea_cup_on_middle_right_shelf",
+      "episode_dir": "1009_145921",
+      "length": 299,
+      "interaction_type": "pick_place",
+      "rank": 69,
+      "source_id": "rm2-placeyellowikeacuponmiddlerightshelf-1009145921-top"
+    },
+    {
+      "task": "stack_pink_ikea_bowl_on_shelf_middle_layer",
+      "episode_dir": "1015_101237",
+      "length": 303,
+      "interaction_type": "pick_place",
+      "rank": 70,
+      "source_id": "rm2-stackpinkikeabowlonshelfmiddlelayer-1015101237-top"
+    },
+    {
+      "task": "stack_pink_ikea_bowl_on_shelf_middle_layer",
+      "episode_dir": "1015_093712",
+      "length": 310,
+      "interaction_type": "pick_place",
+      "rank": 71,
+      "source_id": "rm2-stackpinkikeabowlonshelfmiddlelayer-1015093712-top"
+    },
+    {
+      "task": "stack_pink_ikea_bowl_on_shelf_middle_layer",
+      "episode_dir": "1015_133929",
+      "length": 276,
+      "interaction_type": "pick_place",
+      "rank": 72,
+      "source_id": "rm2-stackpinkikeabowlonshelfmiddlelayer-1015133929-top"
+    },
+    {
+      "task": "stack_pink_ikea_bowl_on_shelf_middle_layer",
+      "episode_dir": "1015_104715",
+      "length": 301,
+      "interaction_type": "pick_place",
+      "rank": 73,
+      "source_id": "rm2-stackpinkikeabowlonshelfmiddlelayer-1015104715-top"
+    },
+    {
+      "task": "stack_pink_ikea_bowl_on_shelf_middle_layer",
+      "episode_dir": "1015_105349",
+      "length": 353,
+      "interaction_type": "pick_place",
+      "rank": 74,
+      "source_id": "rm2-stackpinkikeabowlonshelfmiddlelayer-1015105349-top"
+    },
+    {
+      "task": "stack_pink_ikea_bowl_on_shelf_middle_layer",
+      "episode_dir": "1015_100031",
+      "length": 282,
+      "interaction_type": "pick_place",
+      "rank": 75,
+      "source_id": "rm2-stackpinkikeabowlonshelfmiddlelayer-1015100031-top"
+    },
+    {
+      "task": "stack_pink_ikea_bowl_on_shelf_middle_layer",
+      "episode_dir": "1015_093821",
+      "length": 329,
+      "interaction_type": "pick_place",
+      "rank": 76,
+      "source_id": "rm2-stackpinkikeabowlonshelfmiddlelayer-1015093821-top"
+    },
+    {
+      "task": "stack_pink_ikea_bowl_on_shelf_middle_layer",
+      "episode_dir": "1015_135222",
+      "length": 304,
+      "interaction_type": "pick_place",
+      "rank": 77,
+      "source_id": "rm2-stackpinkikeabowlonshelfmiddlelayer-1015135222-top"
+    },
+    {
+      "task": "stack_pink_ikea_bowl_on_shelf_middle_layer",
+      "episode_dir": "1015_131911",
+      "length": 300,
+      "interaction_type": "pick_place",
+      "rank": 78,
+      "source_id": "rm2-stackpinkikeabowlonshelfmiddlelayer-1015131911-top"
+    },
+    {
+      "task": "stack_pink_ikea_bowl_on_shelf_middle_layer",
+      "episode_dir": "1015_092839",
+      "length": 311,
+      "interaction_type": "pick_place",
+      "rank": 79,
+      "source_id": "rm2-stackpinkikeabowlonshelfmiddlelayer-1015092839-top"
+    },
+    {
+      "task": "stack_pink_ikea_bowls_on_left_shelf_middle",
+      "episode_dir": "1013_102727",
+      "length": 345,
+      "interaction_type": "pick_place",
+      "rank": 80,
+      "source_id": "rm2-stackpinkikeabowlsonleftshelfmiddle-1013102727-top"
+    },
+    {
+      "task": "stack_pink_ikea_bowls_on_left_shelf_middle",
+      "episode_dir": "1011_164846",
+      "length": 321,
+      "interaction_type": "pick_place",
+      "rank": 81,
+      "source_id": "rm2-stackpinkikeabowlsonleftshelfmiddle-1011164846-top"
+    },
+    {
+      "task": "stack_pink_ikea_bowls_on_left_shelf_middle",
+      "episode_dir": "1013_094453",
+      "length": 313,
+      "interaction_type": "pick_place",
+      "rank": 82,
+      "source_id": "rm2-stackpinkikeabowlsonleftshelfmiddle-1013094453-top"
+    },
+    {
+      "task": "stack_pink_ikea_bowls_on_left_shelf_middle",
+      "episode_dir": "1011_170427",
+      "length": 277,
+      "interaction_type": "pick_place",
+      "rank": 83,
+      "source_id": "rm2-stackpinkikeabowlsonleftshelfmiddle-1011170427-top"
+    },
+    {
+      "task": "stack_pink_ikea_bowls_on_left_shelf_middle",
+      "episode_dir": "1013_093832",
+      "length": 381,
+      "interaction_type": "pick_place",
+      "rank": 84,
+      "source_id": "rm2-stackpinkikeabowlsonleftshelfmiddle-1013093832-top"
+    },
+    {
+      "task": "stack_pink_ikea_bowls_on_left_shelf_middle",
+      "episode_dir": "1011_172202",
+      "length": 310,
+      "interaction_type": "pick_place",
+      "rank": 85,
+      "source_id": "rm2-stackpinkikeabowlsonleftshelfmiddle-1011172202-top"
+    },
+    {
+      "task": "stack_pink_ikea_bowls_on_left_shelf_middle",
+      "episode_dir": "1013_093441",
+      "length": 321,
+      "interaction_type": "pick_place",
+      "rank": 86,
+      "source_id": "rm2-stackpinkikeabowlsonleftshelfmiddle-1013093441-top"
+    },
+    {
+      "task": "stack_pink_ikea_bowls_on_left_shelf_middle",
+      "episode_dir": "1011_170257",
+      "length": 297,
+      "interaction_type": "pick_place",
+      "rank": 87,
+      "source_id": "rm2-stackpinkikeabowlsonleftshelfmiddle-1011170257-top"
+    },
+    {
+      "task": "stack_pink_ikea_bowls_on_left_shelf_middle",
+      "episode_dir": "1013_105336",
+      "length": 459,
+      "interaction_type": "pick_place",
+      "rank": 88,
+      "source_id": "rm2-stackpinkikeabowlsonleftshelfmiddle-1013105336-top"
+    },
+    {
+      "task": "stack_pink_ikea_bowls_on_left_shelf_middle",
+      "episode_dir": "1011_171616",
+      "length": 302,
+      "interaction_type": "pick_place",
+      "rank": 89,
+      "source_id": "rm2-stackpinkikeabowlsonleftshelfmiddle-1011171616-top"
+    },
+    {
+      "task": "wipe_dust_from_middle_shelf_with_cloth",
+      "episode_dir": "1010_095421",
+      "length": 290,
+      "interaction_type": "other",
+      "rank": 90,
+      "source_id": "rm2-wipedustfrommiddleshelfwithcloth-1010095421-top"
+    },
+    {
+      "task": "wipe_dust_from_middle_shelf_with_cloth",
+      "episode_dir": "1010_094132",
+      "length": 290,
+      "interaction_type": "other",
+      "rank": 91,
+      "source_id": "rm2-wipedustfrommiddleshelfwithcloth-1010094132-top"
+    },
+    {
+      "task": "wipe_dust_from_middle_shelf_with_cloth",
+      "episode_dir": "1010_104826",
+      "length": 362,
+      "interaction_type": "other",
+      "rank": 92,
+      "source_id": "rm2-wipedustfrommiddleshelfwithcloth-1010104826-top"
+    },
+    {
+      "task": "wipe_dust_from_middle_shelf_with_cloth",
+      "episode_dir": "1009_165630",
+      "length": 385,
+      "interaction_type": "other",
+      "rank": 93,
+      "source_id": "rm2-wipedustfrommiddleshelfwithcloth-1009165630-top"
+    },
+    {
+      "task": "wipe_dust_from_middle_shelf_with_cloth",
+      "episode_dir": "1009_175248",
+      "length": 356,
+      "interaction_type": "other",
+      "rank": 94,
+      "source_id": "rm2-wipedustfrommiddleshelfwithcloth-1009175248-top"
+    },
+    {
+      "task": "wipe_dust_from_middle_shelf_with_cloth",
+      "episode_dir": "1010_103957",
+      "length": 275,
+      "interaction_type": "other",
+      "rank": 95,
+      "source_id": "rm2-wipedustfrommiddleshelfwithcloth-1010103957-top"
+    },
+    {
+      "task": "wipe_dust_from_middle_shelf_with_cloth",
+      "episode_dir": "1010_104518",
+      "length": 262,
+      "interaction_type": "other",
+      "rank": 96,
+      "source_id": "rm2-wipedustfrommiddleshelfwithcloth-1010104518-top"
+    },
+    {
+      "task": "wipe_dust_from_middle_shelf_with_cloth",
+      "episode_dir": "1009_163911",
+      "length": 362,
+      "interaction_type": "other",
+      "rank": 97,
+      "source_id": "rm2-wipedustfrommiddleshelfwithcloth-1009163911-top"
+    },
+    {
+      "task": "wipe_dust_from_middle_shelf_with_cloth",
+      "episode_dir": "1009_165704",
+      "length": 394,
+      "interaction_type": "other",
+      "rank": 98,
+      "source_id": "rm2-wipedustfrommiddleshelfwithcloth-1009165704-top"
+    },
+    {
+      "task": "wipe_dust_from_middle_shelf_with_cloth",
+      "episode_dir": "1010_092751",
+      "length": 292,
+      "interaction_type": "other",
+      "rank": 99,
+      "source_id": "rm2-wipedustfrommiddleshelfwithcloth-1010092751-top"
+    }
+  ],
+  "final": {
+    "sources": [
+      "rm2-graborangecapacitorfromleftshelftorightd-1011133411-top",
+      "rm2-graborangecapacitorfromleftshelftorightd-1011094249-top",
+      "rm2-graborangecapacitorfromleftshelftorightd-1011140509-top",
+      "rm2-graborangecapacitorfromleftshelftorightd-1011141853-top",
+      "rm2-graborangecapacitorfromleftshelftorightd-1011142206-top",
+      "rm2-graborangecapacitorfromleftshelftorightd-1011133350-top",
+      "rm2-graborangecapacitorfromleftshelftorightd-1011111751-top",
+      "rm2-graborangecapacitorfromleftshelftorightd-1011100738-top",
+      "rm2-graborangecapacitorfromleftshelftorightd-1011100955-top",
+      "rm2-graborangecapacitorfromleftshelftorightd-1011142053-top",
+      "rm2-moveyellowfoamblocktorightshelfmiddle-1010152527-top",
+      "rm2-moveyellowfoamblocktorightshelfmiddle-1010144508-top",
+      "rm2-moveyellowfoamblocktorightshelfmiddle-1010161655-top",
+      "rm2-moveyellowfoamblocktorightshelfmiddle-1010144251-top",
+      "rm2-moveyellowfoamblocktorightshelfmiddle-1010152339-top",
+      "rm2-moveyellowfoamblocktorightshelfmiddle-1010155413-top",
+      "rm2-moveyellowfoamblocktorightshelfmiddle-1010165827-top",
+      "rm2-moveyellowfoamblocktorightshelfmiddle-1010144059-top",
+      "rm2-moveyellowfoamblocktorightshelfmiddle-1010155614-top",
+      "rm2-moveyellowfoamblocktorightshelfmiddle-1010143019-top",
+      "rm2-pickpinkblockfromleftshelftotray-0925135005-top",
+      "rm2-pickpinkblockfromleftshelftotray-0925101455-top",
+      "rm2-pickpinkblockfromleftshelftotray-0925132933-top",
+      "rm2-pickpinkblockfromleftshelftotray-0924164212-top",
+      "rm2-pickpinkblockfromleftshelftotray-0925135854-top",
+      "rm2-pickpinkblockfromleftshelftotray-0925131928-top",
+      "rm2-pickpinkblockfromleftshelftotray-0924164044-top",
+      "rm2-pickpinkblockfromleftshelftotray-0924150835-top",
+      "rm2-pickpinkblockfromleftshelftotray-0925132623-top",
+      "rm2-pickpinkblockfromleftshelftotray-0925094719-top",
+      "rm2-placecircuitbreakeronshelf-1013142159-top",
+      "rm2-placecircuitbreakeronshelf-1013133959-top",
+      "rm2-placecircuitbreakeronshelf-1013154017-top",
+      "rm2-placecircuitbreakeronshelf-1013134503-top",
+      "rm2-placecircuitbreakeronshelf-1013145554-top",
+      "rm2-placecircuitbreakeronshelf-1013134152-top",
+      "rm2-placecircuitbreakeronshelf-1013153303-top",
+      "rm2-placecircuitbreakeronshelf-1013142121-top",
+      "rm2-placecircuitbreakeronshelf-1013145144-top",
+      "rm2-placecircuitbreakeronshelf-1013143543-top",
+      "rm2-placegreenappleonleftshelfmiddlelayer-0926131651-top",
+      "rm2-placegreenappleonleftshelfmiddlelayer-0926132354-top",
+      "rm2-placegreenappleonleftshelfmiddlelayer-0926102117-top",
+      "rm2-placegreenappleonleftshelfmiddlelayer-0927173036-top",
+      "rm2-placegreenappleonleftshelfmiddlelayer-0926101626-top",
+      "rm2-placegreenappleonleftshelfmiddlelayer-0927165441-top",
+      "rm2-placegreenappleonleftshelfmiddlelayer-0927173431-top",
+      "rm2-placegreenappleonleftshelfmiddlelayer-0926091758-top",
+      "rm2-placegreenappleonleftshelfmiddlelayer-0926101149-top",
+      "rm2-placegreenappleonleftshelfmiddlelayer-0926134210-top",
+      "rm2-placestorageboxintoleftshelfcontainer-1013194243-top",
+      "rm2-placestorageboxintoleftshelfcontainer-1013190330-top",
+      "rm2-placestorageboxintoleftshelfcontainer-1013202629-top",
+      "rm2-placestorageboxintoleftshelfcontainer-1013204002-top",
+      "rm2-placestorageboxintoleftshelfcontainer-1013202610-top",
+      "rm2-placestorageboxintoleftshelfcontainer-1013201617-top",
+      "rm2-placestorageboxintoleftshelfcontainer-1013185758-top",
+      "rm2-placestorageboxintoleftshelfcontainer-1013184325-top",
+      "rm2-placestorageboxintoleftshelfcontainer-1013190123-top",
+      "rm2-placestorageboxintoleftshelfcontainer-1013192739-top",
+      "rm2-placeyellowikeacuponmiddlerightshelf-1009153317-top",
+      "rm2-placeyellowikeacuponmiddlerightshelf-1009142445-top",
+      "rm2-placeyellowikeacuponmiddlerightshelf-1009154356-top",
+      "rm2-placeyellowikeacuponmiddlerightshelf-1009143309-top",
+      "rm2-placeyellowikeacuponmiddlerightshelf-1009152257-top",
+      "rm2-placeyellowikeacuponmiddlerightshelf-1009102344-top",
+      "rm2-placeyellowikeacuponmiddlerightshelf-1009142716-top",
+      "rm2-placeyellowikeacuponmiddlerightshelf-1009141342-top",
+      "rm2-placeyellowikeacuponmiddlerightshelf-1009145539-top",
+      "rm2-placeyellowikeacuponmiddlerightshelf-1009145921-top",
+      "rm2-stackpinkikeabowlonshelfmiddlelayer-1015101237-top",
+      "rm2-stackpinkikeabowlonshelfmiddlelayer-1015093712-top",
+      "rm2-stackpinkikeabowlonshelfmiddlelayer-1015133929-top",
+      "rm2-stackpinkikeabowlonshelfmiddlelayer-1015104715-top",
+      "rm2-stackpinkikeabowlonshelfmiddlelayer-1015105349-top",
+      "rm2-stackpinkikeabowlonshelfmiddlelayer-1015100031-top",
+      "rm2-stackpinkikeabowlonshelfmiddlelayer-1015093821-top",
+      "rm2-stackpinkikeabowlonshelfmiddlelayer-1015135222-top",
+      "rm2-stackpinkikeabowlonshelfmiddlelayer-1015131911-top",
+      "rm2-stackpinkikeabowlonshelfmiddlelayer-1015092839-top",
+      "rm2-stackpinkikeabowlsonleftshelfmiddle-1013102727-top",
+      "rm2-stackpinkikeabowlsonleftshelfmiddle-1011164846-top",
+      "rm2-stackpinkikeabowlsonleftshelfmiddle-1013094453-top",
+      "rm2-stackpinkikeabowlsonleftshelfmiddle-1011170427-top",
+      "rm2-stackpinkikeabowlsonleftshelfmiddle-1013093832-top",
+      "rm2-stackpinkikeabowlsonleftshelfmiddle-1011172202-top",
+      "rm2-stackpinkikeabowlsonleftshelfmiddle-1013093441-top",
+      "rm2-stackpinkikeabowlsonleftshelfmiddle-1011170257-top",
+      "rm2-stackpinkikeabowlsonleftshelfmiddle-1013105336-top",
+      "rm2-stackpinkikeabowlsonleftshelfmiddle-1011171616-top",
+      "rm2-wipedustfrommiddleshelfwithcloth-1010095421-top",
+      "rm2-wipedustfrommiddleshelfwithcloth-1010094132-top",
+      "rm2-wipedustfrommiddleshelfwithcloth-1010104826-top",
+      "rm2-wipedustfrommiddleshelfwithcloth-1009165630-top",
+      "rm2-wipedustfrommiddleshelfwithcloth-1009175248-top",
+      "rm2-wipedustfrommiddleshelfwithcloth-1010103957-top",
+      "rm2-wipedustfrommiddleshelfwithcloth-1010104518-top",
+      "rm2-wipedustfrommiddleshelfwithcloth-1009163911-top",
+      "rm2-wipedustfrommiddleshelfwithcloth-1009165704-top",
+      "rm2-wipedustfrommiddleshelfwithcloth-1010092751-top"
+    ],
+    "missing": []
+  }
+}

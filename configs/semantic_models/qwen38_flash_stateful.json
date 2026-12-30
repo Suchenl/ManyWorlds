@@ -1,0 +1,10 @@
+{
+  "name": "qwen38_flash_stateful",
+  "kind": "openai_responses",
+  "model": "qwen3.8-flash",
+  "base_url_env": "DASHSCOPE_BASE_URL",
+  "api_key_env": "DASHSCOPE_API_KEY",
+  "image_detail": null,
+  "reasoning_effort": "medium",
+  "max_output_tokens": 8192
+}

@@ -1,0 +1,530 @@
+{
+ "picks": {
+  "clean_pick_dual_bottles": {
+   "setting": "clean",
+   "task": "pick_dual_bottles",
+   "episode": 2,
+   "env_seed": 100002,
+   "frames": "Verified lifts both bottles; Source knocks the green bottle over",
+   "src_success": false,
+   "mwu_e4_success": false,
+   "mwv_v11_success": true,
+   "src_video": "pick_dual_bottles/mw_vid_clean/src-s0/2026-11-16 10:47:53/ep02_seed100002_fail.mp4",
+   "mwu_e4_video": "pick_dual_bottles/mw_vid_clean/mwu_e4-s0/2026-11-16 12:13:33/ep02_seed100002_fail.mp4",
+   "mwv_v11_video": "pick_dual_bottles/mw_vid_clean/mwv_v11-s0/2026-11-16 10:10:17/ep02_seed100002_success.mp4"
+  },
+  "light_beat_block_hammer": {
+   "setting": "light",
+   "task": "beat_block_hammer",
+   "episode": 0,
+   "env_seed": 100001,
+   "frames": "Verified's hammer lands on the block; Source's and Unverified's stay beside it",
+   "src_success": false,
+   "mwu_e4_success": false,
+   "mwv_v11_success": true,
+   "src_video": "beat_block_hammer/mw_vid_light/src-s0/2026-11-16 07:33:37/ep00_seed100001_fail.mp4",
+   "mwu_e4_video": "beat_block_hammer/mw_vid_light/mwu_e4-s0/2026-11-16 12:14:16/ep00_seed100001_fail.mp4",
+   "mwv_v11_video": "beat_block_hammer/mw_vid_light/mwv_v11-s0/2026-11-16 07:03:50/ep00_seed100001_success.mp4"
+  },
+  "e5bg_beat_block_hammer": {
+   "setting": "e5bg",
+   "task": "beat_block_hammer",
+   "episode": 4,
+   "env_seed": 100005,
+   "frames": "Verified's hammer comes down on the block; Source's hammer stands off to the side",
+   "src_success": false,
+   "mwu_e4_success": true,
+   "mwv_v11_success": true,
+   "src_video": "beat_block_hammer/mw_vid_e5bg/src-s0/2026-11-16 12:13:49/ep04_seed100005_fail.mp4",
+   "mwu_e4_video": "beat_block_hammer/mw_vid_e5bg/mwu_e4-s0/2026-11-17 01:34:50/ep04_seed100005_success.mp4",
+   "mwv_v11_video": "beat_block_hammer/mw_vid_e5bg/mwv_v11-s0/2026-11-16 12:13:28/ep04_seed100005_success.mp4"
+  },
+  "e5app_lift_pot": {
+   "setting": "e5app",
+   "task": "lift_pot",
+   "episode": 4,
+   "env_seed": 100009,
+   "frames": "red arms: Verified lifts the pot off the table (shadow separates); Source leaves it",
+   "src_success": false,
+   "mwu_e4_success": true,
+   "mwv_v11_success": true,
+   "src_video": "lift_pot/mw_vid_e5app/src-s0/2026-11-16 12:14:32/ep04_seed100009_fail.mp4",
+   "mwu_e4_video": "lift_pot/mw_vid_e5app/mwu_e4-s0/2026-11-16 13:30:46/ep04_seed100009_success.mp4",
+   "mwv_v11_video": "lift_pot/mw_vid_e5app/mwv_v11-s0/2026-11-16 12:14:12/ep04_seed100009_success.mp4"
+  },
+  "randomized_click_bell": {
+   "setting": "randomized",
+   "task": "click_bell",
+   "episode": 0,
+   "env_seed": 100000,
+   "frames": "Verified's gripper presses the silver bell",
+   "src_success": false,
+   "mwu_e4_success": true,
+   "mwv_v11_success": true,
+   "src_video": "click_bell/mw_vid_randomized/src-s0/2026-11-16 08:43:39/ep00_seed100000_fail.mp4",
+   "mwu_e4_video": "click_bell/mw_vid_randomized/mwu_e4-s0/2026-11-16 13:29:08/ep00_seed100000_success.mp4",
+   "mwv_v11_video": "click_bell/mw_vid_randomized/mwv_v11-s0/2026-11-16 08:06:03/ep00_seed100000_success.mp4"
+  }
+ },
+ "recorded_success": {
+  "clean": {
+   "beat_block_hammer": {
+    "src": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mwu_e4": [
+     0,
+     0,
+     1,
+     0
+    ],
+    "mwv_v11": [
+     1,
+     1,
+     0,
+     1
+    ]
+   },
+   "click_bell": {
+    "src": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "mwu_e4": [],
+    "mwv_v11": [
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "lift_pot": {
+    "src": [
+     1,
+     1,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "mwu_e4": [],
+    "mwv_v11": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   "pick_dual_bottles": {
+    "src": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mwu_e4": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "mwv_v11": [
+     1,
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  "light": {
+   "beat_block_hammer": {
+    "src": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mwu_e4": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mwv_v11": [
+     1,
+     0,
+     1,
+     0
+    ]
+   },
+   "click_bell": {
+    "src": [
+     0,
+     1,
+     1,
+     1
+    ],
+    "mwu_e4": [
+     1,
+     1,
+     1,
+     0
+    ],
+    "mwv_v11": [
+     1,
+     1,
+     1,
+     0
+    ]
+   },
+   "lift_pot": {
+    "src": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mwu_e4": [],
+    "mwv_v11": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "pick_dual_bottles": {
+    "src": [
+     1,
+     0,
+     1,
+     0
+    ],
+    "mwu_e4": [],
+    "mwv_v11": [
+     1,
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  "e5light": {
+   "beat_block_hammer": {
+    "src": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "mwu_e4": [],
+    "mwv_v11": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "click_bell": {
+    "src": [
+     0,
+     0,
+     1,
+     1
+    ],
+    "mwu_e4": [],
+    "mwv_v11": [
+     1,
+     1,
+     1,
+     0
+    ]
+   },
+   "lift_pot": {
+    "src": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mwu_e4": [],
+    "mwv_v11": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "pick_dual_bottles": {
+    "src": [
+     0,
+     0,
+     1,
+     0
+    ],
+    "mwu_e4": [
+     1,
+     0,
+     1,
+     0
+    ],
+    "mwv_v11": [
+     1,
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  "e5bg": {
+   "beat_block_hammer": {
+    "src": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "mwu_e4": [
+     1
+    ],
+    "mwv_v11": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ]
+   },
+   "click_bell": {
+    "src": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mwu_e4": [
+     1,
+     0,
+     1,
+     1
+    ],
+    "mwv_v11": [
+     1,
+     0,
+     1,
+     0
+    ]
+   },
+   "lift_pot": {
+    "src": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "mwu_e4": [],
+    "mwv_v11": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "pick_dual_bottles": {
+    "src": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mwu_e4": [],
+    "mwv_v11": [
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "e5app": {
+   "beat_block_hammer": {
+    "src": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "mwu_e4": [],
+    "mwv_v11": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "click_bell": {
+    "src": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mwu_e4": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "mwv_v11": [
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "lift_pot": {
+    "src": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "mwu_e4": [
+     1,
+     1,
+     0,
+     0,
+     1
+    ],
+    "mwv_v11": [
+     1,
+     1,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1
+    ]
+   },
+   "pick_dual_bottles": {
+    "src": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mwu_e4": [],
+    "mwv_v11": [
+     0,
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  "randomized": {
+   "beat_block_hammer": {
+    "src": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mwu_e4": [],
+    "mwv_v11": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "click_bell": {
+    "src": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "mwu_e4": [
+     1,
+     0,
+     0,
+     0
+    ],
+    "mwv_v11": [
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   "lift_pot": {
+    "src": [
+     0
+    ],
+    "mwu_e4": [],
+    "mwv_v11": [
+     0
+    ]
+   },
+   "pick_dual_bottles": {
+    "src": [],
+    "mwu_e4": [],
+    "mwv_v11": []
+   }
+  }
+ }
+}

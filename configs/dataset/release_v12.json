@@ -1,0 +1,82 @@
+{
+ "name": "ManyWorlds v12 (v11 plus new sources, compositional edits, policy compositional edits)",
+ "out": "${MANYWORLDS_OUTPUT}/release/v12_all",
+ "note": "v11 is the frozen 92,893-request release. newsrc, combo and policy_combo are release-rule v11 parts added 2026-10-14. The audit frame stays the v11 first-strength subset. Policy single-family demos are not in this merge (38 units already appear in v11).",
+ "snapshot_picks": {
+  "v7": ["${MANYWORLDS_OUTPUT}/prod/tmp/gate_v7_all.jsonl"],
+  "v8": ["${MANYWORLDS_OUTPUT}/prod/tmp/gate_v8pure_all_v3.jsonl"]
+ },
+ "snapshot_note": "v7 and v8 snapshots cover the original v11 requests only, so their unit count is smaller than the merged release.",
+ "parts": [
+  {
+   "name": "v11",
+   "dir": "${MANYWORLDS_OUTPUT}/release/v11",
+   "manifest": "manifest_incl_v3.jsonl",
+   "attempts": "attempts_incl_v3.jsonl",
+   "audit_frame": {"field": "subset", "value": "main"},
+   "costs": {
+    "workspace": "${MANYWORLDS_OUTPUT}/prod",
+    "run_order": ["h3_sv_turbo", "h3_sv_turbo_pf", "h3_sv_turbo_s1", "h3_sv_turbo_s2", "h3_sv_turbo_gf"],
+    "superseded_by": {"h3_sv_turbo": "h3_sv_turbo_pf"},
+    "ghost_jsonl": [],
+    "metrics_dirs": [],
+    "leak_jsonl_globs": [],
+    "leak_gpu_s_per_item": 0.054
+   }
+  },
+  {
+   "name": "newsrc",
+   "dir": "${MANYWORLDS_OUTPUT}/release/newsrc_v11",
+   "manifest": "manifest_newsrc.jsonl",
+   "attempts": "attempts_newsrc.jsonl",
+   "costs": {
+    "workspace": "${MANYWORLDS_OUTPUT}/newsrc",
+    "run_order": ["h3_sv_turbo", "h3_sv_turbo_s1", "h3_sv_turbo_s2"],
+    "ghost_jsonl": [
+     "${MANYWORLDS_OUTPUT}/newsrc/ghost/ghost_vlm_h3_sv_turbo.jsonl",
+     "${MANYWORLDS_OUTPUT}/newsrc/ghost/ghost_vlm_h3_sv_turbo_s1.jsonl",
+     "${MANYWORLDS_OUTPUT}/newsrc/ghost/ghost_vlm_h3_sv_turbo_s2.jsonl"
+    ],
+    "metrics_dirs": ["${MANYWORLDS_OUTPUT}/newsrc/metrics_v9/rt"],
+    "leak_jsonl_globs": ["${MANYWORLDS_OUTPUT}/newsrc/leak/items_h3_sv_turbo*.jsonl"],
+    "leak_gpu_s_per_item": 0.054
+   }
+  },
+  {
+   "name": "combo",
+   "dir": "${MANYWORLDS_OUTPUT}/release/combo_ds_v11",
+   "manifest": "manifest_combo.jsonl",
+   "attempts": "attempts_combo.jsonl",
+   "costs": {
+    "workspace": "${MANYWORLDS_OUTPUT}/combo_ds",
+    "run_order": ["h3_sv_turbo", "h3_sv_turbo_s1", "h3_sv_turbo_s2"],
+    "ghost_jsonl": [
+     "${MANYWORLDS_OUTPUT}/combo_ds/ghost/ghost_vlm_h3_sv_turbo.jsonl",
+     "${MANYWORLDS_OUTPUT}/combo_ds/ghost/ghost_vlm_h3_sv_turbo_s1.jsonl",
+     "${MANYWORLDS_OUTPUT}/combo_ds/ghost/ghost_vlm_h3_sv_turbo_s2.jsonl"
+    ],
+    "metrics_dirs": ["${MANYWORLDS_OUTPUT}/combo_ds/metrics_v9/rt"],
+    "leak_jsonl_globs": ["${MANYWORLDS_OUTPUT}/combo_ds/leak/items_h3_sv_turbo*.jsonl"],
+    "leak_gpu_s_per_item": 0.054
+   }
+  },
+  {
+   "name": "policy_combo",
+   "dir": "${MANYWORLDS_OUTPUT}/release/policy_combo_v11",
+   "manifest": "manifest_policy_combo.jsonl",
+   "attempts": "attempts_policy_combo.jsonl",
+   "costs": {
+    "workspace": "${MANYWORLDS_OUTPUT}/policy_rt_combo",
+    "run_order": ["h3_sv_turbo", "h3_sv_turbo_s1", "h3_sv_turbo_s2"],
+    "ghost_jsonl": [
+     "${MANYWORLDS_OUTPUT}/policy_rt_combo/ghost/ghost_vlm_h3_sv_turbo.jsonl",
+     "${MANYWORLDS_OUTPUT}/policy_rt_combo/ghost/ghost_vlm_h3_sv_turbo_s1.jsonl",
+     "${MANYWORLDS_OUTPUT}/policy_rt_combo/ghost/ghost_vlm_h3_sv_turbo_s2.jsonl"
+    ],
+    "metrics_dirs": ["${MANYWORLDS_OUTPUT}/policy_rt_combo/metrics_v9/rt"],
+    "leak_jsonl_globs": ["${MANYWORLDS_OUTPUT}/policy_rt_combo/leak/items_h3_sv_turbo*.jsonl"],
+    "leak_gpu_s_per_item": 0.054
+   }
+  }
+ ]
+}

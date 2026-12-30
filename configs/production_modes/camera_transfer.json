@@ -1,0 +1,19 @@
+{
+  "mode": "camera_transfer",
+  "description": "Generate the same action/scene from a new calibrated camera.",
+  "references": [
+    "anchor generated video",
+    "target-camera Visual Action"
+  ],
+  "default_gripper_directive": "preserve",
+  "must_preserve": [
+    "action",
+    "scene/object identity",
+    "robot embodiment",
+    "temporal phase"
+  ],
+  "may_change": [
+    "camera projection and visibility only"
+  ],
+  "notes": "Target-camera Visual Action is authoritative. Anchor video supplies scene/object appearance only."
+}

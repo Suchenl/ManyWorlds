@@ -1,0 +1,314 @@
+{
+  "version": 1,
+  "dataset": "oxe_bridge",
+  "source_set": "w4b_extra",
+  "tier": "broad",
+  "module": "manyworlds.bench.sources_extra.oxe",
+  "description": "Open X-Embodiment subsets (gt_kind = tracker_pseudo; no calibration in any of them).",
+  "strata": {
+    "task": {
+      "placing the red spatula at the top of the counter": 1,
+      "folld the cloth from the top to bottom": 1,
+      "put the pot in the bottom left of the burner": 1,
+      "grabbed the silver bowl and moved it to the right onto the burner": 1,
+      "Clóse the drawer": 1,
+      "NOT MOVING ANYTHING": 1,
+      "touch the green eraser below": 1,
+      "folded the cloth from top left to bottom right": 1,
+      "uygtv iu iv ik, rfgth kjhcvcb ikujyfcf kkfx fdcv, kdc vkiuydc kiuyc": 1,
+      "picking the white  block  puting it on top of the red block": 1,
+      "turn the box one more time to the right": 1,
+      "upright metal pot cardboard fence": 1,
+      "déplacer un couillere rouge à coté gauche de la table": 1,
+      "mushroom put down": 1,
+      "folds the cloth from top to bottom": 1
+    },
+    "camera": {
+      "image_0": 14,
+      "image_1": 1
+    }
+  },
+  "episodes": [
+    {
+      "episode_index": 18879,
+      "task": "placing the red spatula at the top of the counter",
+      "length": 33,
+      "domain": "oxe_bridge",
+      "camera": "image_0",
+      "cameras": [
+        "image_0"
+      ],
+      "rank": 0,
+      "video": "${MANYWORLDS_DATA}/nv-community/BridgeData2_LeRobot_v3/videos/observation.images.image_0/chunk-000/file-047.mp4",
+      "from_ts": 1800.3999999999999,
+      "to_ts": 1807.0,
+      "data_file": "${MANYWORLDS_DATA}/nv-community/BridgeData2_LeRobot_v3/data/chunk-000/file-000.parquet",
+      "episode_key": "bridge_lerobot_v3/ep18879",
+      "source_id": "oxe-bridge-ep18879-image0"
+    },
+    {
+      "episode_index": 20686,
+      "task": "folld the cloth from the top to bottom",
+      "length": 42,
+      "domain": "oxe_bridge",
+      "camera": "image_0",
+      "cameras": [
+        "image_0",
+        "image_1",
+        "image_2"
+      ],
+      "rank": 1,
+      "video": "${MANYWORLDS_DATA}/nv-community/BridgeData2_LeRobot_v3/videos/observation.images.image_0/chunk-000/file-053.mp4",
+      "from_ts": 984.5999999999999,
+      "to_ts": 992.9999999999999,
+      "data_file": "${MANYWORLDS_DATA}/nv-community/BridgeData2_LeRobot_v3/data/chunk-000/file-000.parquet",
+      "episode_key": "bridge_lerobot_v3/ep20686",
+      "source_id": "oxe-bridge-ep20686-image0"
+    },
+    {
+      "episode_index": 23576,
+      "task": "put the pot in the bottom left of the burner",
+      "length": 38,
+      "domain": "oxe_bridge",
+      "camera": "image_0",
+      "cameras": [
+        "image_0"
+      ],
+      "rank": 2,
+      "video": "${MANYWORLDS_DATA}/nv-community/BridgeData2_LeRobot_v3/videos/observation.images.image_0/chunk-000/file-063.mp4",
+      "from_ts": 954.8,
+      "to_ts": 962.4,
+      "data_file": "${MANYWORLDS_DATA}/nv-community/BridgeData2_LeRobot_v3/data/chunk-000/file-000.parquet",
+      "episode_key": "bridge_lerobot_v3/ep23576",
+      "source_id": "oxe-bridge-ep23576-image0"
+    },
+    {
+      "episode_index": 44560,
+      "task": "grabbed the silver bowl and moved it to the right onto the burner",
+      "length": 38,
+      "domain": "oxe_bridge",
+      "camera": "image_0",
+      "cameras": [
+        "image_0"
+      ],
+      "rank": 3,
+      "video": "${MANYWORLDS_DATA}/nv-community/BridgeData2_LeRobot_v3/videos/observation.images.image_0/chunk-000/file-131.mp4",
+      "from_ts": 739.8000000000001,
+      "to_ts": 747.4000000000001,
+      "data_file": "${MANYWORLDS_DATA}/nv-community/BridgeData2_LeRobot_v3/data/chunk-000/file-001.parquet",
+      "episode_key": "bridge_lerobot_v3/ep44560",
+      "source_id": "oxe-bridge-ep44560-image0"
+    },
+    {
+      "episode_index": 17933,
+      "task": "Clóse the drawer",
+      "length": 35,
+      "domain": "oxe_bridge",
+      "camera": "image_0",
+      "cameras": [
+        "image_0"
+      ],
+      "rank": 4,
+      "video": "${MANYWORLDS_DATA}/nv-community/BridgeData2_LeRobot_v3/videos/observation.images.image_0/chunk-000/file-044.mp4",
+      "from_ts": 2053.2000000000003,
+      "to_ts": 2060.2000000000003,
+      "data_file": "${MANYWORLDS_DATA}/nv-community/BridgeData2_LeRobot_v3/data/chunk-000/file-000.parquet",
+      "episode_key": "bridge_lerobot_v3/ep17933",
+      "source_id": "oxe-bridge-ep17933-image0"
+    },
+    {
+      "episode_index": 50173,
+      "task": "NOT MOVING ANYTHING",
+      "length": 41,
+      "domain": "oxe_bridge",
+      "camera": "image_0",
+      "cameras": [
+        "image_0"
+      ],
+      "rank": 5,
+      "video": "${MANYWORLDS_DATA}/nv-community/BridgeData2_LeRobot_v3/videos/observation.images.image_0/chunk-000/file-150.mp4",
+      "from_ts": 497.79999999999995,
+      "to_ts": 505.99999999999994,
+      "data_file": "${MANYWORLDS_DATA}/nv-community/BridgeData2_LeRobot_v3/data/chunk-000/file-001.parquet",
+      "episode_key": "bridge_lerobot_v3/ep50173",
+      "source_id": "oxe-bridge-ep50173-image0"
+    },
+    {
+      "episode_index": 27914,
+      "task": "touch the green eraser below",
+      "length": 38,
+      "domain": "oxe_bridge",
+      "camera": "image_0",
+      "cameras": [
+        "image_0"
+      ],
+      "rank": 6,
+      "video": "${MANYWORLDS_DATA}/nv-community/BridgeData2_LeRobot_v3/videos/observation.images.image_0/chunk-000/file-077.mp4",
+      "from_ts": 1741.4,
+      "to_ts": 1749.0,
+      "data_file": "${MANYWORLDS_DATA}/nv-community/BridgeData2_LeRobot_v3/data/chunk-000/file-000.parquet",
+      "episode_key": "bridge_lerobot_v3/ep27914",
+      "source_id": "oxe-bridge-ep27914-image0"
+    },
+    {
+      "episode_index": 31883,
+      "task": "folded the cloth from top left to bottom right",
+      "length": 30,
+      "domain": "oxe_bridge",
+      "camera": "image_0",
+      "cameras": [
+        "image_0"
+      ],
+      "rank": 7,
+      "video": "${MANYWORLDS_DATA}/nv-community/BridgeData2_LeRobot_v3/videos/observation.images.image_0/chunk-000/file-089.mp4",
+      "from_ts": 1025.8000000000002,
+      "to_ts": 1031.8000000000002,
+      "data_file": "${MANYWORLDS_DATA}/nv-community/BridgeData2_LeRobot_v3/data/chunk-000/file-000.parquet",
+      "episode_key": "bridge_lerobot_v3/ep31883",
+      "source_id": "oxe-bridge-ep31883-image0"
+    },
+    {
+      "episode_index": 14158,
+      "task": "uygtv iu iv ik, rfgth kjhcvcb ikujyfcf kkfx fdcv, kdc vkiuydc kiuyc",
+      "length": 47,
+      "domain": "oxe_bridge",
+      "camera": "image_0",
+      "cameras": [
+        "image_0",
+        "image_1",
+        "image_2"
+      ],
+      "rank": 8,
+      "video": "${MANYWORLDS_DATA}/nv-community/BridgeData2_LeRobot_v3/videos/observation.images.image_0/chunk-000/file-031.mp4",
+      "from_ts": 3170.7999999999997,
+      "to_ts": 3180.2,
+      "data_file": "${MANYWORLDS_DATA}/nv-community/BridgeData2_LeRobot_v3/data/chunk-000/file-000.parquet",
+      "episode_key": "bridge_lerobot_v3/ep14158",
+      "source_id": "oxe-bridge-ep14158-image0"
+    },
+    {
+      "episode_index": 27099,
+      "task": "picking the white  block  puting it on top of the red block",
+      "length": 42,
+      "domain": "oxe_bridge",
+      "camera": "image_0",
+      "cameras": [
+        "image_0"
+      ],
+      "rank": 9,
+      "video": "${MANYWORLDS_DATA}/nv-community/BridgeData2_LeRobot_v3/videos/observation.images.image_0/chunk-000/file-074.mp4",
+      "from_ts": 1825.0,
+      "to_ts": 1833.4,
+      "data_file": "${MANYWORLDS_DATA}/nv-community/BridgeData2_LeRobot_v3/data/chunk-000/file-000.parquet",
+      "episode_key": "bridge_lerobot_v3/ep27099",
+      "source_id": "oxe-bridge-ep27099-image0"
+    },
+    {
+      "episode_index": 35953,
+      "task": "turn the box one more time to the right",
+      "length": 57,
+      "domain": "oxe_bridge",
+      "camera": "image_0",
+      "cameras": [
+        "image_0"
+      ],
+      "rank": 10,
+      "video": "${MANYWORLDS_DATA}/nv-community/BridgeData2_LeRobot_v3/videos/observation.images.image_0/chunk-000/file-104.mp4",
+      "from_ts": 811.8,
+      "to_ts": 823.2,
+      "data_file": "${MANYWORLDS_DATA}/nv-community/BridgeData2_LeRobot_v3/data/chunk-000/file-000.parquet",
+      "episode_key": "bridge_lerobot_v3/ep35953",
+      "source_id": "oxe-bridge-ep35953-image0"
+    },
+    {
+      "episode_index": 11766,
+      "task": "upright metal pot cardboard fence",
+      "length": 38,
+      "domain": "oxe_bridge",
+      "camera": "image_1",
+      "cameras": [
+        "image_0",
+        "image_1",
+        "image_2"
+      ],
+      "rank": 11,
+      "video": "${MANYWORLDS_DATA}/nv-community/BridgeData2_LeRobot_v3/videos/observation.images.image_1/chunk-000/file-023.mp4",
+      "from_ts": 1624.8,
+      "to_ts": 1632.4,
+      "data_file": "${MANYWORLDS_DATA}/nv-community/BridgeData2_LeRobot_v3/data/chunk-000/file-000.parquet",
+      "episode_key": "bridge_lerobot_v3/ep11766",
+      "source_id": "oxe-bridge-ep11766-image1"
+    },
+    {
+      "episode_index": 25369,
+      "task": "déplacer un couillere rouge à coté gauche de la table",
+      "length": 40,
+      "domain": "oxe_bridge",
+      "camera": "image_0",
+      "cameras": [
+        "image_0"
+      ],
+      "rank": 12,
+      "video": "${MANYWORLDS_DATA}/nv-community/BridgeData2_LeRobot_v3/videos/observation.images.image_0/chunk-000/file-068.mp4",
+      "from_ts": 428.20000000000005,
+      "to_ts": 436.20000000000005,
+      "data_file": "${MANYWORLDS_DATA}/nv-community/BridgeData2_LeRobot_v3/data/chunk-000/file-000.parquet",
+      "episode_key": "bridge_lerobot_v3/ep25369",
+      "source_id": "oxe-bridge-ep25369-image0"
+    },
+    {
+      "episode_index": 34637,
+      "task": "mushroom put down",
+      "length": 30,
+      "domain": "oxe_bridge",
+      "camera": "image_0",
+      "cameras": [
+        "image_0"
+      ],
+      "rank": 13,
+      "video": "${MANYWORLDS_DATA}/nv-community/BridgeData2_LeRobot_v3/videos/observation.images.image_0/chunk-000/file-099.mp4",
+      "from_ts": 1208.6000000000001,
+      "to_ts": 1214.6000000000001,
+      "data_file": "${MANYWORLDS_DATA}/nv-community/BridgeData2_LeRobot_v3/data/chunk-000/file-000.parquet",
+      "episode_key": "bridge_lerobot_v3/ep34637",
+      "source_id": "oxe-bridge-ep34637-image0"
+    },
+    {
+      "episode_index": 19883,
+      "task": "folds the cloth from top to bottom",
+      "length": 37,
+      "domain": "oxe_bridge",
+      "camera": "image_0",
+      "cameras": [
+        "image_0"
+      ],
+      "rank": 14,
+      "video": "${MANYWORLDS_DATA}/nv-community/BridgeData2_LeRobot_v3/videos/observation.images.image_0/chunk-000/file-050.mp4",
+      "from_ts": 2439.2000000000003,
+      "to_ts": 2446.6,
+      "data_file": "${MANYWORLDS_DATA}/nv-community/BridgeData2_LeRobot_v3/data/chunk-000/file-000.parquet",
+      "episode_key": "bridge_lerobot_v3/ep19883",
+      "source_id": "oxe-bridge-ep19883-image0"
+    }
+  ],
+  "final": {
+    "sources": [
+      "oxe-bridge-ep18879-image0",
+      "oxe-bridge-ep20686-image0",
+      "oxe-bridge-ep23576-image0",
+      "oxe-bridge-ep44560-image0",
+      "oxe-bridge-ep17933-image0",
+      "oxe-bridge-ep50173-image0",
+      "oxe-bridge-ep27914-image0",
+      "oxe-bridge-ep31883-image0",
+      "oxe-bridge-ep14158-image0",
+      "oxe-bridge-ep27099-image0",
+      "oxe-bridge-ep35953-image0",
+      "oxe-bridge-ep11766-image1",
+      "oxe-bridge-ep25369-image0",
+      "oxe-bridge-ep34637-image0",
+      "oxe-bridge-ep19883-image0"
+    ],
+    "missing": []
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "mode": "trajectory_derived",
+  "description": "Create a new executable trajectory only through an explicit deterministic transform/retarget adapter.",
+  "references": [],
+  "default_gripper_directive": "preserve",
+  "must_preserve": [
+    "task semantics",
+    "audit trail",
+    "executability"
+  ],
+  "may_change": [
+    "EEF pose path according to transform_spec",
+    "joint trajectory after verified IK/retiming"
+  ],
+  "notes": "Secondary capability. Cross-embodiment FK->SE(3)->sequential-IK follows UniRobo-joint and rejects unreachable/colliding samples."
+}

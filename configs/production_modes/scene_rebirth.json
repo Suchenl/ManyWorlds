@@ -1,0 +1,21 @@
+{
+  "mode": "scene_rebirth",
+  "description": "Preserve executable action, robot identity, target camera, and robot trajectory; change scene/context.",
+  "references": [
+    "optional scene image"
+  ],
+  "default_gripper_directive": "preserve",
+  "must_preserve": [
+    "robot embodiment",
+    "arm/wrist trajectory",
+    "action timing",
+    "target camera"
+  ],
+  "may_change": [
+    "background",
+    "table/surface",
+    "lighting",
+    "clutter consistent with action"
+  ],
+  "notes": "Scene reference must never donate a different robot or camera."
+}

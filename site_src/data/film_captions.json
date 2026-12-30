@@ -1,0 +1,242 @@
+[
+  {
+    "start": 0.68,
+    "end": 3.04,
+    "en": "One trajectory, many worlds.",
+    "zh": "一条轨迹，万千世界"
+  },
+  {
+    "start": 3.67,
+    "end": 7.2,
+    "en": "A robot demonstration captures just one version of the world.",
+    "zh": "一次机器人示范，只记录了世界的一种样子。"
+  },
+  {
+    "start": 7.52,
+    "end": 9.65,
+    "en": "ManyWorlds re-renders that video",
+    "zh": "ManyWorlds 重新渲染这段视频，"
+  },
+  {
+    "start": 9.65,
+    "end": 11.99,
+    "en": "with a frozen, general-purpose video model.",
+    "zh": "使用的是参数冻结的通用视频模型。"
+  },
+  {
+    "start": 12.23,
+    "end": 14.35,
+    "en": "We change the scene, lighting, materials,",
+    "zh": "我们可以改变场景、光照、材质、"
+  },
+  {
+    "start": 14.35,
+    "end": 16.94,
+    "en": "distractions, or how the robot and object look.",
+    "zh": "干扰物，以及机器人和物体的外观。"
+  },
+  {
+    "start": 17.04,
+    "end": 19.27,
+    "en": "We keep the original action labels.",
+    "zh": "训练时保留原始动作标签。"
+  },
+  {
+    "start": 19.83,
+    "end": 22.33,
+    "en": "It works for simulated and real robots,",
+    "zh": "仿真和真机都能使用这套方法，"
+  },
+  {
+    "start": 22.33,
+    "end": 24.92,
+    "en": "from single arms to humanoids.",
+    "zh": "从单臂机器人到人形机器人都适用。"
+  },
+  {
+    "start": 25.56,
+    "end": 28.04,
+    "en": "But does the action still match?",
+    "zh": "但画面里的动作还能对得上吗？"
+  },
+  {
+    "start": 28.28,
+    "end": 30.36,
+    "en": "Here, the camera moved.",
+    "zh": "这里，相机视角变了。"
+  },
+  {
+    "start": 30.55,
+    "end": 33.43,
+    "en": "Here, the arm strays from its recorded path.",
+    "zh": "这里，机械臂偏离了原来的运动轨迹。"
+  },
+  {
+    "start": 33.6,
+    "end": 36.02,
+    "en": "And here, the lighting never changed.",
+    "zh": "而这里，光照根本没有改变。"
+  },
+  {
+    "start": 36.38,
+    "end": 39.52,
+    "en": "Our verifier checks the camera, motion, and objects,",
+    "zh": "验证器检查相机视角、运动和物体，"
+  },
+  {
+    "start": 39.52,
+    "end": 43.13,
+    "en": "as well as robot parts, initial state, timing, and exposure.",
+    "zh": "还会检查机器人部件、初始状态、时序和曝光。"
+  },
+  {
+    "start": 43.3,
+    "end": 44.98,
+    "en": "A vision-language model checks",
+    "zh": "视觉语言模型则负责确认"
+  },
+  {
+    "start": 44.98,
+    "end": 47.05,
+    "en": "that the requested edit actually happened.",
+    "zh": "要求的变化是否真正发生。"
+  },
+  {
+    "start": 47.38,
+    "end": 50.01,
+    "en": "These checks also help us choose a generator.",
+    "zh": "这些检查也帮助我们选择生成模型。"
+  },
+  {
+    "start": 50.07,
+    "end": 52.96,
+    "en": "The most realistic videos passed least often.",
+    "zh": "写实度评分最高的模型，通过率却最低。"
+  },
+  {
+    "start": 53.02,
+    "end": 56.24,
+    "en": "13 percent passed, versus 63 percent.",
+    "zh": "它的通过率为 13%，H3 为 63%。"
+  },
+  {
+    "start": 56.68,
+    "end": 58.11,
+    "en": "In an independent audit,",
+    "zh": "独立人工复核显示，"
+  },
+  {
+    "start": 58.11,
+    "end": 60.29,
+    "en": "the rate of action mismatches fell",
+    "zh": "画面与动作不符的比例"
+  },
+  {
+    "start": 60.29,
+    "end": 63.98,
+    "en": "from 23.9 percent to 3.3 percent.",
+    "zh": "从 23.9% 降至 3.3%。"
+  },
+  {
+    "start": 64.22,
+    "end": 69.12,
+    "en": "We released 80,894 verified pairs",
+    "zh": "我们发布了 80,894 对筛选后的视频与动作，"
+  },
+  {
+    "start": 69.12,
+    "end": 74.74,
+    "en": "from 6,414 simulated and real demonstrations.",
+    "zh": "来自 6,414 条仿真和真机示范。"
+  },
+  {
+    "start": 76.09,
+    "end": 77.36,
+    "en": "Across six settings,",
+    "zh": "在六种环境设置下，"
+  },
+  {
+    "start": 77.36,
+    "end": 80.69,
+    "en": "success averaged 38.3 percent with verified data,",
+    "zh": "使用筛选后数据的平均成功率为 38.3%，"
+  },
+  {
+    "start": 80.74,
+    "end": 84.04,
+    "en": "and 29.2 percent with unverified data.",
+    "zh": "使用未筛选数据则为 29.2%。"
+  },
+  {
+    "start": 84.46,
+    "end": 86.34,
+    "en": "We tested a real Franka robot",
+    "zh": "在真实的 Franka 机器人上，"
+  },
+  {
+    "start": 86.34,
+    "end": 88.13,
+    "en": "with new lighting, distractions,",
+    "zh": "我们用新的光照、干扰物"
+  },
+  {
+    "start": 88.13,
+    "end": 89.48,
+    "en": "and backgrounds.",
+    "zh": "和背景进行测试。"
+  },
+  {
+    "start": 89.54,
+    "end": 92.35,
+    "en": "Success reached 45 percent with verified data,",
+    "zh": "使用筛选后数据的成功率达到 45%，"
+  },
+  {
+    "start": 92.35,
+    "end": 95.84,
+    "en": "compared with 35.6 percent with unverified data.",
+    "zh": "使用未筛选数据则为 35.6%。"
+  },
+  {
+    "start": 96.32,
+    "end": 99.83,
+    "en": "Today, we can change the scene around a grasp.",
+    "zh": "目前，我们可以改变抓取时的场景。"
+  },
+  {
+    "start": 100.06,
+    "end": 102.16,
+    "en": "The motion stays the same.",
+    "zh": "抓取动作保持不变。"
+  },
+  {
+    "start": 102.53,
+    "end": 104.96,
+    "en": "In future work, we want to predict",
+    "zh": "未来，我们希望能预测"
+  },
+  {
+    "start": 104.96,
+    "end": 107.76,
+    "en": "what each possible action would do.",
+    "zh": "每一种可能的动作会带来什么结果。"
+  },
+  {
+    "start": 108.01,
+    "end": 111.55,
+    "en": "From here, the robot could lift, wait, or push.",
+    "zh": "此刻，机器人可以提起瓶子、等待，或推它一下。"
+  },
+  {
+    "start": 111.74,
+    "end": 115.22,
+    "en": "The bottle might rise, stay put, or tip over.",
+    "zh": "瓶子可能被提起、留在原地，或向一侧倒下。"
+  },
+  {
+    "start": 115.48,
+    "end": 119.64,
+    "en": "Could a world model predict all three outcomes before the robot moves?",
+    "zh": "机器人动手前，世界模型能预判这三种结果吗？"
+  }
+]

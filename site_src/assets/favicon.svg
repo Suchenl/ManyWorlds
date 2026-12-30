@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <title>ManyWorlds</title>
+  <desc>One curved trajectory, traced across three sections of a circle.</desc>
+  <g fill="#171e25">
+    <path id="world-upper" d="M1.363 55.95A49 49 0 0 1 55.86 1.352V17.4C30.3 20.6 33.2 52.8 1.363 55.95Z"/>
+    <path id="world-track" d="M3.516 65.5C35.5 62 33.8 25.4 64.9 25.4V3.32A49 49 0 0 1 98.631 44H67.5C45.9 44 41 77.4 12.467 81.5A49 49 0 0 1 3.516 65.5Z"/>
+    <path id="world-lower" d="M17.991 87.1C44.2 83.4 51.5 52.9 67.5 52.9H98.914A49 49 0 0 1 17.991 87.1Z"/>
+  </g>
+</svg>

@@ -1,0 +1,84 @@
+{
+  "source_set": "w4b_extra",
+  "scheme": "manyworlds.bench.requests.latin_square_broad (W4), applied to W4b sources only",
+  "requests_file": "configs/bench/requests_v1.json",
+  "sources_by_domain": {
+    "robocoin": 26,
+    "galaxea": 24,
+    "realsource": 20,
+    "dexora": 12,
+    "rh20t": 28,
+    "agibot": 25,
+    "table30": 24,
+    "oxe_bridge": 15,
+    "oxe_fractal": 15,
+    "oxe_language_table": 12,
+    "oxe_toto": 12,
+    "libero": 30
+  },
+  "sources_by_gt_kind": {
+    "robocoin:tracker_pseudo": 26,
+    "galaxea:tracker_pseudo": 24,
+    "realsource:tracker_pseudo": 20,
+    "dexora:tracker_pseudo": 12,
+    "rh20t:calibrated": 25,
+    "rh20t:tracker_pseudo": 3,
+    "agibot:calibrated": 25,
+    "table30:tracker_pseudo": 24,
+    "oxe_bridge:tracker_pseudo": 15,
+    "oxe_fractal:tracker_pseudo": 15,
+    "oxe_language_table:tracker_pseudo": 12,
+    "oxe_toto:tracker_pseudo": 12,
+    "libero:exact": 30
+  },
+  "assignments": 1215,
+  "assignments_by_request": {
+    "clutter_mild": 81,
+    "clutter_moderate": 81,
+    "clutter_strong": 81,
+    "lighting_mild": 81,
+    "lighting_moderate": 81,
+    "lighting_strong": 81,
+    "material_mild": 81,
+    "material_moderate": 81,
+    "material_strong": 81,
+    "robot_appearance_mild": 82,
+    "robot_appearance_moderate": 80,
+    "robot_appearance_strong": 81,
+    "scene_mild": 80,
+    "scene_moderate": 82,
+    "scene_strong": 81
+  },
+  "broad_balance": {
+    "domain": {
+      "cells": 60,
+      "max_spread": 1,
+      "mean_spread": 0.333,
+      "cells_perfect": 60
+    },
+    "config": {
+      "cells": 170,
+      "max_spread": 2,
+      "mean_spread": 0.653,
+      "cells_perfect": 154
+    },
+    "interaction_type": {
+      "cells": 25,
+      "max_spread": 1,
+      "mean_spread": 1.0,
+      "cells_perfect": 25
+    },
+    "camera": {
+      "cells": 250,
+      "max_spread": 2,
+      "mean_spread": 0.864,
+      "cells_perfect": 243
+    },
+    "task": {
+      "cells": 1105,
+      "max_spread": 2,
+      "mean_spread": 1.001,
+      "cells_perfect": 1091
+    }
+  }
+}
